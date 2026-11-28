@@ -240,6 +240,15 @@ test("roadlydemo stays unbundled for fast streaming and every asset resolves", (
   assert.ok(Buffer.byteLength(roadlyHtml) < 300 * 1024, "roadlydemo/index.html should stay < 300 KB");
   assert.equal(/data:[^"')\s]+;base64,/i.test(roadlyHtml), false, "base64 bloat in roadlydemo/index.html");
   assert.equal(/data:[^"')\s]+;base64,/i.test(roadlyAuth), false, "base64 bloat in roadlydemo/auth.html");
+  assert.equal(/loading="lazy"/i.test(roadlyHtml), false, "roadlydemo scroll-measured images must not be lazy-gated");
+
+  // Aspect-ratio / container-sized images (e.g. .safety__photo with aspect-ratio: 1 and no height: auto)
+  // must NOT receive presentational HTML width/height attributes that stretch their rendered height.
+  for (const cls of ["safety__photo", "notice__avatar", "coverage__city-image"]) {
+    for (const m of roadlyHtml.matchAll(new RegExp(`<img\\b[^>]*\\bclass="${cls}"[^>]*>`, "g"))) {
+      assert.equal(/\b(?:width|height)=/i.test(m[0]), false, `unexpected width/height attribute on .${cls}`);
+    }
+  }
 
   for (const doc of [roadlyHtml, roadlyAuth]) {
     for (const m of doc.matchAll(/(\/roadlydemo\/[A-Za-z0-9_./-]+)/g)) {
