@@ -227,3 +227,25 @@ test("internal links, secondary-page markup hygiene, role consistency and works 
     );
   }
 });
+
+test("roadlydemo stays unbundled for fast streaming and every asset resolves", () => {
+  const roadlyHtmlPath = path.join(DIST, "roadlydemo/index.html");
+  const roadlyAuthPath = path.join(DIST, "roadlydemo/auth.html");
+  assert.ok(fs.existsSync(roadlyHtmlPath));
+  assert.ok(fs.existsSync(roadlyAuthPath));
+
+  const roadlyHtml = fs.readFileSync(roadlyHtmlPath, "utf8");
+  const roadlyAuth = fs.readFileSync(roadlyAuthPath, "utf8");
+
+  assert.ok(Buffer.byteLength(roadlyHtml) < 300 * 1024, "roadlydemo/index.html should stay < 300 KB");
+  assert.equal(/data:[^"')\s]+;base64,/i.test(roadlyHtml), false, "base64 bloat in roadlydemo/index.html");
+  assert.equal(/data:[^"')\s]+;base64,/i.test(roadlyAuth), false, "base64 bloat in roadlydemo/auth.html");
+
+  for (const doc of [roadlyHtml, roadlyAuth]) {
+    for (const m of doc.matchAll(/(\/roadlydemo\/[A-Za-z0-9_./-]+)/g)) {
+      const rel = m[1].replace(/\/$/, "/index.html");
+      assert.ok(fs.existsSync(path.join(DIST, rel)), `missing roadlydemo asset ${m[1]}`);
+    }
+  }
+});
+
