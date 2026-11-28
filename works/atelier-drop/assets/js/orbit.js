@@ -282,7 +282,11 @@
     }
 
     /* ---------- cart (Horizon storefront events, Dawn drawers, the rest) ---------- */
-    function cartRoot() { return (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/'; }
+    function cartHref() {
+      return window.Shopify && window.Shopify.routes && window.Shopify.routes.root
+        ? window.Shopify.routes.root + 'cart'
+        : 'cart.html';
+    }
     function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); }
     function cartSectionIds() {
       var ids = [];
@@ -363,7 +367,7 @@
       elStatus.innerHTML = '';
       var ic = document.createElement('span'); ic.style.color = 'var(--so-acc)'; ic.innerHTML = CHECK; ic.style.display = 'inline-flex';
       var t = document.createElement('span'); t.textContent = nm + (label ? ', ' + label : '') + ' ' + STR.added;
-      var a = document.createElement('a'); a.href = cartRoot() + 'cart'; a.textContent = STR.view;
+      var a = document.createElement('a'); a.href = cartHref(); a.textContent = STR.view;
       elStatus.appendChild(ic); elStatus.appendChild(t); elStatus.appendChild(a);
       elStatus._keep = true;
       later(function () { elStatus._keep = false; }, 4000);
@@ -800,7 +804,7 @@
         mAddLbl.textContent = STR.addedbtn;
         if (mStatus) {
           mStatus.innerHTML = '';
-          var a = document.createElement('a'); a.href = cartRoot() + 'cart'; a.textContent = STR.view + ' →';
+          var a = document.createElement('a'); a.href = cartHref(); a.textContent = STR.view + ' →';
           mStatus.appendChild(a);
         }
         if (AFTER === 'drawer') later(closeModal, 250);
@@ -862,10 +866,16 @@
     on(window, 'pointercancel', endDrag);
     on(stage, 'dragstart', function (e) { e.preventDefault(); });
 
-    // clicks: any shoe opens the full-page view
     shoes.forEach(function (el, i) {
       on(el, 'click', function (e) {
         if (moved) { e.preventDefault(); return; }
+        if (!modal) {
+          pauseAuto();
+          if (i !== active) { goToIndex(i); return; }
+          var u = el.getAttribute('data-url');
+          if (u) window.location.href = u;
+          return;
+        }
         openModal(i);
       });
     });

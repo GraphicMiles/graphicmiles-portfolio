@@ -93,17 +93,12 @@ These were measured, kept on purpose, and should not be "fixed" as bugs:
 - A handful of hidden accessibility layers differ from the store by a few
   pixels.
 
-## Known gap
+## Orbit quick-view fallback
 
-`page-nike-orbit.html` and the home page both render a "View" control
-(`[data-so-view]`), but neither page ships the product view it opens
-(`[data-so-modal]`). `assets/js/orbit.js` looks for that element, gets `null`, and
-every route into the product view returns early, so the button does nothing and
-clicking a shoe only turns the orbit. The product-view code in `orbit.js` also
-carries the store's CDN image URLs; if the markup is ever added back it will fetch
-from `nike-makknzjs.myshopify.com` until those URLs point at local files. The
-markup is left as it is: the missing view cannot be reconstructed from this
-repository.
+`page-nike-orbit.html` and the home page do not include the theme's quick-view
+modal markup (`[data-so-modal]`). Without that modal, clicking an inactive shoe
+turns the orbit to bring it front and center, while clicking the active shoe or
+`View details` (`[data-so-view]`) opens its local `product-<handle>.html` page.
 
 ## Assets
 

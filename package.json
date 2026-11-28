@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "build": "node static-build.js",
-    "serve": "node scripts/serve-dist.js"
+    "serve": "node scripts/serve-dist.js",
+    "test": "node --test tests/*.test.js"
   }
 }

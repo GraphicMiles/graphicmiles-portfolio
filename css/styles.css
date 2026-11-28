@@ -36,11 +36,11 @@
   --bg: #ffffff;
   --ink: #000000;
   --ink-strong: #1a1a1a;
-  --ink-lead: rgba(0, 0, 0, 0.50);
+  --ink-lead: rgba(0, 0, 0, 0.56);
   --ink-body: rgba(0, 0, 0, 0.65);
-  --ink-muted: #737373;
-  --ink-tab-idle: #767676;
-  --ink-footer: #919191;
+  --ink-muted: #666666;
+  --ink-tab-idle: #636363;
+  --ink-footer: #6e6e6e;
 
   --surface-cta: #1a1a1a;
   --surface-cta-hover: #262626;
@@ -55,7 +55,7 @@
   --border-frame: #dedede;
   --status-green: #0ec226;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Tight", "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
   --font-hand: "Caveat", cursive, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
@@ -272,7 +272,8 @@ ol {
   pointer-events: none;
 }
 
-.avatar-frame:hover .avatar-badge {
+.avatar-frame:hover .avatar-badge,
+.avatar-frame:focus-visible .avatar-badge {
   opacity: 1;
 }
 
@@ -568,8 +569,7 @@ ol {
 
 .segment-control {
   position: relative;
-  display: inline-grid;
-  grid-template-columns: repeat(3, auto);
+  display: inline-flex;
   align-items: center;
   height: 36px;
   width: fit-content;
@@ -1047,12 +1047,14 @@ ol {
 
 .detail-sections {
   max-width: 935px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-direction: row;
   gap: 24px;
 }
 
 .detail-block {
+  flex: 1 1 0%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1117,16 +1119,18 @@ ol {
   max-width: 1120px;
   margin-inline: auto;
   padding: 40px 28px 64px;
-  display: grid;
-  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  display: flex;
+  flex-direction: row;
   gap: 56px;
-  align-items: start;
+  align-items: flex-start;
   border-bottom: 1px solid var(--border-hairline);
 }
 
 .profile-header {
   position: sticky;
   top: 32px;
+  flex: 0 0 340px;
+  max-width: 340px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1220,6 +1224,7 @@ ol {
 }
 
 .content-column {
+  flex: 1 1 0%;
   display: flex;
   flex-direction: column;
   gap: 44px;
@@ -1571,12 +1576,13 @@ ol {
   }
 
   .detail-sections {
-    grid-template-columns: 1fr;
+    flex-direction: column;
     gap: 20px;
   }
 
   .page-shell {
-    grid-template-columns: minmax(0, 1fr);
+    flex-direction: column;
+    align-items: stretch;
     gap: 36px;
     padding: 32px 32px 48px;
   }
@@ -1584,6 +1590,9 @@ ol {
   .profile-header {
     position: relative;
     top: unset;
+    flex: none;
+    max-width: none;
+    width: 100%;
   }
 
   .profile-bio {
@@ -1654,20 +1663,21 @@ ol {
   }
 
   .feed-topbar {
-    padding: 20px 20px 16px;
+    padding: 16px 20px 14px;
     flex-direction: column;
     align-items: stretch;
     gap: 10px;
   }
 
   .segment-control {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
     width: 100%;
     height: 32px;
   }
 
   .segment-btn {
+    flex: 1 1 0%;
+    min-width: 0;
     height: 32px;
     padding: 0 6px;
     font-size: 12.5px;
@@ -1675,7 +1685,10 @@ ol {
   }
 
   .topbar-meta {
-    display: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
   }
 
   .feed-entry {

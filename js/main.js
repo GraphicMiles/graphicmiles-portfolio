@@ -1,7 +1,6 @@
 (() => {
   "use strict";
 
-  // Secondary pages lack #feed-panel; nothing else needs to run there.
   const feedPanel = document.getElementById("feed-panel");
   if (!feedPanel) return;
 
@@ -20,6 +19,8 @@
           title: "Legally Unbullied",
           hook: "Answers plain-English Nigerian legal questions and cites the exact section",
           image: "/images/previews/legally-unbullied.jpg",
+          imgWidth: 1200,
+          imgHeight: 750,
           alt: "Legally Unbullied open on a new legal question with saved conversations",
           bordered: true,
           hero: true,
@@ -41,6 +42,8 @@
           title: "Nearspace",
           hook: "Live map and chat for finding developers and designers nearby in Nigeria",
           image: "/images/previews/nearspace.jpg",
+          imgWidth: 1200,
+          imgHeight: 750,
           alt: "Nearspace map and sign-in screen",
           bordered: false,
           hero: true,
@@ -62,6 +65,8 @@
           title: "Scout",
           hook: "Tiny Rust browser engine for AI agents that idles around 5 MB of RAM",
           image: "/images/previews/scout.jpg",
+          imgWidth: 1200,
+          imgHeight: 750,
           alt: "Scout install command and MCP server screen",
           bordered: false,
           hero: false,
@@ -83,6 +88,8 @@
           title: "Luna",
           hook: "Offline Android coding assistant that runs AI models directly on the phone",
           image: "/images/previews/luna.jpg",
+          imgWidth: 1200,
+          imgHeight: 750,
           alt: "Luna speed and context benchmark card",
           bordered: false,
           hero: false,
@@ -347,6 +354,8 @@
           title: "Trace",
           hook: "Social wardrobe and style-discovery app with outfit builder and local closet",
           image: "/images/previews/trace.jpg",
+          imgWidth: 1200,
+          imgHeight: 750,
           alt: "Trace social fashion app feed with wardrobe rail and curated pieces",
           bordered: true,
           hero: true,
@@ -360,6 +369,8 @@
           title: "Bragsheet",
           hook: "Private career-receipts landing page with interactive log shell and MCP setup",
           image: "/images/previews/bragsheet.jpg",
+          imgWidth: 1200,
+          imgHeight: 750,
           alt: "Bragsheet dark landing page with interactive two-pane receipt shell",
           bordered: false,
           hero: true,
@@ -373,6 +384,8 @@
           title: "Atelier Drop",
           hook: "18-page streetwear store recreated in plain HTML, CSS and JS",
           image: "/images/previews/atelier-drop.jpg",
+          imgWidth: 1200,
+          imgHeight: 750,
           alt: "Atelier Drop storefront with hanging garment rail",
           bordered: true,
           hero: true,
@@ -429,6 +442,8 @@
           title: "SportyBet UI study",
           hook: "Desktop and mobile sportsbook recreation with betslip and demo wallet",
           image: "/images/previews/sportybet-demo.jpg",
+          imgWidth: 1200,
+          imgHeight: 750,
           alt: "SportyBet responsive sportsbook study",
           bordered: false,
           hero: false,
@@ -541,7 +556,8 @@
       experiments: false,
       demos: false
     },
-    detailItem: null
+    detailItem: null,
+    lastTriggerItemId: null
   };
 
   const els = {
@@ -558,6 +574,20 @@
   };
 
   let revealObserver = null;
+  let copyResetTimer = null;
+
+  function hasDetailNotes(item) {
+    return Boolean(item && !item.directLaunch && item.overview && item.problem && item.solution);
+  }
+
+  function focusElementSafely(el) {
+    if (!el || typeof el.focus !== "function") return;
+    try {
+      el.focus({ preventScroll: true });
+    } catch {
+      el.focus();
+    }
+  }
 
   function setupRevealObserver() {
     if (revealObserver) revealObserver.disconnect();
@@ -612,11 +642,17 @@
   function safePushHash(stateObj, hashStr) {
     try {
       history.pushState(stateObj, "", hashStr);
-    } catch (_) {
+    } catch {
       try {
         location.hash = hashStr;
-      } catch (_) {}
+      } catch {}
     }
+  }
+
+  function safeReplaceHash(stateObj, hashStr) {
+    try {
+      history.replaceState(stateObj, "", hashStr);
+    } catch {}
   }
 
   function renderFeed() {
@@ -635,13 +671,15 @@
         const wrapClass = item.hero || idx < 2 ? "feed-card-wrap" : "feed-card-wrap feed-card-wrap--inset";
         const borderClass = item.bordered ? " showcase-frame--bordered" : "";
         const loadingAttr = IS_SAND_IFRAME || idx < 2 ? `loading="eager"` : `loading="lazy"`;
+        const imgW = item.imgWidth || 1280;
+        const imgH = item.imgHeight || 800;
 
         let frameTagOpen = "";
         let frameTagClose = "";
         let primaryActionHTML = "";
         let secondaryActionHTML = "";
 
-        if (item.directLaunch) {
+        if (!hasDetailNotes(item)) {
           const liveHref = resolveActionUrl(item.liveUrl);
           const extAttrs = isExternal(liveHref) ? `target="_blank" rel="noopener noreferrer"` : "";
           frameTagOpen = `<a href="${liveHref}" ${extAttrs} class="showcase-frame${borderClass}" aria-label="Open ${item.title}">`;
@@ -673,7 +711,7 @@
           <article class="feed-entry">
             <div class="${wrapClass}">
               ${frameTagOpen}
-                <img src="${item.image}" alt="${item.alt}" width="1280" height="800" decoding="async" ${loadingAttr}>
+                <img src="${item.image}" alt="${item.alt}" width="${imgW}" height="${imgH}" decoding="async" ${loadingAttr}>
               ${frameTagClose}
               <div class="entry-bar">
                 <div class="entry-summary">
@@ -718,18 +756,31 @@
     });
   }
 
-  function renderDetail(segKey, itemId, pushHash = true) {
+  function renderDetail(segKey, itemId, options = {}) {
+    const { pushHash = true, focusTarget = null } = options;
     const group = CATALOG[segKey];
     if (!group) return;
-    const idx = group.items.findIndex((i) => i.id === itemId);
-    if (idx === -1) return;
-    const item = group.items[idx];
+
+    const item = group.items.find((entry) => entry.id === itemId);
+    if (!hasDetailNotes(item)) {
+      state.activeSegment = segKey;
+      state.detailItem = null;
+      syncSegmentUI();
+      renderFeed();
+      safeReplaceHash({ segKey }, `#${segKey}`);
+      return;
+    }
+
+    const detailItems = group.items.filter(hasDetailNotes);
+    const detailIdx = detailItems.findIndex((entry) => entry.id === itemId);
+    if (detailIdx === -1) return;
+
     state.activeSegment = segKey;
     state.detailItem = { segKey, itemId };
     syncSegmentUI();
 
-    const prevItem = group.items[(idx - 1 + group.items.length) % group.items.length];
-    const nextItem = group.items[(idx + 1) % group.items.length];
+    const prevItem = detailItems[(detailIdx - 1 + detailItems.length) % detailItems.length];
+    const nextItem = detailItems[(detailIdx + 1) % detailItems.length];
 
     const resolvedLive = resolveActionUrl(item.liveUrl);
     const liveExt = resolvedLive && isExternal(resolvedLive) ? `target="_blank" rel="noopener noreferrer"` : "";
@@ -744,6 +795,18 @@
         : "";
 
     const stackHTML = (item.stack || []).map((t) => `<span class="stack-tag">${t}</span>`).join("");
+    const pagerHTML =
+      detailItems.length > 1
+        ? `
+        <div class="detail-pager">
+          <button type="button" class="more-pill-btn" data-open-detail="${prevItem.id}" data-pager-dir="prev">Prev: ${prevItem.title}</button>
+          <button type="button" class="more-pill-btn" data-open-detail="${nextItem.id}" data-pager-dir="next">Next: ${nextItem.title}</button>
+        </div>
+      `
+        : "";
+
+    const imgW = item.imgWidth || 1280;
+    const imgH = item.imgHeight || 800;
 
     if (els.topbarCount) els.topbarCount.textContent = `${group.label} / ${item.title}`;
     els.feedList.hidden = true;
@@ -758,7 +821,7 @@
 
         <div class="detail-head">
           <div class="detail-title-group">
-            <h2 class="detail-title">${item.title}</h2>
+            <h2 id="detail-heading" class="detail-title">${item.title}</h2>
             <p class="detail-subtitle">${item.hook}</p>
           </div>
           <div class="detail-cta-group">
@@ -768,7 +831,7 @@
         </div>
 
         <div class="detail-media-frame">
-          <img src="${item.image}" alt="${item.alt}" width="1280" height="800" decoding="async">
+          <img src="${item.image}" alt="${item.alt}" width="${imgW}" height="${imgH}" decoding="async">
         </div>
       </div>
 
@@ -791,10 +854,7 @@
         <div class="stack-tags" aria-label="Built with">
           ${stackHTML}
         </div>
-        <div class="detail-pager">
-          <button type="button" class="more-pill-btn" data-open-detail="${prevItem.id}">Prev: ${prevItem.title}</button>
-          <button type="button" class="more-pill-btn" data-open-detail="${nextItem.id}">Next: ${nextItem.title}</button>
-        </div>
+        ${pagerHTML}
       </div>
     `;
 
@@ -811,17 +871,39 @@
     const backBtn = document.getElementById("detail-back-btn");
     if (backBtn) {
       backBtn.addEventListener("click", () => {
-        closeDetail(true);
+        closeDetail(true, true);
       });
+    }
+
+    if (focusTarget === "prev" || focusTarget === "next") {
+      focusElementSafely(els.detailView.querySelector(`[data-pager-dir="${focusTarget}"]`));
+    } else if (focusTarget === "back") {
+      focusElementSafely(backBtn);
     }
   }
 
-  function closeDetail(pushHash = true) {
+  function closeDetail(pushHash = true, restoreFocus = false) {
+    const segKey = state.activeSegment;
+    const returnItemId = state.lastTriggerItemId;
     state.detailItem = null;
+
+    if (restoreFocus && returnItemId) {
+      const group = CATALOG[segKey];
+      const idx = group ? group.items.findIndex((entry) => entry.id === returnItemId) : -1;
+      if (idx >= (group ? group.initialVisible : 0)) {
+        state.expandedSegments[segKey] = true;
+      }
+    }
+
     if (pushHash) {
-      safePushHash({ segKey: state.activeSegment }, `#${state.activeSegment}`);
+      safePushHash({ segKey }, `#${segKey}`);
     }
     renderFeed();
+
+    if (restoreFocus && returnItemId) {
+      const triggerBtn = els.feedList.querySelector(`button[data-open-detail="${returnItemId}"]`);
+      focusElementSafely(triggerBtn);
+    }
   }
 
   function syncSegmentUI() {
@@ -832,9 +914,12 @@
       btn.tabIndex = selected ? 0 : -1;
       if (selected) activeBtn = btn;
     });
-    if (activeBtn && els.glider) {
-      els.glider.style.width = `${activeBtn.offsetWidth}px`;
-      els.glider.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+    if (activeBtn) {
+      els.feedList.setAttribute("aria-labelledby", activeBtn.id);
+      if (els.glider) {
+        els.glider.style.width = `${activeBtn.offsetWidth}px`;
+        els.glider.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+      }
     }
   }
 
@@ -842,6 +927,7 @@
     if (!CATALOG[segKey]) return;
     state.activeSegment = segKey;
     state.detailItem = null;
+    state.lastTriggerItemId = null;
     syncSegmentUI();
     renderFeed();
 
@@ -866,7 +952,7 @@
       state.activeSegment = segPart;
       syncSegmentUI();
       if (itemPart) {
-        renderDetail(segPart, itemPart, false);
+        renderDetail(segPart, itemPart, { pushHash: false, focusTarget: null });
         return;
       }
     }
@@ -879,7 +965,14 @@
     if (detailTrigger) {
       e.preventDefault();
       const itemId = detailTrigger.getAttribute("data-open-detail");
-      renderDetail(state.activeSegment, itemId, true);
+      const pagerDir = detailTrigger.getAttribute("data-pager-dir");
+      if (!pagerDir) {
+        state.lastTriggerItemId = itemId;
+      }
+      renderDetail(state.activeSegment, itemId, {
+        pushHash: true,
+        focusTarget: pagerDir || "back"
+      });
     }
   });
 
@@ -901,7 +994,7 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && state.detailItem) {
-      closeDetail(true);
+      closeDetail(true, true);
     }
   });
 
@@ -917,12 +1010,19 @@
     els.copyEmailBtn.addEventListener("click", (e) => {
       if (navigator.clipboard && window.isSecureContext) {
         e.preventDefault();
-        navigator.clipboard.writeText("rfarouq69@gmail.com").then(() => {
-          els.copyEmailLabel.textContent = "Copied";
-          setTimeout(() => {
-            els.copyEmailLabel.textContent = "Email";
-          }, 1600);
-        });
+        navigator.clipboard
+          .writeText("rfarouq69@gmail.com")
+          .then(() => {
+            if (copyResetTimer) clearTimeout(copyResetTimer);
+            els.copyEmailLabel.textContent = "Copied";
+            copyResetTimer = setTimeout(() => {
+              els.copyEmailLabel.textContent = "Email";
+              copyResetTimer = null;
+            }, 1600);
+          })
+          .catch(() => {
+            window.location.href = els.copyEmailBtn.href;
+          });
       }
     });
   }

@@ -18,9 +18,12 @@ jobs:
         with:
           node-version: 20
 
-      # The build has no runtime or dev dependencies; it is a plain Node script.
+      # The build and test suite use built-in Node APIs with zero dependencies.
       - name: Build the site
         run: node static-build.js
+
+      - name: Run verification suite
+        run: npm test
 
       - name: Check the build output
         run: |
@@ -28,15 +31,18 @@ jobs:
           test -f dist/index.html
           test -f dist/404.html
 
-          # Guard: development files must never be deployed. These used to be
-          # copied into dist/ and served publicly over HTTP 200.
+          # Guard: development files must never be deployed.
           leaked=0
-          for p in tests scripts playwright.config.js README.md package.json static-build.js vercel.json; do
+          for p in tests scripts playwright.config.js README.md package.json static-build.js vercel.json drop/src ilee/sitemap.xml ilee/robots.txt; do
             if [ -e "dist/$p" ]; then
               echo "::error::dev file leaked into dist: $p"
               leaked=1
             fi
           done
+          if find dist -iname "README.md" -o -name "*.py" | grep -q .; then
+            echo "::error::nested dev/readme file leaked into dist"
+            leaked=1
+          fi
           [ "$leaked" -eq 0 ]
 
           echo "dist built:"

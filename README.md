@@ -19,18 +19,19 @@ getting in touch.
 
 ## What you can find here
 
-- **The home page.** Who he is, how to reach him, and a feed of all 28 entries
-  across three tabs: 5 shipped apps, 9 experiments and 14 UI studies. Each
+- **The home page.** Who he is, how to reach him, and a feed of all 29 entries
+  across three tabs: 5 shipped apps, 10 experiments and 14 UI studies. Each
   entry states the hard part of the build, names the stack and links to the live
   app, the public repository, or the technical documentation where one exists.
 - **The archive at `/projects/`.** Four sections: shipped products and developer
-  tools (5), experiments and lab builds (9), UI studies
+  tools (5), experiments and lab builds (10), UI studies
   (14), and a card for the demo hub.
 - **Self-contained studies**, each a complete build of its own: `/trace`,
   `/bragsheet`, `/atelier-drop-case-study`, `/sixhours`, `/sportybet-demo`,
   `/ilee`, `/tessera`, `/cirrus`, `/drop`, `/rewind`, `/cala`, `/quarry`,
-  `/demos/03-saas.html` and `/demos/04-media.html`. `/middleground` is listed with
-  the experiments. The demo hub at `/demos/` lists eleven interactive demos.
+  `/demos/03-saas.html` and `/demos/04-media.html`. `/breakdown` and `/middleground`
+  are listed with the experiments. The demo hub at `/demos/` lists eleven
+  interactive demos.
 - **Atelier Drop at `/atelier-drop/`.** A self-contained static clone of a
   password-gated Shopify streetwear store (Horizon theme): home, collection,
   nine product pages, cart, search, 404 and four concept templates, with a
@@ -78,7 +79,7 @@ css/styles.css          stylesheet for the root pages
 js/main.js              accordion, reveal choreography
 fonts/                  Inter Tight and Caveat, self-hosted woff2
 images/                 photography, project logos, thumbnails
-works/<slug>/           fourteen self-contained builds
+works/<slug>/           sixteen self-contained builds
 Raji_Adewunmi_Farouq_CV.pdf
 ```
 
@@ -90,6 +91,7 @@ apps and demos, and asset credits.
 
 ```sh
 npm run build   # node static-build.js, writes dist/
+npm test        # node --test tests/*.test.js
 npm run serve   # node scripts/serve-dist.js, http://127.0.0.1:4173
 ```
 
