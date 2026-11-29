@@ -250,10 +250,20 @@ test("roadlydemo stays unbundled for fast streaming and every asset resolves", (
     }
   }
 
+  // .safety__media must act as a true circular clip mask so .safety__photo never bleeds edges.
+  assert.match(
+    roadlyHtml,
+    /\.safety__media\s*\{[^}]*aspect-ratio:\s*1;[^}]*overflow:\s*hidden;[^}]*border-radius:\s*50%;/s,
+    "missing circular clip mask on .safety__media"
+  );
+
   for (const doc of [roadlyHtml, roadlyAuth]) {
     for (const m of doc.matchAll(/(\/roadlydemo\/[A-Za-z0-9_./-]+)/g)) {
       const rel = m[1].replace(/\/$/, "/index.html");
-      assert.ok(fs.existsSync(path.join(DIST, rel)), `missing roadlydemo asset ${m[1]}`);
+      assert.ok(
+        fs.existsSync(path.join(DIST, rel)) || fs.existsSync(path.join(DIST, `${rel}.html`)),
+        `missing roadlydemo asset ${m[1]}`
+      );
     }
   }
 });

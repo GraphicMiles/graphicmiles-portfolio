@@ -1679,11 +1679,15 @@ a {
 .safety__media {
   flex: 0 1 58%;
   min-width: 0;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
 }
 
 .safety__photo {
   display: block;
   width: 100%;
+  height: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
@@ -4894,7 +4898,7 @@ html:has(.notice-dialog[open]) {
           <a class="button button--primary safety__action" href="#faq-verification">How we verify drivers</a>
         </div>
         <div class="safety__media">
-          <img class="safety__photo" src="/roadlydemo/assets/img/safety-family.webp" alt="A father walks hand in hand with his young daughter across a car park, while their driver waits by the open door of their SUV." decoding="async">
+          <img class="safety__photo" src="/roadlydemo/assets/img/safety-family.webp?v=2" alt="A father walks hand in hand with his young daughter across a car park, while their driver waits by the open door of their SUV." decoding="async">
         </div>
       </div>
     </section>
@@ -6297,7 +6301,7 @@ function clamp01(value) {
       frame.className = "auth-view__frame";
       frame.title = "Roadly account";
       frame.addEventListener("load", () => sendMode(currentMode() || mode));
-      frame.src = "/roadlydemo/auth.html";
+      frame.src = "/roadlydemo/auth";
       view.append(frame);
     } else {
       sendMode(mode);
