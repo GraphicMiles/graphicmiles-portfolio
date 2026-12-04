@@ -1,140 +1,55 @@
 # Raji Farouq Adewunmi, portfolio
 
-A personal site for Raji Farouq Adewunmi, a software engineer focused on web,
-mobile and AI. One page introduces him, a second page lists the shipped work and
-UI studies in one place, and each self-contained study opens at its own URL.
+Personal portfolio site. Plain HTML, CSS and a little JavaScript, no framework.
 
 Live: [designedbymiles.vercel.app](https://designedbymiles.vercel.app)
 
-## Why it exists
+## Projects
 
-A portfolio should make it easy to see what an engineer can build. This site
-pairs each project with its technical challenge, the stack and a link to a live
-build or public repository, so visitors can explore the work directly.
+Each project is a self-contained folder under `works/` and is served at `/<folder>/`.
 
-## Who it is for
+| Folder | Project | What it does |
+| --- | --- | --- |
+| `atelier-drop` | Atelier Drop | Static clone of a Shopify streetwear store: home, collection, product pages, cart, search and four concept templates. Bag runs on `localStorage`, no checkout. |
+| `bragsheet` | Bragsheet | Landing site for a private work log that keeps receipts of what you did, for reviews, interviews and raises. |
+| `breakdown` | Breakdown | Entertainment news front end covering Prime, Hollywood, Marvel and AI, with an Ask Qi assistant panel. |
+| `cala` | Cala | Hotel site for a six-room house on a caldera above the Aegean. |
+| `cirrus` | Cirrus | SaaS landing page for a receivables tool: invoice tracking, customer nudges and cash forecasting. |
+| `demos` | Concept Gallery | Hub of interactive brand and interface studies, including corporate, ecommerce, SaaS (Metrix), media (The Touchline) and marketplace pages. |
+| `drop` | Drop | Single-file landing page for a send-anything-to-a-handle inbox app. Interface only. |
+| `ilee` | Ilée | Lagos rentals platform: verified listings, landlord onboarding, renter guides and a staff ops desk. |
+| `middleground` | Middleground | Walkable 3D Okavango wetland in the browser with a day-to-night sky (Three.js). |
+| `quarry` | Quarry | Website for a design studio offering brand, product and web for startups. |
+| `rewind` | Rewind | Streaming concept for rediscovering classic cartoons, anime and superhero shows. |
+| `roadlydemo` | Roadly | Landing and sign-in pages for hiring professional drivers for your own car in Abuja and Lagos. |
+| `sixhours` | Sixhours | Gadget-store demo: 20 products, search, filters, bag, delivery-area checks and demo checkout. No real orders. |
+| `sportybet-demo` | SportyBet UI study | Interactive betting interface study with simulated events, wallet and games. Not affiliated with SportyBet. |
+| `tessera` | Tessera | Single-file product page for an agent-workflow service: canvas hero, physics word pile, scroll timeline and access brief form. |
+| `trace` | Trace (Bokêh) | Social wardrobe app: collect pieces, build outfits and discover looks. |
 
-Clients, collaborators and engineering teams looking to review the work before
-getting in touch.
+Project-specific notes live in `works/atelier-drop/README.md`, `works/drop/README.md` and `works/sixhours/README.md`.
 
-## What you can find here
-
-- **The home page.** Who he is, how to reach him, and a feed of all 29 entries
-  across three tabs: 5 shipped apps, 10 experiments and 14 UI studies. Each
-  entry states the hard part of the build, names the stack and links to the live
-  app, the public repository, or the technical documentation where one exists.
-- **The archive at `/projects/`.** Four sections: shipped products and developer
-  tools (5), experiments and lab builds (10), UI studies
-  (14), and a card for the demo hub.
-- **Self-contained studies**, each a complete build of its own: `/trace`,
-  `/bragsheet`, `/atelier-drop-case-study`, `/sixhours`, `/sportybet-demo`,
-  `/ilee`, `/tessera`, `/cirrus`, `/drop`, `/rewind`, `/cala`, `/quarry`,
-  `/demos/03-saas.html` and `/demos/04-media.html`. `/breakdown` and `/middleground`
-  are listed with the experiments. The demo hub at `/demos/` lists eleven
-  interactive demos.
-- **Atelier Drop at `/atelier-drop/`.** A self-contained static clone of a
-  password-gated Shopify streetwear store (Horizon theme): home, collection,
-  nine product pages, cart, search, 404 and four concept templates, with a
-  `localStorage` bag, no checkout and every page `noindex`. Case study at
-  `/atelier-drop-case-study`, asset terms in `works/atelier-drop/README.md`.
-- **Sixhours at `/sixhours/`.** A responsive gadget-store demo with 20 products, eight component-backed sets, local bag and delivery-area checks. No real payments, orders or deliveries.
-- **Tessera at `/tessera/`.** A dark product page for an agent-workflow service: a
-  hero pixel field drawn on a canvas, a matter-js word pile, a scroll-driven
-  workflow timeline, six service cards, a story carousel, an FAQ and an access
-  request that validates before it prints a copyable brief. One HTML file with
-  its fonts and brand marks embedded, so it makes no request after the document.
-  Build notes at `/tessera-product-page`. Nothing is sent anywhere.
-- **The CV.** A single page PDF, linked from the home page.
-
-## Using it
-
-Open [designedbymiles.vercel.app](https://designedbymiles.vercel.app). There is
-no account, no cookie banner, no analytics script and no newsletter. Contact is
-by email, WhatsApp, GitHub or X, all linked from the page.
-
-## Limitations
-
-- The site is static. Copy and project entries live in the HTML, so updating the
-  site means editing a file and pushing.
-- The case studies are design and front-end work. Most are interface concepts
-  rather than running products; where a product does have a real codebase, the
-  case study links to it.
-- Nothing is submitted to the site. Every call to action is a link: email,
-  WhatsApp, a repository or a live demo.
-
-## Technical notes
-
-Plain HTML, CSS and a small amount of JavaScript. No framework, no client-side
-router and no runtime service. Every page ships its own stylesheet, and each
-folder under `works/` is a self-contained build that shares nothing with the root
-site, so a case study can be lifted out on its own.
+## Structure
 
 ```
-index.html              home page
-projects/index.html     the archive
-atelier-drop-case-study.html  case study for the storefront clone
-tessera-product-page.html  build notes for the Tessera product page
-404.html                not-found page
-css/styles.css          stylesheet for the root pages
-js/main.js              accordion, reveal choreography
-fonts/                  Inter Tight and Caveat, self-hosted woff2
-images/                 photography, project logos, thumbnails
-works/<slug>/           sixteen self-contained builds
-Raji_Adewunmi_Farouq_CV.pdf
+index.html                    home page
+projects/index.html           project archive
+atelier-drop-case-study.html  Atelier Drop case study
+tessera-product-page.html     Tessera build notes
+404.html                      not-found page
+css/ js/ fonts/ images/       root site assets
+works/<folder>/               the projects above
+static-build.js               build script
+scripts/serve-dist.js         local preview server
+tests/                        build output tests
 ```
 
-Fonts, icons and photography are served from this repository. The pages make no
-third-party requests; the only external URLs are links out to GitHub, the live
-apps and demos, and asset credits.
-
-### Build and preview
+## Build
 
 ```sh
-npm run build   # node static-build.js, writes dist/
-npm test        # node --test tests/*.test.js
-npm run serve   # node scripts/serve-dist.js, http://127.0.0.1:4173
+npm run build   # writes dist/
+npm test
+npm run serve   # http://127.0.0.1:4173
 ```
 
-`static-build.js` copies the root site into `dist/` and each `works/<slug>`
-folder to `dist/<slug>/`, which is how the case studies are served at `/<slug>/`
-in production. There are no runtime dependencies; the build and the server are
-plain Node scripts. Serve `dist/`, not the repository root: the pages use
-root-absolute paths (`/css/styles.css`) and the demos only exist at their built
-paths.
-
-### Deployment
-
-Vercel. `vercel.json` sets `buildCommand` to `node static-build.js` and
-`outputDirectory` to `dist`. Pushes to `main` deploy, and
-`.github/workflows/ci.yml` runs the build and checks its output on every push and
-pull request.
-
-## Atelier Drop clone
-
-`works/atelier-drop/` is a self-contained static site: 18 pages, 16
-stylesheets and 17 vanilla-JS modules, its own fonts, photography and story
-videos, and no request outside its folder. It recreates a Shopify Horizon
-storefront - sticky header, mega menu, search overlay, cart drawer and page,
-scene rail with a measured catenary, runway with pinned looks and a bundle add,
-shoe shelf with a size picker, product pages, filters, sort and 404.
-
-Measured against the live store at 1440 and 390 pixels while a Playwright suite
-was still in the repository: page heights within 0-19 px, band-by-band screenshot
-diffs of 1-4 mean error on the measured sections, zero console errors or failed
-requests across 36 page runs, and a 27/27 click-path suite. That suite was later
-removed to cut clone weight, so these figures record how the build measured at
-the time rather than something a reader can re-run from here.
-`works/atelier-drop/README.md` lists the paths to walk by hand instead.
-Photography was recompressed from 36 MB to 8.2 MB at 46 dB PSNR; the folder is
-17.1 MB.
-
-The store's own quirks are reproduced on purpose (four `page-` templates with no
-`<h1>`, six product pages sharing one SEO title), and every page ships
-`noindex, nofollow` because the brand, copy and photography belong to the
-original store. Details and asset terms: `works/atelier-drop/README.md`.
-
-## Sixhours demo
-
-The deployable app is in `works/sixhours/`. Fonts and retail photography have
-separate rights; this is a design demonstration, not a commercial retailer. See
-`works/sixhours/README.md` for asset-rights limitations.
+Deployed on Vercel from `main` (`vercel.json`). CI runs the build and tests on every push.
