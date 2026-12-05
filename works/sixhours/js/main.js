@@ -1,0 +1,622 @@
+// App shell: router, event delegation, bag actions, hero reel, galleries and fly-to-cart.
+import { getProduct, getVariant, addToCart, addBundleToCart, changeQuantity, cartTotals, quoteDelivery, getBundle, getCity, locationLabel, productAvailability } from "./domain.js";
+import { createStore } from "./store.js";
+import { icon } from "./icons.js";
+import { $, $$, money, escapeHTML, toast, openOverlay, closeOverlay, overlayKind, mountOverlay, mountAccordions, renderClocks, watchImages, reducedMotion, EASE } from "./ui.js";
+import { views, buyBox } from "./views.js";
+import { bagContent, searchContent, searchResults, menuContent, locationContent, quickAddContent } from "./overlays.js";
+
+const store = createStore();
+const view = $("#route-view");
+let route = { name: "", params: {} };
+let pdp = { variant: null, quantity: 1 };
+let cleanups = [];
+let renderToken = 0;
+const seenRoutes = new Set();
+
+/* ---------- Icons in static markup ---------- */
+$$("[data-icon]").forEach((node) => {
+  node.outerHTML = icon(node.dataset.icon, Number(node.dataset.size) || 20);
+});
+
+/* ---------- Routing ---------- */
+
+function parse() {
+  const raw = location.hash.replace(/^#\/?/, "");
+  const [path, search = ""] = raw.split("?");
+  const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
+  const query = new URLSearchParams(search);
+  const name = parts[0] || "home";
+  return { name, id: parts[1] || "", query };
+}
+
+function resolve() {
+  const { name, id, query } = parse();
+  const state = store.get();
+  switch (name) {
+    case "home": return { name, page: () => views.home(store.get()) };
+    case "shop": return { name, key: `shop/${id}`, page: () => views.shop(store.get(), { category: id || "all", query: query.get("q") || "", sort: query.get("sort") || "featured", view: sessionStorage.getItem("six-grid") || "4" }) };
+    case "product": return { name, id, key: `product/${id}`, page: () => views.product(store.get(), id, pdp) };
+    case "bundles": return { name, page: () => views.bundles(state) };
+    case "bundle": return { name, id, key: `bundle/${id}`, page: () => views.bundle(store.get(), id) };
+    case "checkout": return { name, page: () => views.checkout(store.get()) };
+    case "demo": return { name, id, page: () => views.demo(store.get(), id) };
+    case "promise": return { name, page: () => views.promise(store.get()) };
+    default: return { name: "missing", page: () => views.notFound() };
+  }
+}
+
+async function render({ keepScroll = false, instant = false } = {}) {
+  const token = ++renderToken;
+  const next = resolve();
+  const sameProduct = next.name === "product" && route.name === "product" && route.id === next.id;
+  if (next.name === "product" && !sameProduct) {
+    const product = getProduct(next.id);
+    pdp = { variant: product?.variants[0].id || null, quantity: 1 };
+  }
+  const page = next.page();
+  if (overlayKind() && !keepScroll) closeOverlay();
+  const swap = () => {
+    cleanups.forEach((cleanup) => cleanup());
+    cleanups = [];
+    document.title = page.title;
+    document.body.dataset.route = next.name;
+    view.innerHTML = page.html;
+    mountView();
+    $$(".primary-nav a").forEach((link) => link.toggleAttribute("aria-current", location.hash.startsWith(link.getAttribute("href")) && link.getAttribute("href") !== "#"));
+  };
+  const showSkeleton = page.skeleton && !keepScroll && !seenRoutes.has(next.key || next.name);
+  if (next.key) seenRoutes.add(next.key);
+  route = { name: next.name, id: next.id };
+  if (keepScroll || instant || reducedMotion()) {
+    const y = scrollY;
+    swap();
+    if (keepScroll) scrollTo(0, y);
+    else scrollTo(0, 0);
+    return;
+  }
+  await fade(0);
+  if (token !== renderToken) return;
+  scrollTo(0, 0);
+  if (showSkeleton) {
+    view.innerHTML = page.skeleton;
+    document.body.dataset.route = next.name;
+    await fade(1, 160);
+    await wait(420);
+    if (token !== renderToken) return;
+    await fade(0, 140);
+    if (token !== renderToken) return;
+  }
+  swap();
+  await fade(1, 260);
+}
+
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+function fade(to, duration = 140) {
+  return new Promise((done) => {
+    const from = getComputedStyle(view).opacity;
+    const animation = view.animate([{ opacity: from, transform: `translateY(${to ? 6 : 0}px)` }, { opacity: to, transform: "translateY(0)" }], { duration, easing: EASE, fill: "forwards" });
+    animation.onfinish = () => {
+      view.style.opacity = to;
+      animation.cancel();
+      done();
+    };
+  });
+}
+
+function mountView() {
+  watchImages(view);
+  mountAccordions(view);
+  renderClocks(view);
+  $$("[data-reel]", view).forEach((reel) => cleanups.push(mountReel(reel)));
+  $$("[data-gallery]", view).forEach((gallery) => cleanups.push(mountGallery(gallery)));
+  $$("[data-rail]", view).forEach(mountRail);
+  if (route.name === "product" && getProduct(route.id)) store.viewed(route.id);
+  const form = $("[data-checkout]", view);
+  if (form) form.addEventListener("submit", submitCheckout);
+}
+
+/* ---------- Header and bag count ---------- */
+
+let lastCount = null;
+function syncHeader(state) {
+  const { count } = cartTotals(state.cart);
+  $$("[data-bag-count]").forEach((badge) => {
+    badge.textContent = count;
+    badge.classList.toggle("is-visible", count > 0);
+  });
+  $$("[data-action=open-cart]").forEach((button) => button.setAttribute("aria-label", `Open bag, ${count} ${count === 1 ? "item" : "items"}`));
+  if (lastCount !== null && count > lastCount && !reducedMotion()) {
+    $$(".bag-button").forEach((button) => button.animate([{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: 420, easing: EASE }));
+  }
+  lastCount = count;
+  $$("[data-header-area]").forEach((node) => (node.textContent = state.location ? locationLabel(state.location) : "Choose area"));
+}
+
+store.subscribe((state) => {
+  syncHeader(state);
+  if (overlayKind() === "bag") refreshBag();
+  if (route.name === "product") refreshBuyBox();
+});
+
+/* ---------- Overlays ---------- */
+
+function openBag() {
+  openOverlay({ kind: "bag", title: `Your bag`, placement: "right", render: () => bagContent(store.get()), onMount: (body) => renderClocks(body) });
+  updateBagTitle();
+}
+function updateBagTitle() {
+  const { count } = cartTotals(store.get().cart);
+  const title = $(".overlay-title");
+  if (title) title.innerHTML = `Your bag${count ? ` <span class="muted">${count}</span>` : ""}`;
+}
+function refreshBag() {
+  const body = $(".overlay-body");
+  const scroll = $(".bag-scroll", body)?.scrollTop || 0;
+  body.innerHTML = bagContent(store.get());
+  watchImages(body);
+  renderClocks(body);
+  const area = $(".bag-scroll", body);
+  if (area) area.scrollTop = scroll;
+  updateBagTitle();
+}
+
+function openSearch() {
+  openOverlay({
+    kind: "search", title: "Search", placement: "top", hideTitle: true, render: searchContent,
+    onMount(body) {
+      const input = $("input", body);
+      const results = $("[data-search-results]", body);
+      const clear = $("[data-search-clear]", body);
+      const update = () => {
+        results.innerHTML = searchResults(input.value, store.get());
+        clear.hidden = !input.value;
+        watchImages(results);
+      };
+      input.addEventListener("input", update);
+      clear.addEventListener("click", () => { input.value = ""; update(); input.focus(); });
+      $("[data-search-form]", body).addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (input.value.trim()) location.hash = `#shop?q=${encodeURIComponent(input.value.trim())}`;
+      });
+      body.addEventListener("click", (event) => {
+        const suggestion = event.target.closest("[data-suggest]");
+        if (suggestion) { input.value = suggestion.dataset.suggest; update(); input.focus(); }
+        if (event.target.closest("[data-clear-recent]")) { store.clearRecent(); update(); }
+      });
+      update();
+    }
+  });
+}
+
+function openMenu() {
+  openOverlay({ kind: "menu", title: "Menu", placement: "left", render: () => menuContent(store.get()), onMount: (body) => renderClocks(body) });
+}
+
+function openLocation(city) {
+  openOverlay({ kind: "location", title: "Delivery area", placement: "center", render: () => locationContent(store.get(), city) });
+}
+
+function openQuickAdd(productId, variantId) {
+  const product = getProduct(productId);
+  if (!product) return;
+  openOverlay({ kind: "quick", title: "Choose an option", placement: "right", hideTitle: false, render: () => quickAddContent(product, store.get(), variantId) });
+}
+
+/* ---------- Bag actions ---------- */
+
+function add(productId, variantId, quantity = 1, source = null) {
+  const state = store.get();
+  const result = addToCart(state.cart, productId, variantId, quantity, state.location?.city || null);
+  if (!result.ok) {
+    toast(result.message, { type: "error" });
+    return false;
+  }
+  if (source) flyToBag(source);
+  store.setCart(result.lines);
+  const product = getProduct(productId);
+  const variant = getVariant(product, variantId);
+  if (overlayKind() !== "bag") toast(`${product.name}${product.variants.length > 1 ? `, ${variant.label}` : ""} added to your bag`, { action: { label: "View bag", run: openBag } });
+  return true;
+}
+
+function flyToBag(source) {
+  if (reducedMotion()) return;
+  const img = source.querySelector("img") || source;
+  const target = $$(".bag-button").find((button) => button.offsetParent !== null);
+  if (!img || !target) return;
+  const from = img.getBoundingClientRect();
+  const to = target.getBoundingClientRect();
+  if (!from.width) return;
+  const ghost = img.cloneNode();
+  ghost.removeAttribute("loading");
+  ghost.className = "fly";
+  Object.assign(ghost.style, { left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px` });
+  document.body.append(ghost);
+  const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+  const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+  const animation = ghost.animate([
+    { transform: "translate(0,0) scale(1)", opacity: 1, borderRadius: "20px" },
+    { transform: `translate(${dx * 0.55}px, ${dy * 0.35 - 40}px) scale(.5)`, opacity: 1, offset: 0.55 },
+    { transform: `translate(${dx}px, ${dy}px) scale(.08)`, opacity: 0.4, borderRadius: "50%" }
+  ], { duration: 720, easing: "cubic-bezier(.5,0,.25,1)" });
+  animation.onfinish = () => ghost.remove();
+}
+
+function refreshBuyBox() {
+  const product = getProduct(route.id);
+  const host = $("[data-buybox]", view);
+  if (!product || !host) return;
+  host.innerHTML = buyBox(product, store.get(), pdp);
+}
+
+/* ---------- Checkout ---------- */
+
+function submitCheckout(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const state = store.get();
+  const error = $("[data-form-error]", form);
+  const data = Object.fromEntries(new FormData(form));
+  const missing = [];
+  form.querySelectorAll("[required]").forEach((input) => {
+    const empty = !input.value.trim();
+    input.closest(".field").classList.toggle("is-invalid", empty);
+    if (empty) missing.push(input.closest(".field").querySelector("span").textContent.toLowerCase());
+  });
+  const phoneOk = /^[0-9+\s()-]{10,16}$/.test(data.phone || "");
+  if (data.phone && !phoneOk) {
+    form.phone.closest(".field").classList.add("is-invalid");
+    missing.push("a valid phone number");
+  }
+  const quote = quoteDelivery(state.location, state.cart);
+  if (!quote.eligible) missing.push("a delivery area");
+  if (missing.length) {
+    error.textContent = `Please add ${missing.join(", ")}.`;
+    form.querySelector(".is-invalid input")?.focus();
+    return;
+  }
+  const totals = cartTotals(state.cart);
+  const id = `SIX-${Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, "X")}`;
+  store.completeOrder({
+    id, name: data.name.trim(), address: data.address.trim(), location: state.location,
+    delivery: { kind: quote.kind, headline: quote.headline },
+    items: totals.items.map((item) => ({ name: item.product.name, option: item.variant.label, quantity: item.quantity, lineTotal: item.lineTotal, image: item.product.images[0] })),
+    subtotal: totals.subtotal, fee: quote.fee, total: totals.subtotal + quote.fee
+  });
+  location.hash = `#demo/${id}`;
+}
+
+/* ---------- Hero reel: auto-scrolls, swipeable, no scrollbar ---------- */
+
+function mountReel(reel) {
+  const track = $(".reel-track", reel);
+  const original = [...track.children];
+  original.forEach((node) => {
+    const clone = node.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    clone.setAttribute("tabindex", "-1");
+    clone.querySelectorAll("a, button").forEach((item) => item.setAttribute("tabindex", "-1"));
+    track.append(clone);
+  });
+  watchImages(track);
+  let position = 0;
+  let paused = 0;
+  let frame = 0;
+  let last = performance.now();
+  let hovering = false;
+  let dragging = null;
+  const speed = innerWidth < 720 ? 28 : 36;
+  const half = () => track.scrollWidth / 2;
+  const loop = (now) => {
+    const delta = Math.min(now - last, 64);
+    last = now;
+    if (!hovering && !dragging && now > paused && !reducedMotion() && !document.hidden) {
+      position += (speed * delta) / 1000;
+      if (position >= half()) position -= half();
+      reel.scrollLeft = position;
+    }
+    frame = requestAnimationFrame(loop);
+  };
+  const hold = (ms = 2600) => { paused = performance.now() + ms; };
+  const onScroll = () => {
+    if (dragging || performance.now() < paused || hovering) {
+      if (reel.scrollLeft >= half()) reel.scrollLeft -= half();
+      else if (reel.scrollLeft <= 0 && position > 0) reel.scrollLeft += half();
+      position = reel.scrollLeft;
+    }
+  };
+  // Mouse drag on desktop; touch uses native swiping.
+  const down = (event) => {
+    hold();
+    if (event.pointerType !== "mouse") return;
+    dragging = { x: event.clientX, start: reel.scrollLeft, moved: false };
+  };
+  const move = (event) => {
+    if (!dragging) return;
+    const dx = event.clientX - dragging.x;
+    if (Math.abs(dx) > 4) dragging.moved = true;
+    reel.scrollLeft = dragging.start - dx;
+    reel.classList.toggle("is-dragging", dragging.moved);
+  };
+  const up = () => {
+    if (!dragging) return;
+    const moved = dragging.moved;
+    dragging = null;
+    hold();
+    setTimeout(() => reel.classList.remove("is-dragging"), 0);
+    if (moved) reel.addEventListener("click", (event) => event.preventDefault(), { capture: true, once: true });
+  };
+  const enter = (event) => { if (event.pointerType === "mouse") hovering = true; };
+  const leave = () => { hovering = false; position = reel.scrollLeft; up(); };
+  reel.addEventListener("pointerdown", down);
+  addEventListener("pointermove", move);
+  addEventListener("pointerup", up);
+  reel.addEventListener("pointerenter", enter);
+  reel.addEventListener("pointerleave", leave);
+  reel.addEventListener("touchstart", () => hold(), { passive: true });
+  reel.addEventListener("wheel", () => hold(), { passive: true });
+  reel.addEventListener("scroll", onScroll, { passive: true });
+  reel.addEventListener("focusin", () => { hovering = true; });
+  reel.addEventListener("focusout", () => { hovering = false; position = reel.scrollLeft; });
+  frame = requestAnimationFrame(loop);
+  return () => {
+    cancelAnimationFrame(frame);
+    removeEventListener("pointermove", move);
+    removeEventListener("pointerup", up);
+  };
+}
+
+/* ---------- Product gallery: swipe, arrows, dots ---------- */
+
+function mountGallery(gallery) {
+  const track = $(".gallery-track", gallery);
+  const slides = $$(".gallery-slide", gallery);
+  const dots = $$("[data-dot]", gallery);
+  if (slides.length < 2) return () => {};
+  const index = () => Math.round(track.scrollLeft / track.clientWidth);
+  const go = (to) => {
+    const target = (to + slides.length) % slides.length;
+    track.scrollTo({ left: target * track.clientWidth, behavior: reducedMotion() ? "auto" : "smooth" });
+  };
+  const sync = () => dots.forEach((dot, position) => dot.toggleAttribute("aria-current", position === index()));
+  gallery.addEventListener("click", (event) => {
+    const slide = event.target.closest("[data-slide]");
+    if (slide) go(index() + Number(slide.dataset.slide));
+    const dot = event.target.closest("[data-dot]");
+    if (dot) go(Number(dot.dataset.dot));
+  });
+  track.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") { event.preventDefault(); go(index() + 1); }
+    if (event.key === "ArrowLeft") { event.preventDefault(); go(index() - 1); }
+  });
+  let ticking = 0;
+  const onScroll = () => {
+    cancelAnimationFrame(ticking);
+    ticking = requestAnimationFrame(sync);
+  };
+  track.addEventListener("scroll", onScroll, { passive: true });
+  return () => cancelAnimationFrame(ticking);
+}
+
+/* Desktop rails: mouse drag; touch swipes natively. */
+function mountRail(rail) {
+  let drag = null;
+  rail.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "mouse") return;
+    drag = { x: event.clientX, start: rail.scrollLeft, moved: false };
+  });
+  rail.addEventListener("pointermove", (event) => {
+    if (!drag) return;
+    const dx = event.clientX - drag.x;
+    if (Math.abs(dx) > 4) drag.moved = true;
+    rail.scrollLeft = drag.start - dx;
+  });
+  const end = () => {
+    if (drag?.moved) rail.addEventListener("click", (event) => event.preventDefault(), { capture: true, once: true });
+    drag = null;
+  };
+  rail.addEventListener("pointerup", end);
+  rail.addEventListener("pointerleave", end);
+  rail.addEventListener("dragstart", (event) => event.preventDefault());
+}
+
+/* ---------- Delegated events ---------- */
+
+document.addEventListener("click", async (event) => {
+  const target = event.target;
+  const action = target.closest("[data-action]");
+  if (action && !action.disabled) {
+    const name = action.dataset.action;
+    if (name === "open-cart") return openBag();
+    if (name === "open-search") return openSearch();
+    if (name === "open-menu") return openMenu();
+    if (name === "open-location") return openLocation();
+    if (name === "quick-add") return openQuickAdd(action.dataset.product, action.dataset.variant);
+    if (name === "add") {
+      const card = action.closest(".card, .upsell-item");
+      const fromQuick = action.hasAttribute("data-from-quick");
+      const source = fromQuick ? $(".quick-media") : card?.querySelector(".card-media, .upsell-media");
+      const ok = add(action.dataset.product, action.dataset.variant, 1, source);
+      if (ok && fromQuick) closeOverlay();
+      return;
+    }
+    if (name === "add-selected" || name === "buy-now") {
+      const ok = add(route.id, pdp.variant, pdp.quantity, name === "add-selected" ? $(".gallery-slide img", view) : null);
+      if (ok) {
+        pdp.quantity = 1;
+        refreshBuyBox();
+        if (name === "buy-now") location.hash = "#checkout";
+      }
+      return;
+    }
+    if (name === "add-bundle") {
+      const state = store.get();
+      const result = addBundleToCart(state.cart, action.dataset.bundle, state.location?.city || null);
+      if (!result.ok) return toast(result.message, { type: "error" });
+      flyToBag($(".spotlight-media, .gallery-slide", view) || action);
+      store.setCart(result.lines);
+      toast(`${getBundle(action.dataset.bundle).name} added to your bag`, { action: { label: "View bag", run: openBag } });
+      return;
+    }
+    if (name === "share") {
+      const product = getProduct(route.id);
+      const url = location.href;
+      try {
+        if (navigator.share) await navigator.share({ title: product.name, url });
+        else {
+          await navigator.clipboard.writeText(url);
+          toast("Link copied");
+        }
+      } catch {
+        // Share sheet dismissed.
+      }
+      return;
+    }
+  }
+
+  const stepButton = target.closest("[data-step]");
+  if (stepButton && !stepButton.disabled) {
+    const group = stepButton.closest("[data-stepper]");
+    const key = group.dataset.stepper;
+    const delta = Number(stepButton.dataset.step);
+    if (key === "pdp") {
+      const product = getProduct(route.id);
+      const availability = productAvailability(store.get().cart, product.id, store.get().location?.city || null);
+      pdp.quantity = Math.min(Math.max(1, pdp.quantity + delta), Math.max(1, availability.remaining));
+      refreshBuyBox();
+      $("[data-buybox] [data-step='" + delta + "']", view)?.focus();
+      return;
+    }
+    const state = store.get();
+    const line = state.cart.find((item) => `${item.productId}:${item.variantId}` === key);
+    if (!line) return;
+    const result = changeQuantity(state.cart, key, line.quantity + delta, state.location?.city || null);
+    if (!result.ok) return toast(result.message, { type: "error" });
+    store.setCart(result.lines);
+    $(`[data-stepper="${key}"] [data-step="${delta}"]`)?.focus();
+    return;
+  }
+
+  const remove = target.closest("[data-remove]");
+  if (remove) {
+    const state = store.get();
+    const key = remove.dataset.remove;
+    const before = state.cart;
+    const line = before.find((item) => `${item.productId}:${item.variantId}` === key);
+    const row = remove.closest(".bag-line");
+    const commit = () => {
+      store.setCart(store.get().cart.filter((item) => `${item.productId}:${item.variantId}` !== key));
+      toast(`${getProduct(line.productId).name} removed`, { action: { label: "Undo", run: () => store.setCart(before) } });
+    };
+    if (row && !reducedMotion()) {
+      row.style.height = `${row.offsetHeight}px`;
+      row.animate([{ opacity: 1, height: `${row.offsetHeight}px` }, { opacity: 0, height: "0px", paddingTop: "0px", paddingBottom: "0px" }], { duration: 300, easing: EASE, fill: "forwards" }).onfinish = commit;
+    } else commit();
+    return;
+  }
+
+  const variantChip = target.closest("[data-variant].chip-option");
+  if (variantChip && route.name === "product" && variantChip.closest("[data-buybox]")) {
+    pdp.variant = variantChip.dataset.variant;
+    refreshBuyBox();
+    $(`[data-buybox] [data-variant="${pdp.variant}"]`, view)?.focus();
+    return;
+  }
+
+  const quickVariant = target.closest("[data-quick-variant]");
+  if (quickVariant) {
+    const productId = quickVariant.closest("[data-quick]").dataset.quick;
+    const body = $(".overlay-body");
+    body.innerHTML = quickAddContent(getProduct(productId), store.get(), quickVariant.dataset.quickVariant);
+    watchImages(body);
+    $(`[data-quick-variant="${quickVariant.dataset.quickVariant}"]`, body)?.focus();
+    return;
+  }
+
+  const city = target.closest("[data-picker] [data-city]");
+  if (city) {
+    const body = $(".overlay-body");
+    body.innerHTML = locationContent(store.get(), city.dataset.city);
+    $(`[data-city="${city.dataset.city}"]`, body)?.focus();
+    return;
+  }
+
+  const setArea = target.closest("[data-set-area]");
+  if (setArea) {
+    const [cityId, area] = setArea.dataset.setArea.split(":");
+    store.setLocation({ city: cityId, area });
+    const label = locationLabel(store.get().location);
+    if (overlayKind() === "location") closeOverlay();
+    await rerender();
+    toast(`Delivering to ${label}`);
+    return;
+  }
+  if (target.closest("[data-clear-location]")) {
+    store.setLocation(null);
+    closeOverlay();
+    rerender();
+    return;
+  }
+
+  const grid = target.closest("[data-grid]");
+  if (grid) {
+    sessionStorage.setItem("six-grid", grid.dataset.grid);
+    const list = $(".shop-grid", view);
+    $$("[data-grid]", view).forEach((button) => button.setAttribute("aria-pressed", button === grid));
+    if (!list) return;
+    const swap = () => {
+      list.classList.toggle("grid-4", grid.dataset.grid === "4");
+      list.classList.toggle("grid-2", grid.dataset.grid === "2");
+    };
+    if (reducedMotion()) return swap();
+    list.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: EASE }).onfinish = () => {
+      swap();
+      list.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: EASE });
+    };
+  }
+});
+
+document.addEventListener("change", (event) => {
+  const sort = event.target.closest("[data-sort]");
+  if (sort) {
+    const { name, id, query } = parse();
+    query.set("sort", sort.value);
+    if (sort.value === "featured") query.delete("sort");
+    const search = query.toString();
+    history.replaceState(null, "", `#${name}${id ? `/${id}` : ""}${search ? `?${search}` : ""}`);
+    rerender();
+  }
+});
+
+document.addEventListener("input", (event) => {
+  const field = event.target.closest(".field.is-invalid");
+  if (field && event.target.value.trim()) field.classList.remove("is-invalid");
+});
+
+async function rerender() {
+  await render({ keepScroll: true });
+}
+
+/* ---------- Header behaviour: shadowless shrink on scroll ---------- */
+
+const header = $(".site-header");
+let lastY = 0;
+addEventListener("scroll", () => {
+  const y = scrollY;
+  header.classList.toggle("is-scrolled", y > 8);
+  header.classList.toggle("is-hidden", y > 320 && y > lastY + 2 && !overlayKind());
+  if (y < lastY - 2) header.classList.remove("is-hidden");
+  lastY = y;
+}, { passive: true });
+
+/* ---------- Boot ---------- */
+
+mountOverlay();
+syncHeader(store.get());
+addEventListener("hashchange", () => render());
+render();
+renderClocks();
+setInterval(() => renderClocks(), 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) renderClocks(); });
+$("#year").textContent = new Date().getFullYear();

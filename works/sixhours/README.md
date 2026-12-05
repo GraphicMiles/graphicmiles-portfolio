@@ -8,11 +8,12 @@ No real payments, orders, subscriptions or deliveries are created. Prices, avail
 
 ## Maintenance
 
-This directory is the static runtime that gets deployed. The generator source
-was removed, so `index.html`, `styles.css` and `app.js` are now edited directly.
+This directory is the static runtime that gets deployed: `index.html`,
+`styles.css` and plain ES modules in `js/` (data, domain rules, store, UI,
+views, overlays, main). There is no build step for the demo itself.
 Rebuild the portfolio from the repository root with `npm run build` after
 changing anything here.
 
 ## Rights and limits
 
-See `LICENSE` for original-code terms and `licenses/` for third-party notices. Retail product-photo rights remain unverified. Public Sans and Bree Serif (wordmark) retain OFL notices, and Lucide retains ISC. Editorial photographs are AI-generated and illustrative. Do not treat portfolio publication as permission to launch a commercial store with these assets.
+See `LICENSE` for original-code terms and `licenses/` for third-party notices. Retail product-photo rights remain unverified. Unbounded and Manrope retain OFL notices, and Lucide retains ISC. The Lagos skyline illustration is AI-generated and illustrative. Do not treat portfolio publication as permission to launch a commercial store with these assets.
