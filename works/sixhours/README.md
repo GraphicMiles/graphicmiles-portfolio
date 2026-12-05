@@ -8,14 +8,11 @@ No real payments, orders, subscriptions or deliveries are created. Prices, avail
 
 ## Maintenance
 
-This directory is the exported static runtime and is what gets deployed. Do not
-hand-edit its bundled JavaScript/CSS.
-
-The editable generator source that produced it (`demo-sources/sixhours/`) was
-removed from this repository to cut clone weight; it was never part of the
-deployment. Rebuild the portfolio from the repository root with
-`npm run build` after changing anything here.
+This directory is the static runtime that gets deployed. The generator source
+was removed, so `index.html`, `styles.css` and `app.js` are now edited directly.
+Rebuild the portfolio from the repository root with `npm run build` after
+changing anything here.
 
 ## Rights and limits
 
-See `LICENSE` for original-code terms and `licenses/` for third-party notices. Domaine display-font production permission and retail product-photo rights remain unverified. Public Sans, Poppins and Bree Serif retain OFL notices, and Lucide retains ISC. Editorial photographs are AI-generated and illustrative. Do not treat portfolio publication as permission to launch a commercial store with these assets.
+See `LICENSE` for original-code terms and `licenses/` for third-party notices. Retail product-photo rights remain unverified. Public Sans and Bree Serif (wordmark) retain OFL notices, and Lucide retains ISC. Editorial photographs are AI-generated and illustrative. Do not treat portfolio publication as permission to launch a commercial store with these assets.

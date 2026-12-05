@@ -14,12 +14,12 @@
       "label": "Laptops"
     },
     {
-      "id": "audio",
-      "label": "Audio"
-    },
-    {
       "id": "tablets",
       "label": "Tablets"
+    },
+    {
+      "id": "audio",
+      "label": "Audio"
     },
     {
       "id": "accessories",
@@ -35,7 +35,7 @@
       "subtitle": "Ultramarine. An everyday upgrade.",
       "finish": "Ultramarine",
       "swatch": "#6775d4",
-      "description": "A little more colour. A lot more possibility. Meet your new everyday companion for catching the moment, keeping in touch, and everything in between.",
+      "description": "A 6.1-inch iPhone with the A18 chip, a 48MP Fusion camera, Camera Control and USB-C. Shown in Ultramarine.",
       "images": [
         "images/products/iphone-16-0.webp",
         "images/products/iphone-16-1.webp"
@@ -95,7 +95,7 @@
       "subtitle": "M4. Light on your shoulders.",
       "finish": "Starlight",
       "swatch": "#ded5c2",
-      "description": "For the caf\xE9 desk, the big idea, and the work that goes wherever you do. The light, capable MacBook Air makes a good everyday partner.",
+      "description": "A 13.6-inch MacBook Air with the M4 chip, 16GB of unified memory and up to 18 hours of battery life. Fanless and silent. Shown in Starlight.",
       "images": [
         "images/products/macbook-air-0.webp",
         "images/products/macbook-air-1.webp"
@@ -155,7 +155,7 @@
       "subtitle": "A little quiet. A lot of sound.",
       "finish": "White",
       "swatch": "#fafafa",
-      "description": "Your commute, your playlist, your little pocket of quiet. The open-ear AirPods 4 with Active Noise Cancellation keep your everyday listening simple.",
+      "description": "Open-ear AirPods 4 with Active Noise Cancellation, Transparency mode and a USB-C charging case.",
       "images": [
         "images/products/airpods-4-0.webp",
         "images/products/airpods-4-1.webp"
@@ -210,7 +210,7 @@
       "subtitle": "Made for your every day.",
       "finish": "Blue",
       "swatch": "#273853",
-      "description": "The calls, the catch-ups, the pictures worth keeping. A practical Android companion with a generous screen for all the little things in your day.",
+      "description": "A Samsung Android phone with a large display, 4GB of memory, 128GB of storage and 4G connectivity. Shown in Blue.",
       "images": [
         "images/products/galaxy-a17-0.webp"
       ],
@@ -264,7 +264,7 @@
       "subtitle": "Your day. Your soundtrack.",
       "finish": "Black",
       "swatch": "#242424",
-      "description": "Put your favourite playlist first. These foldable on-ear wireless headphones are an easy companion for listening at home, at work, and on the move.",
+      "description": "Foldable on-ear wireless headphones with up to 40 hours of battery life and Class 1 Bluetooth. Black finish.",
       "images": [
         "images/products/beats-solo3-0.webp",
         "images/products/beats-solo3-1.webp"
@@ -319,7 +319,7 @@
       "subtitle": "Good company. Better sound.",
       "finish": "Blue",
       "swatch": "#406887",
-      "description": "From the kitchen counter to a weekend outside. Take the good sound with you in a portable, water-resistant speaker that fits into your day.",
+      "description": "A portable Bluetooth speaker with IP67 water and dust protection and up to 12 hours of playtime. Blue finish.",
       "images": [
         "images/products/jbl-flip-6-0.webp",
         "images/products/jbl-flip-6-1.webp"
@@ -375,7 +375,7 @@
       "subtitle": "More room for your ideas.",
       "finish": "Starlight",
       "swatch": "#ddd4c2",
-      "description": "Sketch a thought, get into a good book, or take your work off the desk. A light, versatile tablet for whatever your day turns into.",
+      "description": "An 11-inch iPad Air with the M2 chip and Wi-Fi. Works with Apple Pencil Pro and Magic Keyboard, sold separately. Shown in Starlight.",
       "images": [
         "images/products/ipad-air-0.webp",
         "images/products/ipad-air-1.webp"
@@ -435,7 +435,7 @@
       "subtitle": "A little everyday motivation.",
       "finish": "Jet Black",
       "swatch": "#292929",
-      "description": "A small companion for your daily rhythm. Keep an eye on your activity, glance at your messages, and make a little more room for movement.",
+      "description": "A 42mm Apple Watch Series 10 in Jet Black aluminium with a Black Sport Band. Tracks activity, sleep and heart rate.",
       "images": [
         "images/products/watch-series-10-0.webp",
         "images/products/watch-series-10-1.webp"
@@ -488,9 +488,9 @@
       "brand": "Belkin",
       "category": "accessories",
       "subtitle": "A little backup goes a long way.",
-      "finish": "Black",
-      "swatch": "#292929",
-      "description": "A magnetic 5,000mAh power bank with a handy stand. Keep a little backup close by for the moments your day runs longer than your battery.",
+      "finish": "White",
+      "swatch": "#ececec",
+      "description": "A 5,000mAh magnetic wireless power bank with a fold-out stand. Charges MagSafe-compatible iPhones without a cable.",
       "images": [
         "images/products/belkin-powerbank-1.webp",
         "images/products/belkin-powerbank-0.webp"
@@ -498,7 +498,7 @@
       "variants": [
         {
           "id": "5k",
-          "label": "5,000mAh / Black",
+          "label": "5,000mAh / White",
           "price": 68e3
         }
       ],
@@ -546,7 +546,7 @@
       "subtitle": "One plug. Two everyday essentials.",
       "finish": "White",
       "swatch": "#fafafa",
-      "description": "A tidy way to power your everyday kit. Two USB-C ports and a compact GaN design keep your desk or travel bag a little less cluttered.",
+      "description": "A compact 45W GaN wall charger with two USB-C ports. Charges a phone and tablet at the same time.",
       "images": [
         "images/products/belkin-charger-0.webp",
         "images/products/belkin-charger-1.webp"
@@ -601,7 +601,7 @@
       "subtitle": "The little essential.",
       "finish": "White",
       "swatch": "#fafafa",
-      "description": "The simple desk-drawer essential. Pair the 20W USB-C power adapter with a compatible cable to keep your iPhone or iPad ready for the day.",
+      "description": "Apple\u2019s 20W USB-C power adapter for fast charging compatible iPhone and iPad models. Cable sold separately.",
       "images": [
         "images/products/apple-adapter-0.webp",
         "images/products/apple-adapter-1.webp"
@@ -657,7 +657,7 @@
       "subtitle": "A smoother kind of workday.",
       "finish": "Black",
       "swatch": "#292929",
-      "description": "A simple, rechargeable companion for your Mac. The smooth Multi-Touch surface gives your everyday scrolling and swiping a little more room.",
+      "description": "A rechargeable wireless mouse with a Multi-Touch surface for scrolling and gestures on compatible Mac models. Black finish.",
       "images": [
         "images/products/magic-mouse-0.webp",
         "images/products/magic-mouse-1.webp"
@@ -1248,7 +1248,7 @@
     };
   }
   function quoteDelivery(location2, lines = [], now = /* @__PURE__ */ new Date()) {
-    if (!validLocation(location2)) return { eligible: false, fee: null, kind: "unsupported", headline: "Let\u2019s check your doorstep.", detail: "Choose a supported city and area. Outside the listed areas, six-hour delivery is not available in this preview.", stockIssues: [] };
+    if (!validLocation(location2)) return { eligible: false, fee: null, kind: "unsupported", headline: "Choose your delivery area", detail: "Choose a supported city and area. Outside the listed areas, six-hour delivery is not available in this preview.", stockIssues: [] };
     const city = getCity(location2.city);
     const stockIssues = [];
     const seen = /* @__PURE__ */ new Set();
@@ -1258,7 +1258,7 @@
       const requested = productQuantity(lines, product2.id);
       if (requested > product2.stock[city.id]) stockIssues.push({ productId: product2.id, name: product2.name, available: product2.stock[city.id], requested });
     }
-    if (stockIssues.length) return { eligible: false, fee: city.fee, kind: "stock", headline: "A little change to your bag.", detail: `${stockIssues.map((issue) => issue.name).join(", ")} exceeds the illustrative stock for ${city.label}. Remove the item or reduce its quantity to continue.`, stockIssues };
+    if (stockIssues.length) return { eligible: false, fee: city.fee, kind: "stock", headline: "Adjust your bag", detail: `${stockIssues.map((issue) => issue.name).join(", ")} exceeds the illustrative stock for ${city.label}. Remove the item or reduce its quantity to continue.`, stockIssues };
     return { eligible: true, fee: city.fee, ...deliveryWindow(now), stockIssues: [] };
   }
 
@@ -1350,8 +1350,7 @@
         }
       ],
       "image": "images/bundles/workday-edit.webp",
-      "description": "A considered pair of everyday essentials. See the exact products and configurations before adding the set.",
-      "sampleStars": false
+      "description": "A 13-inch MacBook Air with a Magic Mouse. Everything for a full day at the desk or on the move."
     },
     {
       "id": "everyday-essentials",
@@ -1369,8 +1368,7 @@
         }
       ],
       "image": "images/bundles/everyday-essentials.webp",
-      "description": "A considered pair of everyday essentials. See the exact products and configurations before adding the set.",
-      "sampleStars": false
+      "description": "iPhone 16 with Apple\u2019s 20W USB-C adapter, so it charges fast from the first day."
     },
     {
       "id": "sound-companions",
@@ -1388,8 +1386,7 @@
         }
       ],
       "image": "images/bundles/sound-companions.webp",
-      "description": "A considered pair of everyday essentials. See the exact products and configurations before adding the set.",
-      "sampleStars": false
+      "description": "AirPods 4 and a Belkin magnetic power bank for long commutes and longer days."
     },
     {
       "id": "desk-setup",
@@ -1407,8 +1404,7 @@
         }
       ],
       "image": "images/bundles/desk-setup.webp",
-      "description": "A considered pair of everyday essentials. See the exact products and configurations before adding the set.",
-      "sampleStars": false
+      "description": "Magic Keyboard and Magic Trackpad for a cleaner, wireless desk."
     },
     {
       "id": "travel-light",
@@ -1426,8 +1422,7 @@
         }
       ],
       "image": "images/bundles/travel-light.webp",
-      "description": "A considered pair of everyday essentials. See the exact products and configurations before adding the set.",
-      "sampleStars": true
+      "description": "iPad mini with Beats Studio Buds. Small enough for a carry-on, good enough for a long flight."
     },
     {
       "id": "weekend-sound",
@@ -1445,8 +1440,7 @@
         }
       ],
       "image": "images/bundles/weekend-sound.webp",
-      "description": "A considered pair of everyday essentials. See the exact products and configurations before adding the set.",
-      "sampleStars": true
+      "description": "A JBL Flip 6 speaker and a dual USB-C charger to keep it, and your phone, topped up."
     },
     {
       "id": "creative-kit",
@@ -1464,8 +1458,7 @@
         }
       ],
       "image": "images/bundles/creative-kit.webp",
-      "description": "A considered pair of everyday essentials. See the exact products and configurations before adding the set.",
-      "sampleStars": true
+      "description": "iPad Air with Apple Pencil Pro for sketching, notes and markup."
     },
     {
       "id": "stay-connected",
@@ -1483,8 +1476,7 @@
         }
       ],
       "image": "images/bundles/stay-connected.webp",
-      "description": "A considered pair of everyday essentials. See the exact products and configurations before adding the set.",
-      "sampleStars": true
+      "description": "Galaxy A17 with a dual USB-C fast charger. A dependable phone, ready out of the box."
     }
   ];
 
@@ -1580,11 +1572,20 @@
         closePromise = null;
         resolveClose();
       };
-      if (immediate || matchMedia("(prefers-reduced-motion: reduce)").matches) finishClose();
-      else closeTimer = setTimeout(finishClose, 500);
+      if (immediate || reducedMotion()) finishClose();
+      else {
+        const pendingFinish = finishClose;
+        const done = (event) => {
+          if (event && (event.target !== surface || !["transform", "opacity"].includes(event.propertyName))) return;
+          surface.removeEventListener("transitionend", done);
+          if (finishClose === pendingFinish) finishClose();
+        };
+        surface.addEventListener("transitionend", done);
+        closeTimer = setTimeout(done, 560);
+      }
       return pending;
     }
-    function open({ title: heading, content, kind = "drawer", onMount, onClose, opener = document.activeElement }) {
+    function open({ title: heading, content, kind = "drawer", onMount, onClose, skeleton = null, opener = document.activeElement }) {
       dialog.dispatchEvent(new Event("overlaywillopen"));
       cancelFocus();
       const wasClosing = Boolean(finishClose);
@@ -1603,13 +1604,36 @@
       }
       setTitle(heading);
       dialog.dataset.kind = kind;
-      body.innerHTML = content;
+      const resolveContent = () => typeof content === "function" ? content() : content;
+      body.innerHTML = skeleton ? `<div class="overlay-skeleton" aria-hidden="true">${skeleton}</div>` : resolveContent();
+      body.toggleAttribute("aria-busy", Boolean(skeleton));
       if (fresh) {
         dialog.showModal();
         document.documentElement.classList.add("overlay-open");
       }
-      const unmount = onMount?.(body);
+      let unmount = null;
+      let mountTimer = null;
+      const mount = () => {
+        mountTimer = null;
+        if (skeleton) {
+          const keepFocus = !dialog.contains(document.activeElement) || document.activeElement === closeButton;
+          const placeholder = body.querySelector(".overlay-skeleton");
+          body.innerHTML = resolveContent();
+          body.removeAttribute("aria-busy");
+          [...body.children].forEach((element) => element.classList.add("is-entering"));
+          if (placeholder) {
+            placeholder.classList.add("is-leaving");
+            body.append(placeholder);
+            placeholder.addEventListener("animationend", () => placeholder.remove(), { once: true });
+          }
+          if (keepFocus) body.querySelector("[data-initial-focus]")?.focus({ preventScroll: true });
+        }
+        unmount = onMount?.(body);
+      };
+      if (skeleton) mountTimer = setTimeout(mount, OVERLAY_SKELETON_DELAY);
+      else mount();
       cleanup = () => {
+        clearTimeout(mountTimer);
         unmount?.();
         onClose?.();
       };
@@ -2009,7 +2033,156 @@
     }
   }
   function imageMarkup(src, alt, className = "", eager = false) {
-    return `<img src="${escapeHTML(src)}" alt="${escapeHTML(alt)}" class="${className}" loading="${eager ? "eager" : "lazy"}" decoding="async" width="800" height="900">`;
+    return `<img src="${escapeHTML(src)}" alt="${escapeHTML(alt)}" class="${className}" loading="${eager ? "eager" : "lazy"}" decoding="async" width="1000" height="1200">`;
+  }
+
+  // src/ui/motion.js
+  var EASE_IN_OUT = "cubic-bezier(.65, 0, .35, 1)";
+  var MOTION = { duration: 420, easing: EASE_IN_OUT };
+  var COLLAPSED = { height: "0px", paddingTop: "0px", paddingBottom: "0px", marginTop: "0px", marginBottom: "0px", opacity: 0 };
+  var collapseAnimations = /* @__PURE__ */ new WeakMap();
+  function reducedMotion() {
+    return matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+  function boxFrame(element) {
+    const style = getComputedStyle(element);
+    return { height: `${element.getBoundingClientRect().height}px`, paddingTop: style.paddingTop, paddingBottom: style.paddingBottom, marginTop: style.marginTop, marginBottom: style.marginBottom, opacity: Number(style.opacity) };
+  }
+  function toggleCollapse(element, opening, { isHidden = () => element.hidden, setHidden = (hidden) => {
+    element.hidden = hidden;
+  } } = {}) {
+    const from = isHidden() ? COLLAPSED : boxFrame(element);
+    collapseAnimations.get(element)?.cancel();
+    setHidden(false);
+    const to = opening ? boxFrame(element) : COLLAPSED;
+    const finish = () => {
+      element.style.overflow = "";
+      collapseAnimations.delete(element);
+      if (!opening) setHidden(true);
+    };
+    if (reducedMotion()) return finish();
+    element.style.overflow = "hidden";
+    const animation = element.animate([from, to], MOTION);
+    collapseAnimations.set(element, animation);
+    animation.onfinish = finish;
+  }
+  function fadeIn(element, { y = 6, duration = 260 } = {}) {
+    collapseAnimations.get(element)?.cancel();
+    if (reducedMotion()) return;
+    element.animate([{ opacity: 0, translate: `0 ${y}px` }, { opacity: 1, translate: "0 0" }], { duration, easing: EASE_IN_OUT });
+  }
+  function fadeOut(element, done, { y = 6, duration = 220 } = {}) {
+    collapseAnimations.get(element)?.cancel();
+    if (reducedMotion()) return done();
+    const animation = element.animate([{ opacity: 1, translate: "0 0" }, { opacity: 0, translate: `0 ${y}px` }], { duration, easing: EASE_IN_OUT, fill: "forwards" });
+    collapseAnimations.set(element, animation);
+    animation.onfinish = () => {
+      collapseAnimations.delete(element);
+      done();
+      animation.cancel();
+    };
+  }
+  function setupDisclosures(list) {
+    list?.addEventListener("click", (event) => {
+      const summary = event.target.closest("summary");
+      if (!summary || !list.contains(summary)) return;
+      event.preventDefault();
+      const details = summary.parentElement;
+      const content = details.querySelector(":scope > :not(summary)");
+      const opening = !details.classList.contains("is-open");
+      details.classList.toggle("is-open", opening);
+      toggleCollapse(content, opening, { isHidden: () => !details.open, setHidden: (hidden) => {
+        details.open = !hidden;
+      } });
+    });
+  }
+
+  // src/ui/skeleton.js
+  var SKELETON_DELAY = 750;
+  var OVERLAY_SKELETON_DELAY = 480;
+  function skSize(value) {
+    return typeof value === "number" ? `${value}px` : value;
+  }
+  function skLine(width, height = 12, style = "") {
+    return `<span class="sk sk-line" style="width:${skSize(width)};height:${skSize(height)};${style}"></span>`;
+  }
+  function skBlock(className = "", style = "") {
+    return `<span class="sk ${className}" style="${style}"></span>`;
+  }
+  function skStack(items, gap = 10, style = "") {
+    return `<span class="sk-stack" style="gap:${gap}px;${style}">${items.join("")}</span>`;
+  }
+  function skRow(items, gap = 8, style = "") {
+    return `<span class="sk-row" style="gap:${gap}px;${style}">${items.join("")}</span>`;
+  }
+  function skTimes(count, make) {
+    return Array.from({ length: count }, (_, index) => make(index)).join("");
+  }
+  function skCard() {
+    return `<div class="sk-card">${skBlock("sk-card-media")}${skStack([skLine("72%"), skLine("40%")], 10, "padding-top:18px")}</div>`;
+  }
+  function skGrid(count) {
+    return `<div class="product-grid">${skTimes(count, skCard)}</div>`;
+  }
+  function skIntro(titleWidth = "min(300px, 70%)") {
+    return `<section class="shop-intro"><div class="container">${skStack([skLine(120, 10), skLine(titleWidth, "clamp(30px, 3.4vw, 42px)", "margin-top:14px"), skLine("min(260px, 60%)", 13, "margin-top:8px")], 0)}</div></section>`;
+  }
+  function skDetails({ title = "64%", chips = true } = {}) {
+    return skStack([
+      skLine(title, "clamp(26px, 2.6vw, 34px)"),
+      skLine("30%", 18, "margin-top:6px"),
+      skLine("100%", 12, "margin-top:22px"),
+      skLine("94%"),
+      skLine("62%"),
+      chips ? skLine("28%", 11, "margin-top:22px") : "",
+      chips ? skRow([skBlock("", "width:78px;height:44px;border-radius:var(--r-sm)"), skBlock("", "width:78px;height:44px;border-radius:var(--r-sm)")]) : "",
+      skRow([skBlock("", "flex:0 0 108px;height:44px;border-radius:var(--r-sm)"), skBlock("", "flex:1;height:44px;border-radius:var(--r-sm)")], 10, "margin-top:14px"),
+      skLine("70%", 12, "margin-top:16px")
+    ], 10);
+  }
+  var skeletons = {
+    home: () => `<section class="hero container"><span class="sk hero-media"></span><div class="hero-copy">${skStack([skLine("92%", "clamp(34px, 4.2vw, 56px)"), skLine("76%", "clamp(34px, 4.2vw, 56px)"), skLine("54%", "clamp(34px, 4.2vw, 56px)"), skLine("88%", 14, "margin-top:18px"), skLine("70%", 14), skRow([skBlock("", "width:170px;height:52px;border-radius:var(--r-sm)"), skBlock("", "width:150px;height:52px;border-radius:var(--r-sm)")], 12, "margin-top:20px")], 12)}</div></section><section class="section container"><div class="section-head">${skLine(200, 28)}</div><div class="category-row">${skTimes(6, () => `<div class="category-tile"><span class="sk category-media"></span>${skLine("56%")}</div>`)}</div></section><section class="section container"><div class="section-head">${skLine(170, 28)}${skLine(64, 12)}</div>${skGrid(4)}</section>`,
+    shop: () => `${skIntro()}<section class="shop-section container"><div class="shop-toolbar"><div class="collection-tabs">${[96, 72, 76, 72, 64, 104].map((width) => skBlock("", `width:${width}px;height:40px;border-radius:10px`)).join("")}</div></div><div class="shop-filter-row">${skLine(80, 12)}${skRow([skLine(62, 14), skLine(128, 14)], 20)}</div>${skGrid(8)}</section>`,
+    bundles: () => `${skIntro("min(220px, 60%)")}<section class="merch-container shop-section">${skGrid(8)}</section>`,
+    product: () => `<section class="container product-page"><div class="breadcrumbs">${skLine(190, 10)}</div><div class="product-layout"><div class="product-gallery"><span class="sk product-main-image"></span><div class="product-thumbnails">${skTimes(2, () => skBlock("sk-thumb"))}</div></div><div class="product-detail-column">${skDetails()}${skStack(Array.from({ length: 3 }, () => skBlock("", "height:60px;border-radius:var(--r-md)")), 8, "margin-top:28px")}</div></div></section>`,
+    bundle: () => `<section class="container bundle-page"><div class="breadcrumbs">${skLine(210, 10)}</div><div class="product-layout"><span class="sk product-main-image"></span><div>${skStack([skLine("58%", "clamp(26px, 2.6vw, 34px)"), skLine("100%", 12, "margin-top:20px"), skLine("90%"), skLine("48%"), skBlock("", "height:64px;margin-top:20px;border-radius:var(--r-md)"), skBlock("", "height:64px;border-radius:var(--r-md)"), skRow([skLine(80, 14), skLine(110, 18)], 10, "justify-content:space-between;margin-top:16px"), skBlock("", "height:52px;margin-top:12px;border-radius:var(--r-sm)")], 10)}</div></div></section>`,
+    checkout: () => `<section class="container checkout-page">${skLine(150, 12)}<div class="checkout-heading">${skStack([skLine("min(240px, 70%)", "clamp(28px, 3vw, 40px)"), skRow(Array.from({ length: 3 }, () => skRow([skBlock("", "width:26px;height:26px;border-radius:50%"), skLine(64, 12)], 8, "align-items:center")), 24, "margin-top:16px")], 0)}</div>${skBlock("", "display:block;height:56px;margin-top:24px;border-radius:var(--r-md)")}<div class="checkout-layout"><div class="checkout-form-column">${skStack([skLine(170, 20), ...Array.from({ length: 4 }, () => skStack([skLine(110, 11), skBlock("", "height:52px;border-radius:var(--r-sm)")], 10, "margin-top:14px"))], 10)}</div>${skBlock("checkout-summary", "height:420px")}</div></section>`,
+    "checkout-empty": () => `<section class="container empty-state checkout-empty">${skStack([skBlock("", "width:44px;height:44px;margin:0 auto;border-radius:var(--r-md)"), skLine(260, 30, "margin:10px auto 0"), skLine(300, 13, "margin:0 auto"), skBlock("", "width:190px;height:52px;margin:10px auto 0;border-radius:var(--r-sm)")], 14, "width:100%")}</section>`,
+    demo: () => `<section class="container confirmation-page"><div class="confirmation-heading">${skStack([skBlock("", "width:64px;height:64px;margin:0 auto 10px;border-radius:var(--r-lg)"), skLine("min(360px, 80%)", "clamp(28px, 3vw, 38px)", "margin:0 auto"), skLine("min(460px, 90%)", 13, "margin:8px auto 0"), skLine(120, 12, "margin:0 auto")], 12)}</div>${skBlock("confirmation-summary", "display:block;height:320px")}</section>`,
+    promise: () => `${skIntro("min(320px, 70%)")}<section class="container promise-facts">${skTimes(3, () => `<div class="sk" style="min-height:126px"></div>`)}</section><section class="container policy-page"><div class="policy-page-aside">${skStack([skLine(140, 26), skLine("90%", 12, "margin-top:8px"), skLine("50%", 12), skBlock("", "width:150px;height:44px;margin-top:12px;border-radius:var(--r-sm)")], 10)}</div><div class="policy-body">${skStack([skLine("70%", 10), skLine(110, 18, "margin-top:18px"), skLine("100%", 12), skLine("86%", 12), skLine(90, 12), skLine(130, 18, "margin-top:18px"), skLine("100%", 12), skLine("92%", 12), skLine("64%", 12)], 10)}</div></section>`,
+    page: () => skIntro(),
+    quickview: () => `<div class="quickview-layout"><span class="sk quickview-image"></span><div class="quickview-details">${skDetails({ title: "70%" })}</div></div>`,
+    cart: (count = 1) => `<div class="cart-items">${skTimes(Math.min(Math.max(count, 1), 3), () => `<div class="cart-item">${skBlock("cart-item-image")}${skStack([skLine("30%", 10), skLine("78%", 14, "margin-top:2px"), skLine("44%", 10), skRow([skBlock("", "width:108px;height:40px;border-radius:var(--r-sm)"), skLine(52, 11)], 10, "justify-content:space-between;align-items:center;margin-top:8px")], 8, "flex:1;min-width:0")}</div>`)}</div><div class="cart-summary">${skStack([skRow([skLine(70, 13), skLine(90, 13)], 10, "justify-content:space-between"), skRow([skLine(64, 13), skLine(120, 13)], 10, "justify-content:space-between"), skBlock("", "height:52px;margin-top:16px;border-radius:var(--r-sm)")], 12)}</div>`
+  };
+  function skeletonMarkup(kind, ...args) {
+    return (skeletons[kind] || skeletons.page)(...args);
+  }
+  function trackImageLoading() {
+    const settle = (image) => {
+      image.classList.remove("is-pending");
+      const host = image.parentElement;
+      if (host && !host.querySelector(":scope > img.is-pending")) host.classList.remove("sk-media");
+    };
+    const watch = (image) => {
+      if (image.complete && image.naturalWidth) return;
+      if (image.closest(".route-skeleton, .overlay-skeleton") || /\.svg(\?|$)/.test(image.getAttribute("src") || "")) return;
+      image.classList.add("is-pending");
+      image.parentElement?.classList.add("sk-media");
+    };
+    const onSettled = (event) => {
+      if (event.target instanceof HTMLImageElement && event.target.classList.contains("is-pending")) settle(event.target);
+    };
+    document.addEventListener("load", onSettled, true);
+    document.addEventListener("error", onSettled, true);
+    document.querySelectorAll("img").forEach(watch);
+    new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (node instanceof HTMLImageElement) watch(node);
+          else if (node instanceof Element) node.querySelectorAll("img").forEach(watch);
+        }
+      }
+    }).observe(document.body, { childList: true, subtree: true });
   }
 
   // src/ui/toast.js
@@ -2019,7 +2192,10 @@
     let timer;
     const clear = () => {
       clearTimeout(timer);
-      root.hidden = true;
+      if (root.hidden) return;
+      fadeOut(root, () => {
+        root.hidden = true;
+      });
     };
     const syncHost = () => {
       (dialog.open ? dialog : document.body).append(root);
@@ -2031,19 +2207,16 @@
       syncHost();
       root.setAttribute("role", type === "error" ? "alert" : "status");
       root.innerHTML = `${icon(type === "error" ? "alert" : "check", 19)}<span>${escapeHTML(message)}</span><button type="button" aria-label="Dismiss notification">${icon("x", 16)}</button>`;
+      const wasHidden = root.hidden;
       root.hidden = false;
+      if (wasHidden || collapseAnimations.has(root)) fadeIn(root);
       root.querySelector("button").onclick = clear;
       timer = setTimeout(() => {
-        if (!root.contains(document.activeElement)) root.hidden = true;
+        if (!root.contains(document.activeElement)) clear();
       }, type === "error" ? 6500 : 4200);
     };
     notify.clear = clear;
     return notify;
-  }
-
-  // src/ui/rating.js
-  function sampleRating({ large = false } = {}) {
-    return `<span class="sample-rating${large ? " is-large" : ""}"><span class="rating-stars" aria-hidden="true">${Array.from({ length: 5 }, () => icon("star", large ? 24 : 15)).join("")}</span><span class="sample-rating-label">Sample</span><span class="sr-only">Illustrative stars only, not a verified rating</span></span>`;
   }
 
   // src/ui/product-card.js
@@ -2061,9 +2234,8 @@
         ${product2.images[1] ? imageMarkup(product2.images[1], "", "product-alternate") : ""}
       </a>
       ${product2.badge ? `<span class="product-badge">${escapeHTML(product2.badge)}</span>` : ""}
-      <button type="button" class="quick-view icon-button" data-action="open-quickview" data-product="${product2.id}" aria-label="Quick view ${escapeHTML(product2.name)}">${icon("eye", 19)}</button>
-    </div>
-    <div class="product-info"><h3><a href="#product/${product2.id}">${escapeHTML(product2.cardName || product2.name)}</a></h3>${sampleRating()}<p class="product-price">${options ? '<span class="from-label">From </span>' : ""}${money(minPrice(product2))}</p></div>
+          </div>
+    <div class="product-info"><h3><a href="#product/${product2.id}">${escapeHTML(product2.name)}</a></h3><p class="product-price">${options ? '<span class="from-label">From </span>' : ""}${money(minPrice(product2))}</p></div>
     <button type="button" class="card-add" data-action="${options ? "open-quickview" : "quick-add"}" data-product="${product2.id}" title="${escapeHTML(purchase.message)}" ${purchase.disabled ? "disabled" : ""}>${purchase.label}</button>
   </article>`;
   }
@@ -2166,10 +2338,16 @@
       window.visualViewport?.[method]("scroll", positionList);
     }
     function close() {
-      if (nativePopover && list.matches(":popover-open")) list.hidePopover();
+      const visible = opened;
       opened = false;
-      list.hidden = true;
-      if (!nativePopover && list.parentElement !== root) root.append(list);
+      const hide = () => {
+        if (opened) return;
+        if (nativePopover && list.matches(":popover-open")) list.hidePopover();
+        list.hidden = true;
+        if (!nativePopover && list.parentElement !== root) root.append(list);
+      };
+      if (visible) fadeOut(list, hide, { y: -4, duration: 200 });
+      else hide();
       button.setAttribute("aria-expanded", "false");
       button.removeAttribute("aria-activedescendant");
       root.classList.remove("is-open");
@@ -2181,13 +2359,15 @@
       if (active?.root !== root) active?.close();
       active = { root, list, close };
       opened = true;
+      collapseAnimations.get(list)?.cancel();
       list.hidden = false;
-      if (nativePopover) list.showPopover();
+      if (nativePopover && !list.matches(":popover-open")) list.showPopover();
       else fallbackHost.append(list);
       button.setAttribute("aria-expanded", "true");
       root.classList.add("is-open");
       highlighted = Math.max(0, options.findIndex((option) => option.value === value));
       render();
+      fadeIn(list, { y: -4, duration: 220 });
       listen(true);
     }
     function choose(index) {
@@ -2268,9 +2448,9 @@
   // src/features/catalog.js
   function createCatalogFeature({ store: store2 }) {
     function renderHome() {
-      const products2 = findProducts();
+      const products2 = findProducts().slice(0, 8);
       document.querySelector("#home-products").innerHTML = products2.map((product2) => productCard(product2, { city: store2.getState().location?.city, lines: store2.getState().cart })).join("");
-      document.querySelector("#home-results-status").textContent = `${plural(products2.length, "gadget")} shown. Prices, stock and stars are illustrative.`;
+      document.querySelector("#home-results-status").textContent = `${plural(products2.length, "gadget")} shown. Prices and stock are illustrative.`;
     }
     store2.subscribe((state) => updateProductCards(document.querySelector("#home-products"), state));
     function mountShop(root, route) {
@@ -2278,7 +2458,7 @@
       let query = route.query || "";
       let sort = ["featured", "price-asc", "price-desc", "name"].includes(route.sort) ? route.sort : "featured";
       let maxPrice = ["100000", "300000", "1000000"].includes(String(route.maxPrice)) ? Number(route.maxPrice) : Infinity;
-      root.innerHTML = `<section class="shop-intro"><div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#home">Home</a>${icon("chevron-right", 13)}<span>The collection</span></nav><h1>All gadgets</h1><p>Everyday tech, thoughtfully chosen. All prices and stock are illustrative.</p></div></section><section class="shop-section container" aria-label="Gadget collection"><div class="shop-toolbar"><div class="collection-tabs" role="group" aria-label="Product categories">${categories.map((item) => `<button type="button" data-shop-category="${item.id}" aria-pressed="${item.id === category}">${escapeHTML(item.label)}</button>`).join("")}</div></div><div class="shop-filter-row"><p class="results-count" aria-live="polite"></p><div class="shop-filters"><button type="button" class="filter-toggle" data-filter-toggle aria-expanded="false" aria-controls="collection-filter-panel">Filter ${icon("filter", 18)}</button><div data-sort-select></div></div></div><div class="collection-filter-panel" id="collection-filter-panel" hidden><form class="shop-search" role="search"><label class="sr-only" for="shop-search-input">Search this collection</label>${icon("search", 20)}<input id="shop-search-input" type="search" value="${escapeHTML(query)}" placeholder="Search the collection" autocomplete="off" maxlength="100"><button class="inline-link" type="submit">Search ${icon("arrow-right", 17)}</button></form><div data-price-select></div></div><h2 class="sr-only">Products in this collection</h2><div class="product-grid" data-shop-grid></div></section>`;
+      root.innerHTML = `<section class="shop-intro"><div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#home">Home</a>${icon("chevron-right", 13)}<span>Shop</span></nav><h1>All gadgets</h1><p>Prices and stock are illustrative.</p></div></section><section class="shop-section container" aria-label="Gadget collection"><div class="shop-toolbar"><div class="collection-tabs" role="group" aria-label="Product categories">${categories.map((item) => `<button type="button" data-shop-category="${item.id}" aria-pressed="${item.id === category}">${escapeHTML(item.label)}</button>`).join("")}</div></div><div class="shop-filter-row"><p class="results-count" aria-live="polite"></p><div class="shop-filters"><button type="button" class="filter-toggle" data-filter-toggle aria-expanded="false" aria-controls="collection-filter-panel">Filter ${icon("filter", 18)}</button><div data-sort-select></div></div></div><div class="collection-filter-panel" id="collection-filter-panel" hidden><form class="shop-search" role="search"><label class="sr-only" for="shop-search-input">Search this collection</label>${icon("search", 20)}<input id="shop-search-input" type="search" value="${escapeHTML(query)}" placeholder="Search the collection" autocomplete="off" maxlength="100"><button class="inline-link" type="submit">Search ${icon("arrow-right", 17)}</button></form><div data-price-select></div></div><h2 class="sr-only">Products in this collection</h2><div class="product-grid" data-shop-grid></div></section>`;
       const title = root.querySelector("h1");
       const grid = root.querySelector("[data-shop-grid]");
       const input = root.querySelector("input");
@@ -2293,7 +2473,7 @@
           button.classList.toggle("is-active", selected);
           button.setAttribute("aria-pressed", String(selected));
         });
-        grid.innerHTML = matches.length ? matches.map((product2) => productCard(product2, { city: store2.getState().location?.city, lines: store2.getState().cart })).join("") : `<div class="empty-state">${icon("search", 32)}<h2>No matches, just yet.</h2><p>Try a different search or give your filters a little room.</p><button class="button button-dark" type="button" data-reset-shop>Reset search &amp; filters ${icon("reset", 17)}</button></div>`;
+        grid.innerHTML = matches.length ? matches.map((product2) => productCard(product2, { city: store2.getState().location?.city, lines: store2.getState().cart })).join("") : `<div class="empty-state">${icon("search", 32)}<h2>No matches</h2><p>Try a different search or clear the filters.</p><button class="button button-dark" type="button" data-reset-shop>Reset search &amp; filters ${icon("reset", 17)}</button></div>`;
         const params = new URLSearchParams();
         if (query) params.set("q", query);
         if (sort !== "featured") params.set("sort", sort);
@@ -2329,8 +2509,9 @@
           render();
         }
         if (event.target.closest("[data-filter-toggle]")) {
-          panel.hidden = !panel.hidden;
-          toggle.setAttribute("aria-expanded", String(!panel.hidden));
+          const opening = toggle.getAttribute("aria-expanded") !== "true";
+          toggle.setAttribute("aria-expanded", String(opening));
+          toggleCollapse(panel, opening);
         }
         if (event.target.closest("[data-reset-shop]")) {
           category = "all";
@@ -2366,15 +2547,15 @@
   // src/features/search.js
   function createSearchFeature({ overlay: overlay2, navigate: navigate2 }) {
     function openSearch() {
-      overlay2.open({ title: "Find your everyday favourite.", kind: "search", content: `<form class="drawer-search-form" role="search"><label for="drawer-search" class="sr-only">Search all gadgets</label><div class="search-input-wrap">${icon("search", 21)}<input id="drawer-search" name="query" type="search" maxlength="100" placeholder="What are you looking for?" autocomplete="off" data-initial-focus><button type="submit" class="icon-button" aria-label="See all search results">${icon("arrow-right", 21)}</button></div></form><div class="search-suggestions"><p class="eyebrow">A few good places to start</p><div class="suggestion-chips"><button type="button" data-suggestion="iPhone">iPhone</button><button type="button" data-suggestion="MacBook">MacBook</button><button type="button" data-suggestion="AirPods">AirPods</button><button type="button" data-suggestion="Belkin">Belkin</button></div></div><p class="search-status fine-print" aria-live="polite"></p><div class="search-results"></div>`, onMount: (root) => {
+      overlay2.open({ title: "Search", kind: "search", content: `<form class="drawer-search-form" role="search"><label for="drawer-search" class="sr-only">Search all gadgets</label><div class="search-input-wrap">${icon("search", 21)}<input id="drawer-search" name="query" type="search" maxlength="100" placeholder="What are you looking for?" autocomplete="off" data-initial-focus><button type="submit" class="icon-button" aria-label="See all search results">${icon("arrow-right", 21)}</button></div></form><div class="search-suggestions"><p class="eyebrow">Popular</p><div class="suggestion-chips"><button type="button" data-suggestion="iPhone">iPhone</button><button type="button" data-suggestion="MacBook">MacBook</button><button type="button" data-suggestion="AirPods">AirPods</button><button type="button" data-suggestion="Belkin">Belkin</button></div></div><p class="search-status fine-print" aria-live="polite"></p><div class="search-results"></div>`, onMount: (root) => {
         const input = root.querySelector("input");
         const results = root.querySelector(".search-results");
         const status = root.querySelector(".search-status");
         const render = () => {
           const query = input.value.trim();
           const matches = findProducts({ query });
-          status.textContent = query ? `${plural(matches.length, "match", "matches")}${matches.length > 6 ? ", showing the first 6" : ""}` : "A few everyday favourites";
-          results.innerHTML = matches.length ? matches.slice(0, 6).map((product2) => `<a class="search-result" href="#product/${product2.id}"><span class="search-result-image">${imageMarkup(product2.images[0], product2.name)}</span><span><span class="product-brand">${escapeHTML(product2.brand)}</span><strong>${escapeHTML(product2.name)}</strong><span class="fine-print">${product2.variants.length > 1 ? "From " : ""}${money(minPrice(product2))}</span></span>${icon("arrow-up-right", 17)}</a>`).join("") : `<div class="empty-state compact">${icon("search", 28)}<h3>Nothing here just yet.</h3><p>Try \u201CSamsung\u201D, \u201Caudio\u201D, or \u201Ccharger\u201D.</p><button class="text-link" type="button" data-clear-search>Clear search</button></div>`;
+          status.textContent = query ? `${plural(matches.length, "match", "matches")}${matches.length > 6 ? ", showing the first 6" : ""}` : "Suggestions";
+          results.innerHTML = matches.length ? matches.slice(0, 6).map((product2) => `<a class="search-result" href="#product/${product2.id}"><span class="search-result-image">${imageMarkup(product2.images[0], product2.name)}</span><span><span class="product-brand">${escapeHTML(product2.brand)}</span><strong>${escapeHTML(product2.name)}</strong><span class="fine-print">${product2.variants.length > 1 ? "From " : ""}${money(minPrice(product2))}</span></span></a>`).join("") : `<div class="empty-state compact">${icon("search", 28)}<h3>No matches</h3><p>Try \u201CSamsung\u201D, \u201Caudio\u201D, or \u201Ccharger\u201D.</p><button class="text-link" type="button" data-clear-search>Clear search</button></div>`;
         };
         const submit = (event) => {
           event.preventDefault();
@@ -2412,12 +2593,13 @@
     function markup() {
       const state = store2.getState();
       const totals = cartTotals(state.cart);
-      if (!totals.count) return `<div class="empty-state empty-bag">${icon("bag", 40)}<p class="eyebrow">A little room for good tech</p><h3>Something good<br>belongs in here.</h3><p>Your bag is taking a breather.<br>Let\u2019s find your next everyday favourite.</p><a class="button button-dark" href="#shop">Explore the collection ${icon("arrow-right", 18)}</a></div>`;
+      if (!totals.count) return `<div class="empty-state empty-bag">${icon("bag", 40)}<h3>Your bag is empty</h3><p>Browse phones, laptops, audio and accessories.</p><a class="button button-dark" href="#shop">Shop all gadgets ${icon("arrow-right", 18)}</a></div>`;
       const quote = quoteDelivery(state.location, state.cart);
-      return `<div class="cart-body"><p class="cart-intro">Good choices. One step closer.</p><div class="cart-items">${totals.items.map((item) => `<article class="cart-item" data-cart-line="${item.key}"><a class="cart-item-image" href="#product/${item.product.id}">${imageMarkup(item.product.images[0], item.product.name)}</a><div class="cart-item-info"><p class="product-brand">${escapeHTML(item.product.brand)}</p><h3><a href="#product/${item.product.id}">${escapeHTML(item.product.name)}</a></h3><p class="fine-print">${escapeHTML(item.variant.label)} \xB7 ${escapeHTML(item.product.finish)}</p><strong>${money(item.unitPrice)}</strong><div class="cart-item-controls"><div class="quantity-control"><button type="button" data-action="cart-minus" data-key="${item.key}" aria-label="Decrease ${escapeHTML(item.product.name)} quantity" ${item.quantity <= 1 ? "disabled" : ""}>${icon("minus", 14)}</button><span aria-label="Quantity ${item.quantity}">${item.quantity}</span><button type="button" data-action="cart-plus" data-key="${item.key}" aria-label="Increase ${escapeHTML(item.product.name)} quantity" ${productAvailability(state.cart, item.product.id, state.location?.city).remaining === 0 ? "disabled" : ""}>${icon("plus", 14)}</button></div><button type="button" class="remove-item" data-action="cart-remove" data-key="${item.key}">Remove<span class="sr-only"> ${escapeHTML(item.product.name)}</span></button></div></div></article>`).join("")}</div><div class="cart-delivery"><span>${icon("truck", 19)}</span><div><p>${state.location ? escapeHTML(locationLabel(state.location)) : "Good tech is getting closer."}</p><p class="fine-print">${escapeHTML(quote.eligible ? quote.headline : quote.kind === "stock" ? quote.detail : "Choose your area to see the delivery window and fee.")}</p><button class="text-link" type="button" data-action="open-delivery">${state.location ? "Change area" : "Check your area"}</button></div></div><div class="cart-summary"><div><span>Subtotal</span><strong>${money(totals.subtotal)}</strong></div><div><span>Delivery</span><span>${quote.fee !== null ? money(quote.fee) : "Calculated by area"}</span></div>${quote.fee !== null ? `<div class="cart-total"><span>Preview total</span><strong>${money(totals.subtotal + quote.fee)}</strong></div>` : ""}<button class="button button-dark full-width" type="button" data-action="begin-checkout" ${quote.kind === "stock" ? "disabled" : ""}>Try demo checkout ${icon("arrow-right", 18)}</button><p class="fine-print text-center">No payment. No dispatch. Just a preview.</p><button class="text-link continue-shopping" type="button" data-close-overlay>Keep exploring</button></div></div>`;
+      return `<div class="cart-body"><div class="cart-items">${totals.items.map((item) => `<article class="cart-item" data-cart-line="${item.key}"><a class="cart-item-image" href="#product/${item.product.id}">${imageMarkup(item.product.images[0], item.product.name)}</a><div class="cart-item-info"><p class="product-brand">${escapeHTML(item.product.brand)}</p><h3><a href="#product/${item.product.id}">${escapeHTML(item.product.name)}</a></h3><p class="fine-print">${escapeHTML(item.variant.label)} \xB7 ${escapeHTML(item.product.finish)}</p><strong>${money(item.unitPrice)}</strong><div class="cart-item-controls"><div class="quantity-control"><button type="button" data-action="cart-minus" data-key="${item.key}" aria-label="Decrease ${escapeHTML(item.product.name)} quantity" ${item.quantity <= 1 ? "disabled" : ""}>${icon("minus", 14)}</button><span aria-label="Quantity ${item.quantity}">${item.quantity}</span><button type="button" data-action="cart-plus" data-key="${item.key}" aria-label="Increase ${escapeHTML(item.product.name)} quantity" ${productAvailability(state.cart, item.product.id, state.location?.city).remaining === 0 ? "disabled" : ""}>${icon("plus", 14)}</button></div><button type="button" class="remove-item" data-action="cart-remove" data-key="${item.key}">Remove<span class="sr-only"> ${escapeHTML(item.product.name)}</span></button></div></div></article>`).join("")}</div><div class="cart-delivery"><span>${icon("truck", 19)}</span><div><p>${state.location ? escapeHTML(locationLabel(state.location)) : "Delivery"}</p><p class="fine-print">${escapeHTML(quote.eligible ? quote.headline : quote.kind === "stock" ? quote.detail : "Choose your area to see the delivery window and fee.")}</p><button class="text-link" type="button" data-action="open-delivery">${state.location ? "Change area" : "Check your area"}</button></div></div><div class="cart-summary"><div><span>Subtotal</span><strong>${money(totals.subtotal)}</strong></div><div><span>Delivery</span><span>${quote.fee !== null ? money(quote.fee) : "Calculated by area"}</span></div>${quote.fee !== null ? `<div class="cart-total"><span>Preview total</span><strong>${money(totals.subtotal + quote.fee)}</strong></div>` : ""}<button class="button button-dark full-width" type="button" data-action="begin-checkout" ${quote.kind === "stock" ? "disabled" : ""}>Try demo checkout ${icon("arrow-right", 18)}</button><p class="fine-print text-center">No payment. No dispatch. Just a preview.</p><button class="text-link continue-shopping" type="button" data-close-overlay>Keep exploring</button></div></div>`;
     }
     function openCart(opener = document.activeElement) {
-      overlay2.open({ title: `Your bag (${cartTotals(store2.getState().cart).count})`, kind: "cart", content: markup(), opener, onMount: (root) => {
+      const lineCount = store2.getState().cart.length;
+      overlay2.open({ title: `Your bag (${cartTotals(store2.getState().cart).count})`, kind: "cart", skeleton: lineCount ? skeletonMarkup("cart", lineCount) : null, content: markup, opener, onMount: (root) => {
         const unsubscribe = store2.subscribe(() => {
           const active2 = root.contains(document.activeElement) ? document.activeElement : null;
           const line = active2?.closest("[data-cart-line]");
@@ -2452,7 +2634,6 @@
       const opener = document.activeElement;
       store2.setCart(result.lines);
       openCart(opener);
-      toast2(`${getProduct(productId).name} added to your bag.`);
       return true;
     }
     function update(button, delta) {
@@ -2526,7 +2707,7 @@
     const gallery = createGalleryFeature(context2);
     function detailsMarkup(product2, quick = false) {
       const heading = quick ? "h2" : "h1";
-      return `<form class="product-config" data-product-config="${product2.id}"><${heading}>${escapeHTML(product2.name)}</${heading}><p class="detail-price" data-price>${money(product2.variants[0].price)}</p><p class="fine-print price-note">Illustrative price. Not a live offer.</p><p class="product-description">${escapeHTML(product2.description)}</p><div class="finish-row"><span>Finish</span><span class="finish-swatch" style="--swatch:${product2.swatch}"></span><strong>${escapeHTML(product2.finish)}</strong></div><fieldset class="variant-fieldset"><legend>${product2.variants.length > 1 ? "Choose your configuration" : "Configuration"}</legend><div class="variant-options">${product2.variants.map((variant, index) => `<label class="variant-chip"><input class="sr-only" type="radio" name="variant" value="${variant.id}" ${index === 0 ? "checked" : ""}><span>${escapeHTML(variant.label)}</span></label>`).join("")}</div></fieldset><div class="product-purchase-row"><div class="quantity-control"><button type="button" data-product-step="-1" aria-label="Decrease quantity" disabled>${icon("minus", 16)}</button><output data-product-quantity aria-live="polite">1</output><button type="button" data-product-step="1" aria-label="Increase quantity">${icon("plus", 16)}</button></div><button type="submit" class="button button-dark" data-product-add>Add to bag ${icon("plus", 19)}</button></div><p class="fine-print product-stock-note" data-product-stock role="status"></p><div class="product-delivery-note">${icon("truck", 19)}<div><p data-product-window>Choose your area for a delivery window.</p><button type="button" class="text-link" data-action="open-delivery">Check or change your area</button></div></div><p class="fine-print detail-preview-note">Working preview. No real orders, payment, or delivery.</p>${quick ? `<a class="inline-link full-details-link" href="#product/${product2.id}">A closer look at the details ${icon("arrow-right", 17)}</a>` : ""}</form>`;
+      return `<form class="product-config" data-product-config="${product2.id}"><${heading}>${escapeHTML(product2.name)}</${heading}><p class="detail-price" data-price>${money(product2.variants[0].price)}</p><p class="product-description">${escapeHTML(product2.description)}</p><div class="finish-row"><span>Finish</span><span class="finish-swatch" style="--swatch:${product2.swatch}"></span><strong>${escapeHTML(product2.finish)}</strong></div><fieldset class="variant-fieldset"><legend>${product2.variants.length > 1 ? "Choose your configuration" : "Configuration"}</legend><div class="variant-options">${product2.variants.map((variant, index) => `<label class="variant-chip"><input class="sr-only" type="radio" name="variant" value="${variant.id}" ${index === 0 ? "checked" : ""}><span>${escapeHTML(variant.label)}</span></label>`).join("")}</div></fieldset><div class="product-purchase-row"><div class="quantity-control"><button type="button" data-product-step="-1" aria-label="Decrease quantity" disabled>${icon("minus", 16)}</button><output data-product-quantity aria-live="polite">1</output><button type="button" data-product-step="1" aria-label="Increase quantity">${icon("plus", 16)}</button></div><button type="submit" class="button button-dark" data-product-add>Add to bag ${icon("plus", 19)}</button></div><p class="fine-print product-stock-note" data-product-stock role="status"></p><div class="product-delivery-note">${icon("truck", 19)}<div><p data-product-window>Check your area for a delivery window.</p><button type="button" class="text-link" data-action="open-delivery">Choose area</button></div></div>${quick ? `<a class="inline-link full-details-link" href="#product/${product2.id}">View full details ${icon("arrow-right", 16)}</a>` : ""}</form>`;
     }
     function mountConfig(root, product2) {
       let variant = product2.variants[0];
@@ -2544,7 +2725,7 @@
         add.disabled = stock.remaining === 0;
         add.innerHTML = stock.reason === "city" ? "Unavailable" : stock.reason === "bag" ? "Bag at limit" : `Add to bag ${icon("plus", 19)}`;
         const quote = quoteDelivery(state.location, state.cart);
-        form.querySelector("[data-product-window]").textContent = stock.reason === "city" ? `No demo stock in ${getCity(state.location.city).label}.` : stock.reason === "bag" ? `Your bag already contains ${stock.inBag}; the preview limit is ${stock.limit}${state.location ? " in this city" : ""}.` : quote.kind === "stock" ? "Adjust your bag to match the sample city stock." : quote.eligible ? quote.headline : "Choose your area for a delivery window.";
+        form.querySelector("[data-product-window]").textContent = stock.reason === "city" ? `No demo stock in ${getCity(state.location.city).label}.` : stock.reason === "bag" ? `Your bag already contains ${stock.inBag}; the preview limit is ${stock.limit}${state.location ? " in this city" : ""}.` : quote.kind === "stock" ? "Adjust your bag to match the sample city stock." : quote.eligible ? quote.headline : "Check your area for a delivery window.";
         form.querySelector("[data-product-stock]").textContent = stock.inBag && stock.remaining ? `${stock.remaining} more can be added; ${stock.inBag} already in your bag.` : "";
       }
       const change = (event) => {
@@ -2579,14 +2760,14 @@
     function openQuickview(button) {
       const product2 = getProduct(button.dataset.product);
       if (!product2) return;
-      overlay2.open({ title: "A closer look.", kind: "quickview", content: `<div class="quickview-layout"><a class="quickview-image" href="#product/${product2.id}" aria-label="View full ${escapeHTML(product2.name)} details">${imageMarkup(product2.images[0], `${product2.name} in ${product2.finish}`, "", true)}</a><div class="quickview-details">${detailsMarkup(product2, true)}</div></div>`, onMount: (root) => mountConfig(root, product2) });
+      overlay2.open({ title: "Quick view", kind: "quickview", skeleton: skeletonMarkup("quickview"), content: `<div class="quickview-layout"><a class="quickview-image" href="#product/${product2.id}" aria-label="View full ${escapeHTML(product2.name)} details">${imageMarkup(product2.images[0], `${product2.name} in ${product2.finish}`, "", true)}</a><div class="quickview-details">${detailsMarkup(product2, true)}</div></div>`, onMount: (root) => mountConfig(root, product2) });
     }
     function mountProduct(root, id) {
       const product2 = getProduct(id);
       if (!product2) return null;
       const related = products.filter((item) => item.category === product2.category && item.id !== product2.id);
       const suggestions = [...related, ...products.filter((item) => item.id !== product2.id && !related.includes(item))].slice(0, 4);
-      root.innerHTML = `<section class="container product-page"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#home">Home</a>${icon("chevron-right", 13)}<a href="#shop/${product2.category}">${escapeHTML(categories.find((category) => category.id === product2.category)?.label)}</a>${icon("chevron-right", 13)}<span>${escapeHTML(product2.name)}</span></nav><div class="product-layout"><div class="product-gallery"><button type="button" class="product-main-image" data-gallery-open aria-label="Enlarge ${escapeHTML(product2.name)} photograph">${imageMarkup(product2.images[0], `${product2.name} in ${product2.finish}`, "", true)}</button><div class="product-thumbnails" role="group" aria-label="Product images">${product2.images.map((src, index) => `<button type="button" data-gallery-index="${index}" aria-label="Show product view ${index + 1}" aria-pressed="${index === 0}" class="${index === 0 ? "is-active" : ""}">${imageMarkup(src, "")}</button>`).join("")}</div><p class="fine-print gallery-caption">Product photography. Lifestyle photographs elsewhere are illustrative.</p></div><div class="product-detail-column">${detailsMarkup(product2)}<div class="product-accordions faq-list"><details open><summary>A little more detail ${icon("plus", 17)}</summary><dl class="spec-list">${product2.specs.map(([label, value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join("")}</dl></details><details><summary>What\u2019s in the box? ${icon("plus", 17)}</summary><p>${escapeHTML(product2.inBox)}</p></details><details><summary>Delivery, returns & the preview ${icon("plus", 17)}</summary><p>Supported Lagos and Abuja areas only. Confirmations between ${policyLabels.betweenWindow} are eligible for a six-hour window, subject to illustrative stock. This is not a live store. <button class="text-link" type="button" data-action="open-promise">Read the delivery conditions.</button></p><p>No actual warranty or returns service is attached to this demo. <button class="text-link" type="button" data-action="open-returns">Read the preview policy.</button></p></details></div></div></div></section><section class="container related-section"><div class="section-heading"><div><p class="eyebrow">Good things go together</p><h2>A little more to love.</h2></div><a class="inline-link" href="#shop">Explore all gadgets ${icon("arrow-right", 18)}</a></div><div class="product-grid">${suggestions.map((item) => productCard(item, { city: store2.getState().location?.city, lines: store2.getState().cart })).join("")}</div></section>`;
+      root.innerHTML = `<section class="container product-page"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#home">Home</a>${icon("chevron-right", 13)}<a href="#shop/${product2.category}">${escapeHTML(categories.find((category) => category.id === product2.category)?.label)}</a>${icon("chevron-right", 13)}<span>${escapeHTML(product2.name)}</span></nav><div class="product-layout"><div class="product-gallery"><button type="button" class="product-main-image" data-gallery-open aria-label="Enlarge ${escapeHTML(product2.name)} photograph">${imageMarkup(product2.images[0], `${product2.name} in ${product2.finish}`, "", true)}</button><div class="product-thumbnails" role="group" aria-label="Product images">${product2.images.map((src, index) => `<button type="button" data-gallery-index="${index}" aria-label="Show product view ${index + 1}" aria-pressed="${index === 0}" class="${index === 0 ? "is-active" : ""}">${imageMarkup(src, "")}</button>`).join("")}</div></div><div class="product-detail-column">${detailsMarkup(product2)}<div class="product-accordions faq-list"><details open><summary>Specifications ${icon("plus", 17)}</summary><dl class="spec-list">${product2.specs.map(([label, value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join("")}</dl></details><details><summary>In the box ${icon("plus", 17)}</summary><p>${escapeHTML(product2.inBox)}</p></details><details><summary>Delivery and returns ${icon("plus", 17)}</summary><p>Supported Lagos and Abuja areas only. Confirmations between ${policyLabels.betweenWindow} are eligible for a six-hour window, subject to illustrative stock. This is not a live store. <button class="text-link" type="button" data-action="open-promise">Read the delivery conditions.</button></p><p>No actual warranty or returns service is attached to this demo. <button class="text-link" type="button" data-action="open-returns">Read the preview policy.</button></p></details></div></div></div></section><section class="container related-section"><div class="section-heading"><div><h2>You may also like</h2></div><a class="inline-link" href="#shop">Shop all ${icon("arrow-right", 16)}</a></div><div class="product-grid">${suggestions.map((item) => productCard(item, { city: store2.getState().location?.city, lines: store2.getState().cart })).join("")}</div></section>`;
       const cleanup = mountConfig(root.querySelector(".product-detail-column"), product2);
       const unsubscribeCards = store2.subscribe((state) => updateProductCards(root.querySelector(".related-section"), state));
       let timer;
@@ -2610,12 +2791,15 @@
         const replace = () => {
           image.src = product2.images[index];
           image.alt = `${product2.name}, view ${index + 1}, ${product2.finish}`;
-          image.classList.remove("is-changing");
+          image.decode().catch(() => {
+          }).then(() => {
+            if (currentImage === index) image.classList.remove("is-changing");
+          });
         };
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) replace();
+        if (reducedMotion()) replace();
         else {
           image.classList.add("is-changing");
-          timer = setTimeout(replace, 180);
+          timer = setTimeout(replace, 200);
         }
       };
       root.addEventListener("click", click);
@@ -2637,7 +2821,7 @@
     function openDelivery() {
       const returnToBag = overlay2.isOpen && document.querySelector("#overlay").dataset.kind === "cart";
       let draft = { ...store2.getState().location || { city: "", area: "" } };
-      overlay2.open({ title: "Let\u2019s check your doorstep.", kind: "delivery", content: `<div class="delivery-intro">${icon("pin", 27)}<p class="serif panel-intro">Good tech.<br>Closer than you think.</p><p>Find your area, your sample delivery fee, and your next six-hour window.</p></div><form class="delivery-form" novalidate><div class="field"><label for="delivery-city">Your city</label><div data-city-select></div></div><div class="field"><label for="delivery-area">Your area</label><div data-area-select></div></div><p class="field-error" data-delivery-error role="alert"></p><button class="button button-dark full-width" type="submit">Check my area ${icon("arrow-right", 18)}</button></form><div class="delivery-result" role="region" aria-label="Delivery check result" tabindex="-1" aria-live="polite" hidden></div><div class="panel-note">${icon("clock", 18)}<p>Daily order window: <strong>${policyLabels.orderWindow}.</strong><br>After cutoff, the next six-hour window starts at ${policyLabels.startTime}.</p></div><p class="fine-print demo-footnote">Preview coverage and fees only. This does not check a live courier service or arrange a delivery.</p>`, onMount: (root) => {
+      overlay2.open({ title: "Delivery area", kind: "delivery", content: `<div class="delivery-intro"><p>Choose your city and area to see the delivery fee and your next six-hour window.</p></div><form class="delivery-form" novalidate><div class="field"><label for="delivery-city">Your city</label><div data-city-select></div></div><div class="field"><label for="delivery-area">Your area</label><div data-area-select></div></div><p class="field-error" data-delivery-error role="alert"></p><button class="button button-dark full-width" type="submit">Check my area ${icon("arrow-right", 18)}</button></form><div class="delivery-result" role="region" aria-label="Delivery check result" tabindex="-1" aria-live="polite" hidden></div><div class="panel-note">${icon("clock", 18)}<p>Daily order window: <strong>${policyLabels.orderWindow}.</strong><br>After cutoff, the next six-hour window starts at ${policyLabels.startTime}.</p></div><p class="fine-print demo-footnote">Preview coverage and fees only. This does not check a live courier service or arrange a delivery.</p>`, onMount: (root) => {
         const result = root.querySelector(".delivery-result");
         const error = root.querySelector("[data-delivery-error]");
         let areaSelect;
@@ -2669,7 +2853,7 @@
           const supported = validLocation(draft);
           result.classList.toggle("is-unsupported", !supported || !quote.eligible);
           result.hidden = false;
-          result.innerHTML = `${icon(supported && quote.eligible ? "success" : "alert", 23)}<div><p class="eyebrow">${supported ? escapeHTML(locationLabel(draft)) : "A little further than our preview"}</p><h3>${escapeHTML(quote.headline)}</h3><p>${escapeHTML(quote.detail)}</p>${supported ? `<p class="delivery-fee">Sample delivery fee <strong>${money(quote.fee)}</strong></p><button type="button" class="button button-dark full-width" data-use-area>Use this area ${icon("check", 18)}</button>` : '<p class="fine-print">Try another area. No six-hour promise or checkout is available for an unsupported address.</p>'}</div>`;
+          result.innerHTML = `${icon(supported && quote.eligible ? "success" : "alert", 23)}<div><p class="eyebrow">${supported ? escapeHTML(locationLabel(draft)) : "Outside the preview area"}</p><h3>${escapeHTML(quote.headline)}</h3><p>${escapeHTML(quote.detail)}</p>${supported ? `<p class="delivery-fee">Sample delivery fee <strong>${money(quote.fee)}</strong></p><button type="button" class="button button-dark full-width" data-use-area>Use this area ${icon("check", 18)}</button>` : '<p class="fine-print">Try another area. No six-hour promise or checkout is available for an unsupported address.</p>'}</div>`;
           root.scrollTop += result.getBoundingClientRect().top - root.getBoundingClientRect().top - 18;
           result.focus({ preventScroll: true });
         };
@@ -2733,11 +2917,11 @@
       const state = store2.getState();
       const totals = cartTotals(state.cart);
       const quote = quoteDelivery(location2, state.cart);
-      return `<div class="checkout-summary-header"><h2>Your good choices.</h2><button type="button" class="text-link" data-action="open-cart">Edit bag</button></div>${totals.count ? `<div class="checkout-items">${totals.items.map((item) => `<div class="checkout-item"><div class="checkout-item-image">${imageMarkup(item.product.images[0], item.product.name)}</div><div><h3>${escapeHTML(item.product.name)}</h3><p>${escapeHTML(item.variant.label)} \xB7 Qty ${item.quantity}</p><strong>${money(item.lineTotal)}</strong></div></div>`).join("")}</div>` : `<div class="empty-state compact"><p>Your bag is empty.</p><a class="text-link" href="#shop">Find your everyday favourite</a></div>`}<div class="checkout-totals"><div><span>Subtotal</span><span>${money(totals.subtotal)}</span></div><div><span>Sample delivery</span><span>${quote.fee === null ? "Choose an area" : money(quote.fee)}</span></div><div class="checkout-grand-total"><span>Preview total</span><strong>${money(totals.subtotal + (quote.fee || 0))}</strong></div></div><div class="checkout-window">${icon(quote.eligible ? "truck" : "pin", 20)}<div><strong>${escapeHTML(quote.headline)}</strong><p>${escapeHTML(quote.detail)}</p></div></div><p class="fine-print">All amounts are NGN. Prices, stock, fees, and delivery windows are illustrative. No money will be taken.</p>`;
+      return `<div class="checkout-summary-header"><h2>Order summary</h2><button type="button" class="text-link" data-action="open-cart">Edit bag</button></div>${totals.count ? `<div class="checkout-items">${totals.items.map((item) => `<div class="checkout-item"><div class="checkout-item-image">${imageMarkup(item.product.images[0], item.product.name)}</div><div><h3>${escapeHTML(item.product.name)}</h3><p>${escapeHTML(item.variant.label)} \xB7 Qty ${item.quantity}</p><strong>${money(item.lineTotal)}</strong></div></div>`).join("")}</div>` : `<div class="empty-state compact"><p>Your bag is empty.</p><a class="text-link" href="#shop">Shop all gadgets</a></div>`}<div class="checkout-totals"><div><span>Subtotal</span><span>${money(totals.subtotal)}</span></div><div><span>Sample delivery</span><span>${quote.fee === null ? "Choose an area" : money(quote.fee)}</span></div><div class="checkout-grand-total"><span>Preview total</span><strong>${money(totals.subtotal + (quote.fee || 0))}</strong></div></div><div class="checkout-window">${icon(quote.eligible ? "truck" : "pin", 20)}<div><strong>${escapeHTML(quote.headline)}</strong><p>${escapeHTML(quote.detail)}</p></div></div>`;
     }
     function mountCheckout(root) {
       if (!cartTotals(store2.getState().cart).count) {
-        root.innerHTML = `<section class="container checkout-empty empty-state">${icon("bag", 42)}<p class="eyebrow">First, a little good tech</p><h1>Your bag is taking a breather.</h1><p>Add an everyday favourite before trying demo checkout.</p><a class="button button-dark" href="#shop">Explore the collection ${icon("arrow-right", 18)}</a></section>`;
+        root.innerHTML = `<section class="container checkout-empty empty-state">${icon("bag", 42)}<h1>Your bag is empty</h1><p>Add something before trying the demo checkout.</p><a class="button button-dark" href="#shop">Shop all gadgets ${icon("arrow-right", 18)}</a></section>`;
         return () => {
         };
       }
@@ -2761,17 +2945,17 @@
         errorsShown = false;
         errorSignature = "";
         const isReview = stage === "review";
-        root.innerHTML = `<section class="container checkout-page"><a class="back-link" href="#shop">${icon("arrow-left", 17)} Back to the good stuff</a><div class="checkout-heading"><p class="eyebrow">A little closer to yours</p><h1>${isReview ? "One last look." : "Your doorstep, please."}</h1><ol class="checkout-progress" aria-label="Demo checkout progress"><li ${!isReview ? 'aria-current="step"' : ""}><span>${isReview ? icon("check", 13) : "01"}</span> Delivery</li><li ${isReview ? 'aria-current="step"' : ""}><span>02</span> Review</li><li><span>03</span> Demo complete</li></ol></div><div class="demo-banner">${icon("alert", 20)}<p><strong>This is a demo checkout.</strong> Use example details. No payment is collected, no real order is placed, and no delivery is arranged.</p></div><p class="checkout-notice" role="status">${escapeHTML(notice)}</p><div class="checkout-layout"><div class="checkout-form-column"><div class="error-summary" role="alert" tabindex="-1" hidden></div>${isReview ? reviewMarkup() : formMarkup()}</div><aside class="checkout-summary" aria-label="Preview order summary" data-checkout-summary>${summaryMarkup(locationDraft)}</aside></div></section>`;
+        root.innerHTML = `<section class="container checkout-page"><a class="back-link" href="#shop">${icon("arrow-left", 17)} Continue shopping</a><div class="checkout-heading"><h1>${isReview ? "Review your order" : "Checkout"}</h1><ol class="checkout-progress" aria-label="Demo checkout progress"><li ${!isReview ? 'aria-current="step"' : ""}><span>${isReview ? icon("check", 13) : "01"}</span> Delivery</li><li ${isReview ? 'aria-current="step"' : ""}><span>02</span> Review</li><li><span>03</span> Complete</li></ol></div><div class="demo-banner">${icon("alert", 20)}<p><strong>This is a demo checkout.</strong> Use example details. No payment is collected, no real order is placed, and no delivery is arranged.</p></div><p class="checkout-notice" role="status">${escapeHTML(notice)}</p><div class="checkout-layout"><div class="checkout-form-column"><div class="error-summary" role="alert" tabindex="-1" hidden></div>${isReview ? reviewMarkup() : formMarkup()}</div><aside class="checkout-summary" aria-label="Preview order summary" data-checkout-summary>${summaryMarkup(locationDraft)}</aside></div></section>`;
         if (!isReview) mountFormSelects();
         updateSummary();
       }
       function formMarkup() {
-        return `<form class="checkout-form" autocomplete="off" novalidate><div class="form-heading"><h2>A few details.</h2><button class="text-link" type="button" data-sample-details>Use example details</button></div><p class="form-description">These stay in this tab and are not included in the saved demo summary.</p>${textField("name", "Full name", "text", customer.name, "Ada Example", 80)}<div class="field-row">${textField("email", "Email address", "email", customer.email, "ada@example.com", 254)}${textField("phone", "Nigerian mobile number", "tel", customer.phone, "08012345678", 20)}</div><h2 class="form-subheading">Where\u2019s it headed?</h2><div class="field-row"><div class="field"><label for="checkout-city">City</label><div data-checkout-city></div></div><div class="field"><label for="checkout-area">Area</label><div data-checkout-area></div></div></div><p class="field-error" id="checkout-location-error"></p>${textField("address", "Street address & landmark", "text", customer.address, "12 Example Street, near the main gate", 200)}<div class="field"><label for="checkout-note">A note for delivery <span class="optional">(optional)</span></label><textarea id="checkout-note" name="note" maxlength="250" rows="3" placeholder="Anything helpful to know?" aria-describedby="checkout-note-error">${escapeHTML(customer.note || "")}</textarea><p class="field-error" id="checkout-note-error"></p></div><button class="button button-dark full-width" type="submit" data-review-order>Review demo order ${icon("arrow-right", 18)}</button><p class="fine-print checkout-form-note">By continuing, you\u2019re trying a local preview, not making a purchase.</p></form>`;
+        return `<form class="checkout-form" autocomplete="off" novalidate><div class="form-heading"><h2>Contact details</h2><button class="text-link" type="button" data-sample-details>Use example details</button></div><p class="form-description">These stay in this tab and are not included in the saved demo summary.</p>${textField("name", "Full name", "text", customer.name, "Ada Example", 80)}<div class="field-row">${textField("email", "Email address", "email", customer.email, "ada@example.com", 254)}${textField("phone", "Nigerian mobile number", "tel", customer.phone, "08012345678", 20)}</div><h2 class="form-subheading">Delivery address</h2><div class="field-row"><div class="field"><label for="checkout-city">City</label><div data-checkout-city></div></div><div class="field"><label for="checkout-area">Area</label><div data-checkout-area></div></div></div><p class="field-error" id="checkout-location-error"></p>${textField("address", "Street address & landmark", "text", customer.address, "12 Example Street, near the main gate", 200)}<div class="field"><label for="checkout-note">A note for delivery <span class="optional">(optional)</span></label><textarea id="checkout-note" name="note" maxlength="250" rows="3" placeholder="Anything helpful to know?" aria-describedby="checkout-note-error">${escapeHTML(customer.note || "")}</textarea><p class="field-error" id="checkout-note-error"></p></div><button class="button button-dark full-width" type="submit" data-review-order>Review demo order ${icon("arrow-right", 18)}</button></form>`;
       }
       function reviewMarkup() {
         const quote = quoteDelivery(locationDraft, store2.getState().cart);
         reviewedKind = quote.kind;
-        return `<div class="review-details"><div class="form-heading"><h2>Headed to your doorstep.</h2><button type="button" class="text-link" data-edit-delivery>Edit details</button></div><div class="review-address"><strong>${escapeHTML(customer.name)}</strong><p>${escapeHTML(customer.address)}</p><p>${escapeHTML(locationLabel(locationDraft))}</p><p>${escapeHTML(customer.email)}<br>${escapeHTML(customer.phone)}</p>${customer.note ? `<p class="review-note">Note: ${escapeHTML(customer.note)}</p>` : ""}</div><div class="review-payment">${icon("shield", 22)}<div><h3>No payment in this preview.</h3><p>No card details, transfer, or payment provider. The next button creates a demo summary in your browser only.</p></div></div><div class="review-window"><p class="eyebrow">Your illustrative delivery window</p><strong>${escapeHTML(quote.headline)}</strong><p>${escapeHTML(quote.detail)}</p></div><button class="button button-dark full-width" type="button" data-confirm-demo>Confirm demo summary ${icon("check", 18)}</button><p class="fine-print checkout-form-note">Not a real order. Nothing will be charged or dispatched.</p><button class="text-link review-back" type="button" data-edit-delivery>${icon("arrow-left", 15)} Back to delivery details</button></div>`;
+        return `<div class="review-details"><div class="form-heading"><h2>Delivery details</h2><button type="button" class="text-link" data-edit-delivery>Edit details</button></div><div class="review-address"><strong>${escapeHTML(customer.name)}</strong><p>${escapeHTML(customer.address)}</p><p>${escapeHTML(locationLabel(locationDraft))}</p><p>${escapeHTML(customer.email)}<br>${escapeHTML(customer.phone)}</p>${customer.note ? `<p class="review-note">Note: ${escapeHTML(customer.note)}</p>` : ""}</div><div class="review-payment">${icon("shield", 22)}<div><h3>No payment in this preview.</h3><p>No card details, transfer, or payment provider. The next button creates a demo summary in your browser only.</p></div></div><div class="review-window"><p class="eyebrow">Your illustrative delivery window</p><strong>${escapeHTML(quote.headline)}</strong><p>${escapeHTML(quote.detail)}</p></div><button class="button button-dark full-width" type="button" data-confirm-demo>Confirm demo summary ${icon("check", 18)}</button><button class="text-link review-back" type="button" data-edit-delivery>${icon("arrow-left", 15)} Back to delivery details</button></div>`;
       }
       function mountFormSelects() {
         citySelect = mountSelect(root.querySelector("[data-checkout-city]"), { id: "checkout-city", label: "Delivery city", name: "city", placeholder: "Choose city", value: locationDraft.city, options: cityOptions(), onChange: (value) => {
@@ -2834,7 +3018,7 @@
           return;
         }
         summary.hidden = false;
-        summary.innerHTML = `<h2>A few details need a second look.</h2><ul>${Object.entries(errors).map(([key, message]) => `<li><button class="text-link" type="button" data-error-field="${key}">${escapeHTML(message)}</button></li>`).join("")}</ul>`;
+        summary.innerHTML = `<h2>Please check these fields</h2><ul>${Object.entries(errors).map(([key, message]) => `<li><button class="text-link" type="button" data-error-field="${key}">${escapeHTML(message)}</button></li>`).join("")}</ul>`;
         if (focus) summary.focus();
       }
       function refreshErrors() {
@@ -2951,10 +3135,10 @@
         return () => {
         };
       }
-      root.innerHTML = `<section class="container confirmation-page"><div class="confirmation-heading"><span class="confirmation-check">${icon("check", 30)}</span><p class="eyebrow">Demo complete. Not a real order.</p><h1>A little less waiting.<br>A lot of good tech.</h1><p>You\u2019ve tried the sixhours experience. Your demo summary is below.<br> <strong>No payment was taken. Nothing will be dispatched.</strong></p><p class="demo-reference">${escapeHTML(summary.id)}</p></div><div class="confirmation-summary"><div class="confirmation-topline"><div><p class="eyebrow">Illustrative delivery area</p><strong>${escapeHTML(locationLabel(summary.location))}</strong></div><div><p class="eyebrow">Illustrative window</p><strong>${escapeHTML(summary.delivery.headline)}</strong></div></div><div class="confirmation-items">${summary.items.map((item) => {
+      root.innerHTML = `<section class="container confirmation-page"><div class="confirmation-heading"><span class="confirmation-check">${icon("check", 30)}</span><h1>Demo order complete</h1><p>Your demo summary is below. <strong>No payment was taken and nothing will be dispatched.</strong></p><p class="demo-reference">${escapeHTML(summary.id)}</p></div><div class="confirmation-summary"><div class="confirmation-topline"><div><p class="eyebrow">Illustrative delivery area</p><strong>${escapeHTML(locationLabel(summary.location))}</strong></div><div><p class="eyebrow">Illustrative window</p><strong>${escapeHTML(summary.delivery.headline)}</strong></div></div><div class="confirmation-items">${summary.items.map((item) => {
         const product2 = getProduct(item.productId);
         return `<div class="confirmation-item">${product2 ? imageMarkup(product2.images[0], product2.name) : ""}<div><h2>${escapeHTML(item.name)}</h2><p>${escapeHTML(item.option)} \xB7 Qty ${item.quantity}</p></div><strong>${money(item.lineTotal)}</strong></div>`;
-      }).join("")}</div><div class="confirmation-total"><div><span>Subtotal</span><span>${money(summary.subtotal)}</span></div><div><span>Sample delivery</span><span>${money(summary.fee)}</span></div><div><strong>Preview total</strong><strong>${money(summary.total)}</strong></div></div></div><p class="fine-print text-center">${store2.getState().storageAvailable ? "This summary is stored in this browser only. It is not a receipt or purchase confirmation." : "Browser storage is blocked. This demo summary is available for this session only."}<br>Your contact details and street address are not saved in it.</p><div class="confirmation-actions"><a class="button button-dark button-lift" href="#shop">Keep exploring ${icon("arrow-right", 18)}</a><button class="inline-link" type="button" data-action="open-promise">Read the six-hour promise ${icon("arrow-up-right", 17)}</button></div></section>`;
+      }).join("")}</div><div class="confirmation-total"><div><span>Subtotal</span><span>${money(summary.subtotal)}</span></div><div><span>Sample delivery</span><span>${money(summary.fee)}</span></div><div><strong>Preview total</strong><strong>${money(summary.total)}</strong></div></div></div><p class="fine-print text-center">${store2.getState().storageAvailable ? "This summary is stored in this browser only. It is not a receipt or purchase confirmation." : "Browser storage is blocked. This demo summary is available for this session only."}<br>Your contact details and street address are not saved in it.</p><div class="confirmation-actions"><a class="button button-dark" href="#shop">Keep shopping ${icon("arrow-right", 18)}</a><button class="inline-link" type="button" data-action="open-promise">How delivery works ${icon("arrow-right", 16)}</button></div></section>`;
       return () => {
       };
     }
@@ -2963,23 +3147,24 @@
 
   // src/features/policies.js
   function promiseBody() {
-    return `<p class="policy-lead">Six hours. One simple idea: your everyday upgrade shouldn\u2019t keep you waiting.</p><div class="policy-callout">Working design preview only. The coverage, fees, stock, and operating window below are proposed settings, not a verified delivery service.</div><div class="policy-section"><h3>The doorstep comes first.</h3><p>Selected areas in Lagos and Abuja are supported. Choose your area before checkout to see whether the preview can offer a six-hour window.</p><button class="inline-link" type="button" data-action="open-delivery">Check my area ${icon("arrow-right", 17)}</button></div><div class="policy-section"><h3>A clear order window.</h3><p>The proposed order window is daily, ${policyLabels.orderWindow} (West Africa Time). For eligible items confirmed during that window, the six-hour clock begins at confirmation.</p><p>Before ${policyLabels.startTime}, the window starts at ${policyLabels.startTime} that day. At or after ${policyLabels.cutoffTime}, the next window starts at ${policyLabels.startTime} the following day. We never label an after-cutoff order as arriving in six hours from now.</p></div><div class="policy-section"><h3>Available means available in your city.</h3><p>Every item in your bag must have enough illustrative stock in the selected city. If it doesn\u2019t, adjust your bag or change your area before continuing.</p></div><div class="policy-section"><h3>No surprise delivery fees.</h3><p>The sample fee is ${money(DELIVERY_POLICY.cities[0].fee)} in supported Lagos areas and ${money(DELIVERY_POLICY.cities[1].fee)} in supported Abuja areas. Your preview total is shown before confirmation.</p></div><div class="policy-section"><h3>A promise to verify before launch.</h3><p>Real courier coverage, full-address serviceability, live inventory, payment confirmation, dispatch, tracking, exceptions, returns, and remedies for late delivery must be established before this becomes a live store.</p></div>`;
+    return `<div class="policy-callout">Preview settings. Coverage, fees, stock and hours are proposals, not a live delivery service.</div><div class="policy-section"><h3>Coverage</h3><p>Selected areas in Lagos and Abuja. Choose your area before checkout to see whether a six-hour window is available.</p><button class="inline-link" type="button" data-action="open-delivery">Check my area ${icon("arrow-right", 17)}</button></div><div class="policy-section"><h3>Order window</h3><p>Orders are accepted daily, ${policyLabels.orderWindow} (West Africa Time). For eligible items, the six-hour clock starts when the order is confirmed.</p><p>Before ${policyLabels.startTime}, the window starts at ${policyLabels.startTime} that day. At or after ${policyLabels.cutoffTime}, it starts at ${policyLabels.startTime} the next day. An order placed after the cutoff is never shown as arriving in six hours.</p></div><div class="policy-section"><h3>Stock</h3><p>Every item in your bag must be in stock in your city. If one isn\u2019t, reduce the quantity, remove it or change your area.</p></div><div class="policy-section"><h3>Delivery fee</h3><p>${money(DELIVERY_POLICY.cities[0].fee)} in supported Lagos areas and ${money(DELIVERY_POLICY.cities[1].fee)} in supported Abuja areas. The full total is shown before you confirm.</p></div><div class="policy-section"><h3>Before launch</h3><p>Courier coverage, address checks, live inventory, payment, dispatch, tracking, returns and late-delivery remedies all need to be in place before this becomes a live store.</p></div>`;
   }
   function createPoliciesFeature({ overlay: overlay2 }) {
     function openPromise() {
-      overlay2.open({ title: "The six-hour promise.", kind: "policy", content: `<div class="policy-body">${promiseBody()}</div>` });
+      overlay2.open({ title: "Six-hour delivery", kind: "policy", content: `<div class="policy-body">${promiseBody()}</div>` });
     }
     function openReturns() {
-      overlay2.open({ title: "Returns & warranty.", kind: "policy", content: `<div class="policy-body"><p class="serif panel-intro">Good to know,<br>before it\u2019s yours.</p><div class="policy-callout">There are no real purchases, warranties, or returns in this HTML preview.</div><div class="policy-section"><h3>What the preview does</h3><p>You can explore products, choose options, build a bag, check an illustrative delivery area, and prepare a demo summary. No purchase contract or dispatch is created.</p></div><div class="policy-section"><h3>Before a real store goes live</h3><p>The retailer must publish the applicable return period, product-condition requirements, warranty coverage, proof-of-purchase requirements, and a working support contact. These depend on the supplier, product, and applicable consumer rights.</p></div><div class="policy-section"><h3>Product compatibility matters.</h3><p>Check your exact device, connector, network model, regional variant, and box contents with the retailer before a real purchase. Sample descriptions here are for browsing and design review.</p></div><button class="inline-link" type="button" data-action="open-help">Back to the help desk ${icon("arrow-right", 17)}</button></div>` });
+      overlay2.open({ title: "Returns & warranty", kind: "policy", content: `<div class="policy-body"><p class="panel-intro">Returns and warranty in this preview.</p><div class="policy-callout">There are no real purchases, warranties, or returns in this HTML preview.</div><div class="policy-section"><h3>What the preview does</h3><p>You can explore products, choose options, build a bag, check an illustrative delivery area, and prepare a demo summary. No purchase contract or dispatch is created.</p></div><div class="policy-section"><h3>Before a real store goes live</h3><p>The retailer must publish the applicable return period, product-condition requirements, warranty coverage, proof-of-purchase requirements, and a working support contact. These depend on the supplier, product, and applicable consumer rights.</p></div><div class="policy-section"><h3>Product compatibility matters.</h3><p>Check your exact device, connector, network model, regional variant, and box contents with the retailer before a real purchase. Sample descriptions here are for browsing and design review.</p></div><button class="inline-link" type="button" data-action="open-help">Back to the help desk ${icon("arrow-right", 17)}</button></div>` });
     }
     function openPrivacy() {
-      overlay2.open({ title: "Privacy in this preview.", kind: "policy", content: `<div class="policy-body"><p class="serif panel-intro">Just a preview.<br>Your details stay here.</p><div class="policy-section"><h3>No checkout service is connected.</h3><p>Your checkout inputs are handled in browser memory only. Use example details. This preview does not send them to a server, courier, email provider, or payment processor.</p></div><div class="policy-section"><h3>What the browser remembers</h3><p>Where browser storage is available, this preview remembers your bag, selected area, and last demo summary. That summary contains products, totals, city, and area, not your name, email, phone number, or street address. You can remove this data by clearing this site\u2019s browser storage.</p><p>If storage is blocked, the same interactions work in this tab without cross-reload persistence.</p></div><div class="policy-section"><h3>Local assets. No tracking.</h3><p>Fonts, icons, and photographs are bundled locally. No analytics, advertising, or external requests are added by the storefront.</p></div><div class="policy-section"><h3>Imagery and catalogue</h3><p>Lifestyle photography is AI-generated. Product photographs are sourced from public retailer listings for this design preview. Font and product imagery rights, actual specifications, prices, and inventory must be verified before commercial use.</p></div></div>` });
+      overlay2.open({ title: "Privacy", kind: "policy", content: `<div class="policy-body"><p class="panel-intro">Your details stay in this browser.</p><div class="policy-section"><h3>No checkout service is connected.</h3><p>Your checkout inputs are handled in browser memory only. Use example details. This preview does not send them to a server, courier, email provider, or payment processor.</p></div><div class="policy-section"><h3>What the browser remembers</h3><p>Where browser storage is available, this preview remembers your bag, selected area, and last demo summary. That summary contains products, totals, city, and area, not your name, email, phone number, or street address. You can remove this data by clearing this site\u2019s browser storage.</p><p>If storage is blocked, the same interactions work in this tab without cross-reload persistence.</p></div><div class="policy-section"><h3>Local assets. No tracking.</h3><p>Fonts, icons, and photographs are bundled locally. No analytics, advertising, or external requests are added by the storefront.</p></div><div class="policy-section"><h3>Imagery and catalogue</h3><p>Lifestyle photography is AI-generated. Product photographs are sourced from public retailer listings for this design preview. Font and product imagery rights, actual specifications, prices, and inventory must be verified before commercial use.</p></div></div>` });
     }
     function openHelp() {
-      overlay2.open({ title: "A little help.", kind: "help", content: `<div class="help-intro"><p class="eyebrow">The sixhours help guide</p><p class="serif panel-intro">Let\u2019s make<br>this easy.</p><p>A few answers, without the wait.</p></div><div class="help-links"><button type="button" data-action="open-delivery">${icon("pin", 22)}<span><strong>Is my area covered?</strong><span>Check your area, fee, and delivery window.</span></span>${icon("arrow-right", 18)}</button><button type="button" data-action="open-promise">${icon("clock", 22)}<span><strong>The six-hour promise</strong><span>How the order window and stock rules work.</span></span>${icon("arrow-right", 18)}</button><button type="button" data-action="open-returns">${icon("package", 22)}<span><strong>Returns & product information</strong><span>Compatibility, box contents, and preview limits.</span></span>${icon("arrow-right", 18)}</button><button type="button" data-action="open-privacy">${icon("shield", 22)}<span><strong>Your details in the preview</strong><span>What is stored and what is never sent.</span></span>${icon("arrow-right", 18)}</button></div><div class="policy-callout">This is a local help guide, not a live chat. No support team or messaging service is connected.</div>` });
+      overlay2.open({ title: "Help", kind: "help", content: `<div class="help-intro"><p>Answers about delivery, returns and this preview.</p></div><div class="help-links"><button type="button" data-action="open-delivery">${icon("pin", 22)}<span><strong>Is my area covered?</strong><span>Check your area, fee, and delivery window.</span></span>${icon("arrow-right", 18)}</button><button type="button" data-action="open-promise">${icon("clock", 22)}<span><strong>The six-hour promise</strong><span>How the order window and stock rules work.</span></span>${icon("arrow-right", 18)}</button><button type="button" data-action="open-returns">${icon("package", 22)}<span><strong>Returns & product information</strong><span>Compatibility, box contents, and preview limits.</span></span>${icon("arrow-right", 18)}</button><button type="button" data-action="open-privacy">${icon("shield", 22)}<span><strong>Your details in the preview</strong><span>What is stored and what is never sent.</span></span>${icon("arrow-right", 18)}</button></div><div class="policy-callout">This is a local help guide, not a live chat. No support team or messaging service is connected.</div>` });
     }
     function mountPromise(root) {
-      root.innerHTML = `<section class="promise-page-intro"><div class="container"><p class="eyebrow">The six-hour promise</p><h1>Good things don\u2019t<br>have to take forever.</h1><p>The gadgets you want. A little less waiting.</p><button class="button button-dark button-lift" type="button" data-action="open-delivery">Check your doorstep ${icon("pin", 18)}</button></div></section><section class="container policy-page"><div class="policy-page-aside"><p class="promise-page-number">6<span>hours, not days.</span></p><p>Selected areas in<br>Lagos + Abuja.</p><a class="inline-link" href="#shop">Find your everyday upgrade ${icon("arrow-right", 17)}</a></div><div class="policy-body"><h2 class="sr-only">The delivery conditions in detail</h2>${promiseBody()}</div></section>`;
+      const areaCount = DELIVERY_POLICY.cities.reduce((sum, city) => sum + city.areas.length, 0);
+      root.innerHTML = `<section class="shop-intro promise-intro"><div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#home">Home</a>${icon("chevron-right", 13)}<span>Six-hour delivery</span></nav><h1>Six-hour delivery</h1><p>How the order window, coverage and stock rules work.</p></div></section><section class="container promise-facts" aria-label="Delivery at a glance"><div><span>Order window</span><strong>${policyLabels.startTime} \u2013 ${policyLabels.cutoffTime}</strong><p>Daily, West Africa Time</p></div><div><span>Delivery fee</span><strong>${money(DELIVERY_POLICY.cities[0].fee)} \u00b7 ${money(DELIVERY_POLICY.cities[1].fee)}</strong><p>Lagos \u00b7 Abuja</p></div><div><span>Coverage</span><strong>${areaCount} areas</strong><p>In Lagos and Abuja</p></div></section><section class="container policy-page"><div class="policy-page-aside"><h2>The rules</h2><p>Check your area to see your window and fee.</p><button class="button button-dark" type="button" data-action="open-delivery">${icon("pin", 18)} Check your area</button></div><div class="policy-body">${promiseBody()}</div></section>`;
       return () => {
       };
     }
@@ -2994,25 +3179,18 @@
     { label: "AirTag", href: "#product/airtag-pack" }
   ];
   var gifting = [
-    { label: "Gift items & bundles", href: "#bundles" },
-    { label: "The workday edit", href: "#bundle/workday-edit" },
-    { label: "Everyday essentials", href: "#bundle/everyday-essentials" }
+    { label: "All gift sets", href: "#bundles" },
+    { label: "The Workday Edit", href: "#bundle/workday-edit" },
+    { label: "Everyday Essentials", href: "#bundle/everyday-essentials" }
   ];
   var tree = [
-    { label: "Shop", children: [
-      { label: "Phones", children: [{ label: "All phones", href: "#shop/phones" }, { label: "iPhone", href: "#shop/phones?q=iPhone" }, { label: "Samsung", href: "#shop/phones?q=Samsung" }] },
-      { label: "Laptops", href: "#shop/laptops" },
-      { label: "Audio & Sound", href: "#shop/audio" },
-      { label: "Tablets", href: "#shop/tablets" },
-      { label: "Accessories", children: accessories },
-      { label: "Gifting", children: gifting }
-    ] },
+    { label: "Shop all", href: "#shop" },
     { label: "Phones", href: "#shop/phones" },
     { label: "Laptops", href: "#shop/laptops" },
     { label: "Tablets", href: "#shop/tablets" },
-    { label: "Accessories", children: accessories },
-    { label: "Audio & Sound", href: "#shop/audio" },
-    { label: "Gifting", children: gifting }
+    { label: "Audio", href: "#shop/audio" },
+    { label: "Accessories", children: [{ label: "All accessories", href: "#shop/accessories" }, ...accessories] },
+    { label: "Gift sets", children: gifting }
   ];
   function menuItems(items, nested = false) {
     return `<ul class="${nested ? "menu-sublist" : "menu-links"}">${items.map((item) => {
@@ -3023,38 +3201,19 @@
   }
   function createNavigationFeature({ overlay: overlay2 }) {
     function openMenu() {
-      overlay2.open({ title: "Main navigation", kind: "menu", content: `<nav aria-label="Browse the store">${menuItems(tree)}</nav>`, onMount: (root) => {
-        root.closest("dialog").querySelector("#overlay-title").innerHTML = '<img src="images/brand/wordmark.svg" alt="Main navigation: sixhours" width="405" height="109">';
-        const animations = /* @__PURE__ */ new Map();
+      overlay2.open({ title: "Main navigation", kind: "menu", content: `<nav aria-label="Browse the store">${menuItems(tree)}</nav><div class="menu-utility"><button type="button" class="button button-light full-width" data-action="open-delivery">${icon("pin", 18)} Check your area</button><button type="button" class="text-arrow" data-action="open-help">Help centre ${icon("arrow-right", 16)}</button></div>`, onMount: (root) => {
+        root.closest("dialog").querySelector("#overlay-title").innerHTML = '<img src="images/brand/wordmark.svg" alt="Main navigation: sixhours" width="140" height="38">';
         const click = (event) => {
           const button = event.target.closest("[data-menu-toggle]");
           if (!button) return;
           const panel = root.querySelector(`#${button.getAttribute("aria-controls")}`);
           const opening = button.getAttribute("aria-expanded") !== "true";
-          const from = panel.hidden ? 0 : panel.getBoundingClientRect().height;
-          animations.get(panel)?.cancel();
           button.setAttribute("aria-expanded", String(opening));
-          panel.hidden = false;
-          const to = opening ? panel.scrollHeight : 0;
-          const finish = () => {
-            panel.hidden = !opening;
-            panel.style.height = "";
-            panel.style.overflow = "";
-            animations.delete(panel);
-          };
-          if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            finish();
-            return;
-          }
-          panel.style.overflow = "hidden";
-          const animation = panel.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 400, easing: "cubic-bezier(.445,.05,.55,.95)" });
-          animations.set(panel, animation);
-          animation.onfinish = finish;
+          toggleCollapse(panel, opening);
         };
         root.addEventListener("click", click);
         return () => {
           root.removeEventListener("click", click);
-          animations.forEach((animation) => animation.cancel());
         };
       } });
     }
@@ -3065,7 +3224,7 @@
   var buttonLabel = (availability) => availability.available ? "View set" : availability.reason === "city" ? "Unavailable" : "Adjust your bag";
   function bundleCard(bundle, { city = null, lines = [] } = {}) {
     const availability = bundleAvailability(lines, bundle.id, city);
-    return `<article class="product-card bundle-card" data-bundle-card="${bundle.id}"><div class="product-media"><a class="product-photo" href="#bundle/${bundle.id}" aria-label="Explore ${escapeHTML(bundle.name)}">${imageMarkup(bundle.image, `${bundle.name}, two actual catalogue products`)}</a><button type="button" class="quick-view icon-button" data-action="open-bundle" data-bundle="${bundle.id}" aria-label="Quick view ${escapeHTML(bundle.name)}">${icon("eye", 19)}</button></div><div class="product-info"><h3><a href="#bundle/${bundle.id}">${escapeHTML(bundle.name)}</a></h3>${bundle.sampleStars ? sampleRating() : '<span class="sample-rating is-empty" aria-hidden="true"></span>'}<p class="product-price">${money(bundlePrice(bundle))}</p></div><button type="button" class="card-add" data-action="open-bundle" data-bundle="${bundle.id}" title="${escapeHTML(availability.message)}" ${!availability.available ? "disabled" : ""}>${buttonLabel(availability)}</button></article>`;
+    return `<article class="product-card bundle-card" data-bundle-card="${bundle.id}"><div class="product-media"><a class="product-photo" href="#bundle/${bundle.id}" aria-label="Explore ${escapeHTML(bundle.name)}">${imageMarkup(bundle.image, `${bundle.name}, two actual catalogue products`)}</a></div><div class="product-info"><h3><a href="#bundle/${bundle.id}">${escapeHTML(bundle.name)}</a></h3><p class="product-price">${money(bundlePrice(bundle))}</p></div><button type="button" class="card-add" data-action="open-bundle" data-bundle="${bundle.id}" title="${escapeHTML(availability.message)}" ${!availability.available ? "disabled" : ""}>${buttonLabel(availability)}</button></article>`;
   }
   function updateBundleCards(root, state) {
     root.querySelectorAll("[data-bundle-card]").forEach((card2) => {
@@ -3083,12 +3242,12 @@
   function createBundlesFeature(context2) {
     const { store: store2, overlay: overlay2, toast: toast2 } = context2;
     function renderHome() {
-      document.querySelector("#home-bundles").innerHTML = bundles.map((bundle) => bundleCard(bundle, { city: store2.getState().location?.city, lines: store2.getState().cart })).join("");
+      document.querySelector("#home-bundles").innerHTML = bundles.slice(0, 4).map((bundle) => bundleCard(bundle, { city: store2.getState().location?.city, lines: store2.getState().cart })).join("");
     }
     store2.subscribe((state) => updateBundleCards(document.querySelector("#home-bundles"), state));
     function details(bundle, heading = "h2") {
       const statusId = uniqueId("bundle-availability");
-      return `<div class="bundle-details" data-focus-scope><${heading}>${escapeHTML(bundle.name)}</${heading}><p class="bundle-description">${escapeHTML(bundle.description)}</p><ul class="bundle-components">${bundleItems(bundle).map((item) => `<li><a href="#product/${item.product.id}">${escapeHTML(item.product.name)}</a><span>${item.quantity} \xD7 ${escapeHTML(item.variant.label)} \xB7 ${money(item.lineTotal)}</span></li>`).join("")}</ul><p class="bundle-total"><span>Set total</span><strong>${money(bundlePrice(bundle))}</strong></p><button class="button button-dark full-width" type="button" data-action="add-bundle" data-bundle="${bundle.id}" data-bundle-add aria-describedby="${statusId}">Add set to bag ${icon("plus", 19)}</button><p class="fine-print bundle-availability" id="${statusId}" data-bundle-status role="status"></p><p class="fine-print bundle-details-note">Sample prices. The total is the sum of these products; there is no additional discount or separate set inventory. Components are added together or not at all.</p>${bundle.id === "creative-kit" ? '<p class="fine-print bundle-details-note">Apple Pencil Pro requires a compatible iPad. Confirm the exact model and compatibility before a real purchase.</p>' : ""}</div>`;
+      return `<div class="bundle-details" data-focus-scope><${heading}>${escapeHTML(bundle.name)}</${heading}><p class="bundle-description">${escapeHTML(bundle.description)}</p><ul class="bundle-components">${bundleItems(bundle).map((item) => `<li><a href="#product/${item.product.id}">${escapeHTML(item.product.name)}</a><span>${item.quantity} \xD7 ${escapeHTML(item.variant.label)} \xB7 ${money(item.lineTotal)}</span></li>`).join("")}</ul><p class="bundle-total"><span>Set total</span><strong>${money(bundlePrice(bundle))}</strong></p><button class="button button-dark full-width" type="button" data-action="add-bundle" data-bundle="${bundle.id}" data-bundle-add aria-describedby="${statusId}">Add set to bag ${icon("plus", 19)}</button><p class="fine-print bundle-availability" id="${statusId}" data-bundle-status role="status"></p><p class="fine-print bundle-details-note">The set price is the sum of its products. Both are added to your bag together.</p>${bundle.id === "creative-kit" ? '<p class="fine-print bundle-details-note">Apple Pencil Pro requires a compatible iPad. Confirm the exact model and compatibility before a real purchase.</p>' : ""}</div>`;
     }
     function mountAvailability(root, bundle) {
       const update = () => {
@@ -3105,7 +3264,7 @@
     function openBundle(button) {
       const bundle = getBundle(button.dataset.bundle);
       if (!bundle) return;
-      overlay2.open({ title: "A considered set.", kind: "bundle", content: `<div class="quickview-layout"><a class="quickview-image" href="#bundle/${bundle.id}" aria-label="View full set details">${imageMarkup(bundle.image, bundle.name, "bundle-preview-image", true)}</a><div class="quickview-details">${details(bundle)}</div></div>`, onMount: (root) => mountAvailability(root, bundle) });
+      overlay2.open({ title: "Gift set", kind: "bundle", skeleton: skeletonMarkup("quickview"), content: `<div class="quickview-layout"><a class="quickview-image" href="#bundle/${bundle.id}" aria-label="View full set details">${imageMarkup(bundle.image, bundle.name, "bundle-preview-image", true)}</a><div class="quickview-details">${details(bundle)}</div></div>`, onMount: (root) => mountAvailability(root, bundle) });
     }
     function addBundle(button) {
       const state = store2.getState();
@@ -3120,7 +3279,7 @@
       toast2(`${getBundle(button.dataset.bundle).name} added as its component products.`);
     }
     function mountCollection(root) {
-      root.innerHTML = `<section class="shop-intro"><div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#home">Home</a>${icon("chevron-right", 13)}<span>Gift Sets</span></nav><h1>Gift Items &amp; Bundles</h1><p>Thoughtful pairs, made from the actual products in the collection. Sample prices.</p></div></section><section class="merch-container shop-section"><h2 class="sr-only">Gift sets in this collection</h2><div class="product-grid" data-bundle-collection></div></section>`;
+      root.innerHTML = `<section class="shop-intro"><div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#home">Home</a>${icon("chevron-right", 13)}<span>Gift sets</span></nav><h1>Gift sets</h1><p>Pairs built from products in the collection. Sample prices.</p></div></section><section class="merch-container shop-section"><h2 class="sr-only">Gift sets in this collection</h2><div class="product-grid" data-bundle-collection></div></section>`;
       const render = () => {
         root.querySelector("[data-bundle-collection]").innerHTML = bundles.map((bundle) => bundleCard(bundle, { city: store2.getState().location?.city, lines: store2.getState().cart })).join("");
       };
@@ -3131,18 +3290,17 @@
       const bundle = getBundle(id);
       if (!bundle) return () => {
       };
-      root.innerHTML = `<section class="container bundle-page"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#home">Home</a>${icon("chevron-right", 13)}<a href="#bundles">Gift Items &amp; Bundles</a>${icon("chevron-right", 13)}<span>${escapeHTML(bundle.name)}</span></nav><div class="product-layout"><div class="product-main-image">${imageMarkup(bundle.image, bundle.name, "bundle-preview-image", true)}</div><div>${details(bundle, "h1")}</div></div></section>`;
+      root.innerHTML = `<section class="container bundle-page"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#home">Home</a>${icon("chevron-right", 13)}<a href="#bundles">Gift sets</a>${icon("chevron-right", 13)}<span>${escapeHTML(bundle.name)}</span></nav><div class="product-layout"><div class="product-main-image">${imageMarkup(bundle.image, bundle.name, "bundle-preview-image", true)}</div><div>${details(bundle, "h1")}</div></div></section>`;
       return mountAvailability(root, bundle);
     }
     function openBusiness() {
-      overlay2.open({ title: "Thoughtful business gifting.", kind: "policy", content: `<div class="business-body"><h3 class="business-lead">Useful tech.<br>A thoughtful gesture.</h3><p>Explore the eight curated sets or build a bag from the individual catalogue products. Every set lists its exact components and sample total before you add it.</p><p>This is a working design preview. Bulk quantities are limited by the same illustrative city stock as individual products. No live quote, customization, corporate account or sales team is connected.</p><a class="button button-dark" href="#bundles">Explore gift sets ${icon("arrow-right", 18)}</a><p><button type="button" class="text-link" data-action="open-delivery">Check the proposed delivery areas and fees</button></p></div>` });
+      overlay2.open({ title: "Business gifting", kind: "policy", content: `<div class="business-body"><h3 class="business-lead">Tech gifts for teams and clients.</h3><p>Explore the eight curated sets or build a bag from the individual catalogue products. Every set lists its exact components and sample total before you add it.</p><p>This is a working design preview. Bulk quantities are limited by the same illustrative city stock as individual products. No live quote, customization, corporate account or sales team is connected.</p><a class="button button-dark" href="#bundles">Explore gift sets ${icon("arrow-right", 18)}</a><p><button type="button" class="text-link" data-action="open-delivery">Check the proposed delivery areas and fees</button></p></div>` });
     }
     return { renderHome, mountCollection, mountBundle, actions: { "open-bundle": openBundle, "add-bundle": addBundle, "open-business": openBusiness } };
   }
 
   // src/features/newsletter.js
-  var DISMISSED_KEY = "sixhours:signup-dismissed";
-  function mountLocalForm(form, feedback, onValid = () => {
+    function mountLocalForm(form, feedback, onValid = () => {
   }) {
     const submit = (event) => {
       event.preventDefault();
@@ -3173,163 +3331,16 @@
       form.removeEventListener("input", input);
     };
   }
-  function createNewsletterFeature({ overlay: overlay2 }) {
-    let dismissed = false;
-    try {
-      dismissed = sessionStorage.getItem(DISMISSED_KEY) === "1";
-    } catch {
-    }
-    let loadTimer;
-    let idleTimer;
-    const dismiss = () => {
-      dismissed = true;
-      clearTimeout(loadTimer);
-      clearTimeout(idleTimer);
-      try {
-        sessionStorage.setItem(DISMISSED_KEY, "1");
-      } catch {
-      }
-    };
+  function createNewsletterFeature() {
     const footerForm = document.querySelector("[data-newsletter-form]");
-    mountLocalForm(footerForm, document.querySelector("#newsletter-feedback"), dismiss);
-    function showPopup() {
-      if (dismissed || overlay2.isOpen || document.visibilityState !== "visible" || document.body.dataset.route !== "home" || document.activeElement?.matches("input, textarea")) return;
-      overlay2.open({ title: "The Sixhours local form preview", kind: "newsletter", content: `<div class="signup-card"><div class="signup-copy"><h3>Good tech.<br>Less waiting.</h3><p>A little closer to the next everyday favourite.</p><form class="signup-form" novalidate><label class="sr-only" for="signup-name">First name</label><input id="signup-name" name="name" type="text" autocomplete="given-name" maxlength="80" placeholder="First Name" aria-describedby="signup-note signup-feedback"><label class="sr-only" for="signup-email">Email address</label><input id="signup-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Enter your email" aria-describedby="signup-note signup-feedback"><p class="signup-note" id="signup-note">Local preview. Nothing is sent and no subscription is created.</p><button class="button button-dark full-width" type="submit">Try the Form</button><p class="signup-feedback" id="signup-feedback" role="status"></p></form></div><img src="images/editorial/audio.jpg" alt="An illustrative listening moment with headphones and an open book" width="896" height="1152"></div>`, onMount: (root) => mountLocalForm(root.querySelector("form"), root.querySelector('[role="status"]'), dismiss), onClose: dismiss });
-    }
-    let lastActivity = 0;
-    const activity = () => {
-      if (dismissed || Date.now() - lastActivity < 500) return;
-      lastActivity = Date.now();
-      clearTimeout(idleTimer);
-      idleTimer = setTimeout(showPopup, 9e4);
-    };
-    if (!dismissed) {
-      loadTimer = setTimeout(showPopup, 3e3);
-      activity();
-      for (const event of ["pointerdown", "pointermove", "keydown", "scroll"]) window.addEventListener(event, activity, { passive: true });
-    }
-    return { showPopup };
-  }
-
-  // src/data/experience-examples.js
-  var experienceExamples = [
-    { title: "The right configuration", copy: "Choose the configuration that fits.", productId: "iphone-16" },
-    { title: "A considered setup", copy: "Useful essentials, without the clutter.", productId: "macbook-air" },
-    { title: "The delivery window", copy: "The proposed six-hour window depends on your selected area, available sample stock and confirmation within the daily order window. Check the conditions before continuing. The preview shows the next available window outside those hours, rather than promising six hours from an after-cutoff confirmation.", productId: "airpods-4" },
-    { title: "Compatibility matters", copy: "Match the accessory to your exact device and connector. Sample descriptions are not a substitute for confirming a regional model or box contents before a real purchase.", productId: "apple-adapter" },
-    { title: "A thoughtful pair", copy: "Every set lists its actual component products and adds them together against the same shared inventory.", productId: "magic-mouse" },
-    { title: "A local checkout demo", copy: "Try the complete flow using example details. No payment is taken and no real order is placed.", productId: "jbl-flip-6" }
-  ];
-
-  // src/features/experience.js
-  function card(example, number) {
-    const product2 = getProduct(example.productId);
-    return `<article class="review-card" aria-label="Preview guide ${number + 1}, not a customer review"><div class="review-person"><span class="review-avatar" aria-hidden="true">${String(number + 1).padStart(2, "0")}</span><div><strong>${escapeHTML(example.title)}</strong><p>Preview guide</p></div></div><div class="review-rating">${sampleRating({ large: true })}</div><p class="review-content">${escapeHTML(example.copy)}</p><p class="review-meta">Illustrative, not customer feedback.</p><a class="review-product" href="#product/${product2.id}">${imageMarkup(product2.images[0], "")}<span>${escapeHTML(product2.name)}</span></a></article>`;
-  }
-  function mountExperienceCarousel() {
-    const root = document.querySelector("[data-review-carousel]");
-    const track = root.querySelector(".reviews-track");
-    const viewport = root.querySelector(".reviews-window");
-    const dots = root.querySelector("[data-review-dots]");
-    const status = root.querySelector("[data-review-status]");
-    const padding = 3;
-    let visible = 3;
-    let index = padding;
-    let moving = false;
-    let timer;
-    let swipeStart;
-    let suppressClickUntil = 0;
-    let lastWidth = 0;
-    const normalize = (value) => (value + experienceExamples.length) % experienceExamples.length;
-    const current = () => normalize(index - padding);
-    const count = () => innerWidth <= 650 ? 1 : innerWidth <= 800 ? 2 : 3;
-    function updateAccessibility() {
-      const focusedCard = document.activeElement?.closest(".review-card");
-      [...track.children].forEach((element, position2) => {
-        const active2 = position2 >= index && position2 < index + visible;
-        element.inert = !active2;
-        element.setAttribute("aria-hidden", String(!active2));
-      });
-      [...dots.children].forEach((button, position2) => button.setAttribute("aria-pressed", String(position2 === current())));
-      if (focusedCard && track.contains(focusedCard) && focusedCard.inert) dots.children[current()]?.focus({ preventScroll: true });
-      status.textContent = `Preview example ${current() + 1} of ${experienceExamples.length}. These are not customer reviews.`;
-    }
-    function position(animate = true) {
-      const first = track.firstElementChild;
-      if (!first || !viewport.clientWidth) return;
-      const step = first.getBoundingClientRect().width + 20;
-      track.style.transition = animate ? "" : "none";
-      track.style.transform = `translateX(${-index * step}px)`;
-      if (!animate) {
-        track.getBoundingClientRect();
-        track.style.transition = "";
-      }
-      updateAccessibility();
-    }
-    function finish() {
-      clearTimeout(timer);
-      moving = false;
-      if (index >= experienceExamples.length + padding) index -= experienceExamples.length;
-      else if (index < padding) index += experienceExamples.length;
-      position(false);
-    }
-    function move(delta) {
-      if (moving || delta === 0) return;
-      index += delta;
-      moving = true;
-      position(true);
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) finish();
-      else timer = setTimeout(finish, 500);
-    }
-    const ordered = [...experienceExamples.slice(-padding), ...experienceExamples, ...experienceExamples.slice(0, padding)];
-    track.innerHTML = ordered.map((example, offset) => card(example, normalize(offset - padding))).join("");
-    dots.innerHTML = experienceExamples.map((_, offset) => `<button type="button" data-review-index="${offset}" aria-label="Show preview example ${offset + 1} of ${experienceExamples.length}" aria-pressed="${offset === 0}"></button>`).join("");
-    function refresh() {
-      const width = viewport.clientWidth;
-      if (!width || width === lastWidth && visible === count()) return;
-      clearTimeout(timer);
-      moving = false;
-      const selected = current();
-      visible = count();
-      index = padding + selected;
-      lastWidth = width;
-      position(false);
-    }
-    root.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-review-step]");
-      if (button) move(Number(button.dataset.reviewStep));
-      const dot = event.target.closest("[data-review-index]");
-      if (dot && !moving) move(Number(dot.dataset.reviewIndex) - current());
-    });
-    root.addEventListener("click", (event) => {
-      if (Date.now() < suppressClickUntil && event.target.closest(".review-product")) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-    }, true);
-    viewport.addEventListener("pointerdown", (event) => {
-      swipeStart = { x: event.clientX, id: event.pointerId };
-    });
-    window.addEventListener("pointerup", (event) => {
-      if (!swipeStart || swipeStart.id !== event.pointerId) return;
-      const distance = event.clientX - swipeStart.x;
-      swipeStart = null;
-      if (Math.abs(distance) > 45) {
-        suppressClickUntil = Date.now() + 250;
-        move(distance < 0 ? 1 : -1);
-      }
-    });
-    window.addEventListener("pointercancel", () => {
-      swipeStart = null;
-    });
-    window.addEventListener("resize", refresh);
-    refresh();
-    return { refresh };
+    mountLocalForm(footerForm, document.querySelector("#newsletter-feedback"));
   }
 
   // src/features/information.js
   function mountInformation() {
     const secondary = document.querySelector("[data-information-open-wide]");
+    if (!secondary) return () => {
+    };
     const media = matchMedia("(min-width: 768px)");
     const update = () => {
       secondary.open = media.matches;
@@ -3347,7 +3358,9 @@
   var store = createStore();
   var overlay = createOverlay();
   var navigationState = createNavigationState();
+  trackImageLoading();
   var toast = createToast();
+  setupDisclosures(document.querySelector(".faq-list"));
   var home = document.querySelector("#home-view");
   var routeRoot = document.querySelector("#route-view");
   var routeCleanup = () => {
@@ -3369,7 +3382,6 @@
   var policies = createPoliciesFeature(context);
   var navigation = createNavigationFeature(context);
   var bundles2 = createBundlesFeature(context);
-  var experience = mountExperienceCarousel();
   mountInformation();
   var actions = {
     ...catalog.actions,
@@ -3379,8 +3391,7 @@
     ...delivery.actions,
     ...policies.actions,
     ...navigation.actions,
-    ...bundles2.actions,
-    "back-to-top": () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })
+    ...bundles2.actions
   };
   function updateHeader(state) {
     const count = cartTotals(state.cart).count;
@@ -3396,12 +3407,56 @@
   store.subscribe(updateHeader);
   updateHeader(store.getState());
   function notFound() {
-    routeRoot.innerHTML = `<section class="container empty-state not-found">${icon("search", 36)}<h1>That page isn\u2019t here.</h1><p>Explore the gadget collection or choose a gift set.</p><a class="button button-dark" href="#shop">Shop everyday tech ${icon("arrow-right", 18)}</a></section>`;
+    routeRoot.innerHTML = `<section class="container empty-state not-found">${icon("search", 36)}<h1>Page not found</h1><p>The link may be old or mistyped.</p><a class="button button-dark" href="#shop">Shop all gadgets ${icon("arrow-right", 18)}</a></section>`;
+  }
+  var main = document.querySelector("#main");
+  var skeletonHost = document.createElement("div");
+  skeletonHost.className = "route-skeleton";
+  skeletonHost.setAttribute("aria-hidden", "true");
+  skeletonHost.hidden = true;
+  main.prepend(skeletonHost);
+  var routeTimer = null;
+  var skeletonLeaveTimer = null;
+  function skeletonKind(page, parts) {
+    if (page === "home" || page === "main") return "home";
+    if (page === "shop" && parts.length <= 2) return "shop";
+    if (page === "product" && getProduct(parts[1])) return "product";
+    if (page === "bundles") return "bundles";
+    if (page === "bundle" && getBundle(parts[1])) return "bundle";
+    if (page === "checkout") return cartTotals(store.getState().cart).count ? "checkout" : "checkout-empty";
+    if (page === "demo") return "demo";
+    if (page === "promise") return "promise";
+    return "page";
+  }
+  function showSkeleton(kind) {
+    clearTimeout(skeletonLeaveTimer);
+    skeletonHost.classList.remove("is-leaving");
+    skeletonHost.innerHTML = skeletonMarkup(kind);
+    skeletonHost.hidden = false;
+    home.hidden = true;
+    routeRoot.hidden = true;
+    main.setAttribute("aria-busy", "true");
+  }
+  function revealContent() {
+    main.removeAttribute("aria-busy");
+    [...main.children].forEach((element) => {
+      if (element === skeletonHost) return;
+      element.classList.remove("is-entering");
+      void element.offsetWidth;
+      element.classList.add("is-entering");
+    });
+    skeletonHost.classList.add("is-leaving");
+    skeletonLeaveTimer = setTimeout(() => {
+      skeletonHost.hidden = true;
+      skeletonHost.classList.remove("is-leaving");
+      skeletonHost.replaceChildren();
+    }, 460);
   }
   function renderRoute() {
     const snapshot = navigationState.arrive();
     toast.clear();
     overlay.close({ immediate: true, restoreFocus: false });
+    clearTimeout(routeTimer);
     routeCleanup();
     routeCleanup = () => {
     };
@@ -3412,12 +3467,20 @@
     const page = parts[0];
     const params = new URLSearchParams(queryString);
     const isHome = page === "home" || page === "main";
+    document.body.dataset.route = isHome ? "loading" : page;
+    document.querySelectorAll(".primary-nav [aria-current]").forEach((element) => element.removeAttribute("aria-current"));
+    [...document.querySelectorAll(".primary-nav a")].find((link) => link.getAttribute("href") === `#${rawPath}`)?.setAttribute("aria-current", "page");
+    showSkeleton(skeletonKind(page, parts));
+    if (!initial && !snapshot) window.scrollTo({ top: 0, behavior: "instant" });
+    routeTimer = setTimeout(() => mountRoute({ snapshot, rawPath, parts, page, params, isHome }), SKELETON_DELAY);
+  }
+  function mountRoute({ snapshot, rawPath, parts, page, params, isHome }) {
+    routeTimer = null;
     home.hidden = !isHome;
     routeRoot.hidden = isHome;
     document.body.dataset.route = isHome ? "home" : page;
     if (isHome) {
       document.title = "sixhours | Everyday tech. Less waiting.";
-      requestAnimationFrame(experience.refresh);
     } else if (page === "shop" && parts.length <= 2) {
       document.title = "The collection | sixhours";
       routeCleanup = catalog.mountShop(routeRoot, { category: parts[1] || "all", query: (params.get("q") || "").slice(0, 100), sort: params.get("sort"), maxPrice: params.get("maxPrice") });
@@ -3443,8 +3506,7 @@
       document.title = "Page not found | sixhours";
       notFound();
     }
-    document.querySelectorAll(".primary-nav [aria-current]").forEach((element) => element.removeAttribute("aria-current"));
-    [...document.querySelectorAll(".primary-nav a")].find((link) => link.getAttribute("href") === `#${rawPath}`)?.setAttribute("aria-current", "page");
+    revealContent();
     if (!initial && !navigationState.restore(document.body, snapshot)) {
       window.scrollTo({ top: 0, behavior: "instant" });
       focusHeading(isHome ? home : routeRoot);
@@ -3473,9 +3535,6 @@
     navigate(link.getAttribute("href"));
   });
   window.addEventListener("hashchange", renderRoute);
-  window.addEventListener("scroll", () => {
-    document.querySelector(".back-to-top").hidden = window.scrollY < 700;
-  }, { passive: true });
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
@@ -3502,7 +3561,7 @@
   catalog.renderHome();
   bundles2.renderHome();
   renderRoute();
-  createNewsletterFeature(context);
+  createNewsletterFeature();
   document.documentElement.dataset.ready = "true";
 })();
 /*! Bundled license information:
