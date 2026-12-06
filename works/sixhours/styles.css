@@ -126,10 +126,10 @@ ul, ol { list-style: none; }
 .page { padding-top: 8px; }
 
 /* ---------- Hero ----------
-   A wide dark frame: one row of equal tiles drifting through the middle and a centred line of category words
+   A full-bleed dark frame flush under the header: one row of equal tiles drifting through the middle and a centred line of category words
    that lights up the one passing the centre. The headline and buttons sit centred underneath. */
-.hero { padding-top: var(--gutter); }
-.hero-frame { display: flex; flex-direction: column; justify-content: center; gap: clamp(36px, 5vw, 72px); height: clamp(420px, calc((100vw - var(--gutter) * 2) / 2.1), calc(100svh - var(--header) - 36px - var(--gutter) - 230px)); border-radius: var(--r-xl); background: var(--night); color: #fff; overflow: hidden; }
+.hero.container { padding: 0; }
+.hero-frame { display: flex; flex-direction: column; justify-content: center; gap: clamp(36px, 5vw, 72px); height: clamp(420px, calc((100vw - var(--gutter) * 2) / 2.1), calc(100svh - var(--header) - 36px - 210px)); border-radius: 0 0 40px 40px; background: var(--night); color: #fff; overflow: hidden; }
 
 .strip { display: flex; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; user-select: none; -webkit-user-select: none; }
 .strip::-webkit-scrollbar { display: none; }
@@ -142,7 +142,7 @@ ul, ol { list-style: none; }
 .hero-line a { color: inherit; transition: color .6s var(--ease); }
 .hero-line a[aria-current] { color: #fff; }
 
-.hero-intro { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 48px 0 0; text-align: center; }
+.hero-intro { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 48px var(--gutter) 0; text-align: center; }
 .hero-title { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 4.4vw, 64px); line-height: 1.02; letter-spacing: -0.045em; color: var(--ink); text-wrap: balance; }
 .hero-ctas { display: flex; justify-content: center; gap: 10px; }
 
@@ -155,7 +155,7 @@ ul, ol { list-style: none; }
   .hero-title { font-size: clamp(40px, 6vw, 60px); }
 }
 @media (max-width: 719px) {
-  .hero-frame { height: auto; aspect-ratio: 1.1 / 1; gap: 30px; border-radius: 26px; }
+  .hero-frame { height: auto; aspect-ratio: 1.1 / 1; gap: 30px; border-radius: 0 0 28px 28px; }
   .strip-track { gap: 10px; padding: 0 5px; }
   .strip-tile { width: 132px; padding: 12px; border-radius: 16px; }
   .hero-line { padding: 0 20px; font-size: 27px; line-height: 1.08; letter-spacing: -0.04em; }
