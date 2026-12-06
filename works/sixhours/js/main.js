@@ -64,7 +64,11 @@ async function render({ keepScroll = false, instant = false } = {}) {
     document.body.dataset.route = next.name;
     view.innerHTML = page.html;
     mountView();
-    $$(".primary-nav a").forEach((link) => link.toggleAttribute("aria-current", location.hash.startsWith(link.getAttribute("href")) && link.getAttribute("href") !== "#"));
+    const section = { product: "shop", bundle: "bundles" }[next.name] || next.name;
+    $$(".primary-nav a").forEach((link) => {
+      if (link.getAttribute("href") === `#${section}`) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
   };
   const showSkeleton = page.skeleton && !keepScroll && !seenRoutes.has(next.key || next.name);
   if (next.key) seenRoutes.add(next.key);
@@ -141,8 +145,13 @@ function syncHeader(state) {
   $$("[data-header-area]").forEach((node) => (node.textContent = state.location ? locationLabel(state.location) : "Choose area"));
 }
 
+let lastCart = JSON.stringify(store.get().cart);
 store.subscribe((state) => {
   syncHeader(state);
+  const cart = JSON.stringify(state.cart);
+  // Checkout mirrors the bag: editing the bag from the drawer updates the summary (or the empty state) behind it.
+  if (cart !== lastCart && route.name === "checkout") rerender();
+  lastCart = cart;
   if (overlayKind() === "bag") refreshBag();
   if (route.name === "product") refreshBuyBox();
 });
@@ -476,7 +485,7 @@ function mountStrip(strip) {
     const cat = nearest?.dataset.cat;
     if (cat && cat !== active) {
       active = cat;
-      words.forEach((word) => word.toggleAttribute("aria-current", word.dataset.word === cat));
+      words.forEach((word) => setCurrent(word, word.dataset.word === cat));
     }
   };
   const loop = (now) => {
@@ -535,6 +544,12 @@ function mountStrip(strip) {
   };
 }
 
+/* aria-current needs an explicit "true": an empty value reads as false to assistive tech. */
+function setCurrent(node, on) {
+  if (on) node.setAttribute("aria-current", "true");
+  else node.removeAttribute("aria-current");
+}
+
 /* ---------- Product gallery: swipe, arrows, dots ---------- */
 
 function mountGallery(gallery) {
@@ -547,7 +562,7 @@ function mountGallery(gallery) {
     const target = (to + slides.length) % slides.length;
     track.scrollTo({ left: target * track.clientWidth, behavior: reducedMotion() ? "auto" : "smooth" });
   };
-  const sync = () => dots.forEach((dot, position) => dot.toggleAttribute("aria-current", position === index()));
+  const sync = () => dots.forEach((dot, position) => setCurrent(dot, position === index()));
   gallery.addEventListener("click", (event) => {
     const slide = event.target.closest("[data-slide]");
     if (slide) go(index() + Number(slide.dataset.slide));
@@ -597,7 +612,7 @@ function mountRailDots(rail) {
     const x = rail.scrollLeft;
     let active = 0;
     stops.forEach((stop, index) => { if (Math.abs(stop - x) < Math.abs(stops[active] - x)) active = index; });
-    [...dots.children].forEach((dot, index) => dot.toggleAttribute("aria-current", index === active));
+    [...dots.children].forEach((dot, index) => setCurrent(dot, index === active));
   };
   const onScroll = () => {
     cancelAnimationFrame(frame);
@@ -859,8 +874,19 @@ joinForm?.addEventListener("submit", (event) => {
 });
 joinForm?.addEventListener("input", () => joinForm.classList.remove("is-invalid"));
 
+// Re-render in place (bag or area changed) without losing anything typed into the page's forms.
 async function rerender() {
+  const fields = $$("input[name], select[name], textarea[name]", view).map((field) => [field.name, field.type, field.type === "radio" || field.type === "checkbox" ? field.checked : field.value, field.value]);
+  const focused = document.activeElement?.closest("#route-view") ? document.activeElement.name : null;
   await render({ keepScroll: true });
+  for (const [name, type, state, value] of fields) {
+    const selector = type === "radio" ? `[name="${name}"][value="${CSS.escape(value)}"]` : `[name="${name}"]`;
+    const field = $(selector, view);
+    if (!field) continue;
+    if (type === "radio" || type === "checkbox") field.checked = state;
+    else field.value = state;
+  }
+  if (focused) $(`[name="${focused}"]`, view)?.focus({ preventScroll: true });
 }
 
 /* ---------- Header behaviour: shadowless shrink on scroll ---------- */

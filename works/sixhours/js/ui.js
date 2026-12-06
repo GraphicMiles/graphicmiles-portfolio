@@ -86,7 +86,8 @@ export function mountAccordions(root = document) {
       }
       const opening = !details.open || details.classList.contains("is-closing");
       animation?.cancel();
-      const start = body.offsetHeight;
+      // A closed <details> can still report its content height, so a closed body always starts from 0.
+      const start = details.open ? body.offsetHeight : 0;
       if (opening) {
         details.classList.remove("is-closing");
         details.open = true;
