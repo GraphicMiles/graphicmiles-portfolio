@@ -358,6 +358,9 @@ ul, ol { list-style: none; }
 .dots { display: flex; align-items: center; gap: 6px; }
 .dots button { width: 8px; height: 8px; border-radius: 999px; background: #d4d4d4; transition: width .4s var(--ease), background-color .4s var(--ease); }
 .dots button[aria-current] { width: 24px; background: var(--ink); }
+.rail-dots { justify-content: center; margin-top: 24px; }
+.rail-dots button { position: relative; }
+.rail-dots button::after { content: ""; position: absolute; inset: -10px -3px; }
 
 .stepper { display: inline-flex; align-items: center; height: 48px; padding: 0 4px; border-radius: 999px; background: var(--surface); color: var(--ink); flex: none; }
 .stepper button { width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; transition: opacity .3s var(--ease), transform .2s var(--ease); }

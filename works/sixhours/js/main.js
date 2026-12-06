@@ -110,7 +110,10 @@ function mountView() {
   renderClocks(view);
   $$("[data-reel]", view).forEach((reel) => cleanups.push(mountReel(reel)));
   $$("[data-gallery]", view).forEach((gallery) => cleanups.push(mountGallery(gallery)));
-  $$("[data-rail]", view).forEach(mountRail);
+  $$("[data-rail]", view).forEach((rail) => {
+    mountRail(rail);
+    cleanups.push(mountRailDots(rail));
+  });
   if (route.name === "product" && getProduct(route.id)) store.viewed(route.id);
   const form = $("[data-checkout]", view);
   if (form) form.addEventListener("submit", submitCheckout);
@@ -397,6 +400,56 @@ function mountGallery(gallery) {
   };
   track.addEventListener("scroll", onScroll, { passive: true });
   return () => cancelAnimationFrame(ticking);
+}
+
+/* Rail dots: one dot per reachable snap position, so users can see the row scrolls and where they are in it. */
+function mountRailDots(rail) {
+  const dots = document.createElement("div");
+  dots.className = "dots rail-dots";
+  dots.setAttribute("role", "group");
+  dots.setAttribute("aria-label", `${rail.getAttribute("aria-label") || "Row"} position`);
+  rail.after(dots);
+  let stops = [];
+  let frame = 0;
+  const items = () => [...rail.children];
+  const measure = () => {
+    const max = rail.scrollWidth - rail.clientWidth;
+    const start = items()[0]?.offsetLeft || 0;
+    stops = [];
+    if (max > 4) {
+      for (const item of items()) {
+        const left = Math.min(item.offsetLeft - start, max);
+        if (!stops.length || left - stops[stops.length - 1] > 4) stops.push(left);
+        if (left >= max) break;
+      }
+      if (stops[stops.length - 1] < max - 4) stops.push(max);
+    }
+    dots.hidden = stops.length < 2;
+    dots.innerHTML = stops.map((_, index) => `<button type="button" data-rail-dot="${index}" aria-label="Go to position ${index + 1} of ${stops.length}"></button>`).join("");
+    sync();
+  };
+  const sync = () => {
+    const x = rail.scrollLeft;
+    let active = 0;
+    stops.forEach((stop, index) => { if (Math.abs(stop - x) < Math.abs(stops[active] - x)) active = index; });
+    [...dots.children].forEach((dot, index) => dot.toggleAttribute("aria-current", index === active));
+  };
+  const onScroll = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(sync);
+  };
+  dots.addEventListener("click", (event) => {
+    const dot = event.target.closest("[data-rail-dot]");
+    if (dot) rail.scrollTo({ left: stops[Number(dot.dataset.railDot)], behavior: reducedMotion() ? "auto" : "smooth" });
+  });
+  rail.addEventListener("scroll", onScroll, { passive: true });
+  const observer = new ResizeObserver(measure);
+  observer.observe(rail);
+  measure();
+  return () => {
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+  };
 }
 
 /* Desktop rails: mouse drag; touch swipes natively. */

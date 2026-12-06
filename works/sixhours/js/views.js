@@ -59,7 +59,7 @@ function homeView(state) {
 
     <section class="container section" aria-labelledby="cat-title">
       ${sectionHead('<span id="cat-title">Shop by category</span>', { href: "#shop", label: "Shop all" })}
-      <div class="covers">
+      <div class="covers" data-rail aria-label="Categories">
         ${categories.filter((category) => category.id !== "all").map((category) => {
           const product = getProduct(coverFor[category.id]);
           const from = Math.min(...products.filter((item) => item.category === category.id).map(minPrice));
@@ -91,7 +91,7 @@ function homeView(state) {
           </div>
         </div>
       </div>
-      <div class="rail" data-rail>${otherSets.map(bundleCard).join("")}</div>
+      <div class="rail" data-rail aria-label="Gift sets">${otherSets.map(bundleCard).join("")}</div>
     </section>
 
     <section class="container section" aria-labelledby="promise-title">
@@ -296,7 +296,7 @@ function bundleView(state, id) {
       </div>
       <section class="section" aria-labelledby="sets-title">
         ${sectionHead('<span id="sets-title">More gift sets</span>', { href: "#bundles", label: "All sets" })}
-        <div class="rail" data-rail>${bundles.filter((item) => item.id !== bundle.id).map(bundleCard).join("")}</div>
+        <div class="rail" data-rail aria-label="Gift sets">${bundles.filter((item) => item.id !== bundle.id).map(bundleCard).join("")}</div>
       </section>
     </div>`
   };
