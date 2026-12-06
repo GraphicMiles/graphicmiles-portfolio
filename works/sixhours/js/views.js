@@ -15,10 +15,9 @@ const byIds = (ids) => ids.map(getProduct).filter(Boolean);
 // The strip runs category by category, so the word line at the bottom can follow it.
 const heroWords = ["phones", "laptops", "tablets", "audio", "accessories"];
 const heroPicks = byIds(["iphone-16", "galaxy-a17", "macbook-air", "ipad-air", "ipad-mini", "airpods-pro", "beats-solo3", "jbl-flip-6", "airpods-4", "watch-series-10", "magic-keyboard", "apple-pencil-pro", "airtag-pack"]);
-const tileShapes = ["is-wide", "", "is-wide", "is-tall", ""];
 
 function heroStrip() {
-  return heroPicks.map((product, index) => `<a class="strip-tile ${tileShapes[index % tileShapes.length]}" href="#product/${product.id}" draggable="false" data-cat="${product.category}" aria-label="${escapeHTML(product.name)}">${image(product.images[0], "", { eager: index < 6 })}</a>`).join("");
+  return heroPicks.map((product, index) => `<a class="strip-tile" href="#product/${product.id}" draggable="false" data-cat="${product.category}" aria-label="${escapeHTML(product.name)}">${image(product.images[0], "", { eager: index < 6 })}</a>`).join("");
 }
 
 function heroLine() {
@@ -36,17 +35,13 @@ function homeView(state) {
     html: `
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-frame">
-        <div class="hero-top">
-          <button type="button" class="hero-clock" data-action="open-location" data-clock data-size="18"><span data-clock-line></span></button>
-          <button type="button" class="hero-area" data-action="open-location">${state.location ? escapeHTML(locationLabel(state.location)) : "Check your area"}${icon("arrow-right", 15)}</button>
-        </div>
         <div class="strip" data-strip aria-label="Featured gadgets">
           <div class="strip-track">${heroStrip()}</div>
         </div>
         <p class="hero-line" aria-label="Shop by category">${heroLine()}</p>
       </div>
       <div class="hero-intro">
-        <h1 id="hero-title" class="hero-title">Everyday tech,<br>at your door in&nbsp;six&nbsp;hours.</h1>
+        <h1 id="hero-title" class="hero-title">Everyday tech,<br class="hero-br"> at your door in&nbsp;six&nbsp;hours.</h1>
         <div class="hero-ctas">
           <a class="pill pill-dark" href="#shop">Shop gadgets</a>
           <a class="pill pill-soft" href="#promise">How it works</a>

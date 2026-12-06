@@ -427,7 +427,7 @@ function submitCheckout(event) {
   location.hash = `#demo/${id}`;
 }
 
-/* ---------- Hero strip: drifts on its own, swipe or drag, bends like a curved screen, and lights the matching word ---------- */
+/* ---------- Hero strip: drifts on its own, swipe or drag, and lights the matching word ---------- */
 
 function mountStrip(strip) {
   const track = $(".strip-track", strip);
@@ -450,13 +450,12 @@ function mountStrip(strip) {
   let active = "";
   const phone = innerWidth < 720;
   const speed = phone ? 26 : 34;
-  const bend = phone ? 0.3 : 0.36;
   const half = () => track.scrollWidth / 2;
   const wrap = () => {
     if (strip.scrollLeft >= half()) strip.scrollLeft -= half();
     else if (strip.scrollLeft <= 0 && position > 0) strip.scrollLeft += half();
   };
-  // Tiles grow taller toward the edges, so the strip reads as a concave screen; the one nearest the centre names the word.
+  // The tile nearest the centre names the word in the line below.
   const shape = () => {
     const box = strip.getBoundingClientRect();
     const centre = box.left + box.width / 2;
@@ -464,14 +463,9 @@ function mountStrip(strip) {
     let best = Infinity;
     for (const tile of tiles) {
       const rect = tile.getBoundingClientRect();
-      if (rect.right < box.left - 200 || rect.left > box.right + 200) continue;
-      const offset = (rect.left + rect.width / 2 - centre) / (box.width / 2);
-      const d = Math.min(Math.abs(offset), 1.2);
-      // Stretch the tile's height only (gaps stay even) and counter-scale the photo so it never distorts.
-      const k = 1 + bend * d * d;
-      tile.style.transform = `scaleY(${k.toFixed(4)})`;
-      tile.firstElementChild.style.transform = `scaleY(${(1 / k).toFixed(4)})`;
-      if (Math.abs(offset) < best) { best = Math.abs(offset); nearest = tile; }
+      if (rect.right < box.left || rect.left > box.right) continue;
+      const offset = Math.abs(rect.left + rect.width / 2 - centre);
+      if (offset < best) { best = offset; nearest = tile; }
     }
     const cat = nearest?.dataset.cat;
     if (cat && cat !== active) {
