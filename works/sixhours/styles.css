@@ -13,6 +13,8 @@
   --surface-2: #e7e7e7;
   --night: #0b0b0b;
   --danger: #b42318;
+  --accent: #f5b820;
+  --on-accent: #0d0d0d;
   --display: "Unbounded", system-ui, sans-serif;
   --text: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   --r-xl: 32px;
@@ -77,6 +79,10 @@ ul, ol { list-style: none; }
 .pill:disabled { opacity: .38; }
 .pill-dark { background: var(--ink); color: #fff; }
 .pill-light { background: #fff; color: var(--ink); }
+/* Accent: Danfo yellow, used sparingly and only on dark surfaces, for the one action or fact that matters most there. */
+.pill-accent { background: var(--accent); color: var(--on-accent); }
+.accent-text { color: inherit; font-weight: inherit; }
+.hero-title .accent-text, .topbar .accent-text { color: var(--accent); }
 .pill-soft { background: var(--surface); color: var(--ink); }
 .pill-quiet-dark { background: rgba(255, 255, 255, .12); color: #fff; }
 .pill-plain { color: var(--ink); height: 48px; }

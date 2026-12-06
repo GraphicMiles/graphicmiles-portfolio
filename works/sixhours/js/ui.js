@@ -52,7 +52,7 @@ export function orderClock(now = new Date()) {
   const left = closes - minutes;
   const hours = Math.floor(left / 60);
   const time = `${hours ? `${hours} h ` : ""}${left % 60} m`;
-  return { state: "open", fraction: left / 720, line: `Order in the next ${time} for delivery today`, time, caption: "left to order for delivery today" };
+  return { state: "open", fraction: left / 720, line: `Order in the next ${time} for delivery today`, lineHTML: `Order in the next <b class="accent-text">${time}</b> for delivery today`, time, caption: "left to order for delivery today" };
 }
 
 export function renderClocks(root = document) {
@@ -64,7 +64,7 @@ export function renderClocks(root = document) {
     if (svg) svg.outerHTML = fresh;
     else host.insertAdjacentHTML("afterbegin", fresh);
     const line = host.querySelector("[data-clock-line]");
-    if (line) line.textContent = clock.line;
+    if (line) line.innerHTML = clock.lineHTML || clock.line;
     const time = host.querySelector("[data-clock-time]");
     if (time) time.textContent = clock.time;
     const caption = host.querySelector("[data-clock-caption]");

@@ -35,13 +35,13 @@ function homeView(state) {
     html: `
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-frame">
-        <h1 id="hero-title" class="hero-title">Everyday tech,<br class="hero-br"> at your door in&nbsp;six&nbsp;hours.</h1>
+        <h1 id="hero-title" class="hero-title">Everyday tech,<br class="hero-br"> at your door in&nbsp;<span class="accent-text">six&nbsp;hours</span>.</h1>
         <div class="strip" data-strip aria-label="Featured gadgets">
           <div class="strip-track">${heroStrip()}</div>
         </div>
         <p class="hero-line" aria-label="Shop by category">${heroLine()}</p>
         <div class="hero-ctas">
-          <a class="pill pill-light" href="#shop">Shop gadgets</a>
+          <a class="pill pill-accent" href="#shop">Shop gadgets</a>
           <a class="pill pill-quiet-dark" href="#promise">How it works</a>
         </div>
       </div>
