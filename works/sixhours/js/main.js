@@ -1,4 +1,4 @@
-// App shell: router, event delegation, bag actions, hero reel, galleries and fly-to-cart.
+// App shell: router, event delegation, bag actions, hero stage, galleries and fly-to-cart.
 import { getProduct, getVariant, addToCart, addBundleToCart, changeQuantity, cartTotals, quoteDelivery, getBundle, getCity, locationLabel, productAvailability } from "./domain.js";
 import { createStore } from "./store.js";
 import { icon } from "./icons.js";
@@ -109,7 +109,7 @@ function mountView() {
   watchImages(view);
   mountAccordions(view);
   renderClocks(view);
-  $$("[data-reel]", view).forEach((reel) => cleanups.push(mountReel(reel)));
+  $$("[data-stage]", view).forEach((stage) => cleanups.push(mountStage(stage)));
   $$("[data-gallery]", view).forEach((gallery) => cleanups.push(mountGallery(gallery)));
   $$("[data-rail]", view).forEach((rail) => {
     mountRail(rail);
@@ -427,80 +427,107 @@ function submitCheckout(event) {
   location.hash = `#demo/${id}`;
 }
 
-/* ---------- Hero reel: auto-scrolls, swipeable, no scrollbar ---------- */
+/* ---------- Hero stage: one product at a time, auto-advances, swipe or drag, no scrollbar ---------- */
 
-function mountReel(reel) {
-  const track = $(".reel-track", reel);
-  const original = [...track.children];
-  original.forEach((node) => {
-    const clone = node.cloneNode(true);
-    clone.setAttribute("aria-hidden", "true");
-    clone.setAttribute("tabindex", "-1");
-    clone.querySelectorAll("a, button").forEach((item) => item.setAttribute("tabindex", "-1"));
-    track.append(clone);
-  });
+function mountStage(stage) {
+  const track = $(".stage-track", stage);
+  const slides = $$(".stage-slide", stage);
+  const dots = $$("[data-stage-dot]", stage);
+  const tag = $("[data-stage-tag]", stage);
   watchImages(track);
-  let position = 0;
-  let paused = 0;
+  let current = 0;
+  let timer = 0;
+  let resting = 0;
   let frame = 0;
-  let last = performance.now();
+  let holdUntil = 0;
   let hovering = false;
-  let dragging = null;
-  const speed = innerWidth < 720 ? 28 : 36;
-  const half = () => track.scrollWidth / 2;
-  const loop = (now) => {
-    const delta = Math.min(now - last, 64);
-    last = now;
-    if (!hovering && !dragging && now > paused && !reducedMotion() && !document.hidden) {
-      position += (speed * delta) / 1000;
-      if (position >= half()) position -= half();
-      reel.scrollLeft = position;
+  let drag = null;
+  const width = () => track.clientWidth || 1;
+  const index = () => Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / width())));
+  const go = (to) => {
+    const target = (to + slides.length) % slides.length;
+    // Wrapping from the last slide fades through instead of rewinding past every product.
+    if (Math.abs(target - current) > 1 && !reducedMotion()) {
+      track.classList.add("is-wrapping");
+      setTimeout(() => {
+        track.scrollTo({ left: target * width(), behavior: "auto" });
+        requestAnimationFrame(() => track.classList.remove("is-wrapping"));
+      }, 380);
+      return;
     }
-    frame = requestAnimationFrame(loop);
+    track.scrollTo({ left: target * width(), behavior: reducedMotion() ? "auto" : "smooth" });
   };
-  const hold = (ms = 2600) => { paused = performance.now() + ms; };
-  const onScroll = () => {
-    if (dragging || performance.now() < paused || hovering) {
-      if (reel.scrollLeft >= half()) reel.scrollLeft -= half();
-      else if (reel.scrollLeft <= 0 && position > 0) reel.scrollLeft += half();
-      position = reel.scrollLeft;
-    }
+  const show = (next) => {
+    if (next === current) return;
+    current = next;
+    slides.forEach((slide, position) => {
+      slide.classList.toggle("is-active", position === next);
+      slide.tabIndex = position === next ? 0 : -1;
+    });
+    dots.forEach((dot, position) => dot.toggleAttribute("aria-current", position === next));
+    const slide = slides[next];
+    tag.classList.add("is-changing");
+    clearTimeout(resting);
+    resting = setTimeout(() => {
+      tag.href = slide.getAttribute("href");
+      $(".stage-tag-name", tag).textContent = slide.dataset.name;
+      $(".stage-tag-price", tag).textContent = slide.dataset.price;
+      tag.classList.remove("is-changing");
+    }, 220);
   };
-  // Mouse drag on desktop; touch uses native swiping.
+  const tick = () => {
+    if (!hovering && !drag && performance.now() > holdUntil && !document.hidden && !reducedMotion()) go(current + 1);
+  };
+  const hold = (ms = 5000) => { holdUntil = performance.now() + ms; };
+  timer = setInterval(tick, 4200);
+  track.addEventListener("scroll", () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => show(index()));
+  }, { passive: true });
+  stage.addEventListener("click", (event) => {
+    const dot = event.target.closest("[data-stage-dot]");
+    if (!dot) return;
+    hold();
+    go(Number(dot.dataset.stageDot));
+  });
+  track.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") { event.preventDefault(); hold(); go(current + 1); }
+    if (event.key === "ArrowLeft") { event.preventDefault(); hold(); go(current - 1); }
+  });
+  // Touch swipes natively; a mouse can drag one slide at a time.
   const down = (event) => {
     hold();
-    if (event.pointerType !== "mouse") return;
-    dragging = { x: event.clientX, start: reel.scrollLeft, moved: false };
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    drag = { x: event.clientX, start: track.scrollLeft, moved: false };
   };
   const move = (event) => {
-    if (!dragging) return;
-    const dx = event.clientX - dragging.x;
-    if (Math.abs(dx) > 4) dragging.moved = true;
-    reel.scrollLeft = dragging.start - dx;
-    reel.classList.toggle("is-dragging", dragging.moved);
+    if (!drag) return;
+    const dx = event.clientX - drag.x;
+    if (Math.abs(dx) > 4 && !drag.moved) { drag.moved = true; track.classList.add("is-dragging"); }
+    if (drag.moved) track.scrollLeft = drag.start - dx;
   };
-  const up = () => {
-    if (!dragging) return;
-    const moved = dragging.moved;
-    dragging = null;
+  const up = (event) => {
+    if (!drag) return;
+    const { moved, x } = drag;
+    drag = null;
+    if (!moved) return;
+    const dx = event.clientX - x;
+    track.classList.remove("is-dragging");
+    track.addEventListener("click", (click) => click.preventDefault(), { capture: true, once: true });
+    go(Math.abs(dx) > 50 ? current + (dx < 0 ? 1 : -1) : current);
     hold();
-    setTimeout(() => reel.classList.remove("is-dragging"), 0);
-    if (moved) reel.addEventListener("click", (event) => event.preventDefault(), { capture: true, once: true });
   };
-  const enter = (event) => { if (event.pointerType === "mouse") hovering = true; };
-  const leave = () => { hovering = false; position = reel.scrollLeft; up(); };
-  reel.addEventListener("pointerdown", down);
+  track.addEventListener("pointerdown", down);
   addEventListener("pointermove", move);
   addEventListener("pointerup", up);
-  reel.addEventListener("pointerenter", enter);
-  reel.addEventListener("pointerleave", leave);
-  reel.addEventListener("touchstart", () => hold(), { passive: true });
-  reel.addEventListener("wheel", () => hold(), { passive: true });
-  reel.addEventListener("scroll", onScroll, { passive: true });
-  reel.addEventListener("focusin", () => { hovering = true; });
-  reel.addEventListener("focusout", () => { hovering = false; position = reel.scrollLeft; });
-  frame = requestAnimationFrame(loop);
+  stage.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") hovering = true; });
+  stage.addEventListener("pointerleave", () => { hovering = false; });
+  stage.addEventListener("touchstart", () => hold(), { passive: true });
+  stage.addEventListener("focusin", () => { hovering = true; });
+  stage.addEventListener("focusout", () => { hovering = false; });
   return () => {
+    clearInterval(timer);
+    clearTimeout(resting);
     cancelAnimationFrame(frame);
     removeEventListener("pointermove", move);
     removeEventListener("pointerup", up);

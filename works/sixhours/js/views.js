@@ -12,18 +12,21 @@ const byIds = (ids) => ids.map(getProduct).filter(Boolean);
 
 /* ---------- Home ---------- */
 
-const heroPicks = byIds(["iphone-16", "airpods-pro", "macbook-air", "watch-series-10", "ipad-air", "jbl-flip-6", "galaxy-a17", "beats-solo3", "magic-keyboard", "airpods-4"]);
+const heroPicks = byIds(["iphone-16", "airpods-pro", "macbook-air", "watch-series-10", "ipad-air", "jbl-flip-6"]);
 
-function heroTiles() {
-  const tiles = heroPicks.map((product, index) => `<a class="reel-tile" href="#product/${product.id}" draggable="false">
-      <span class="reel-media">${image(product.images[0], "", { eager: index < 4 })}</span>
-      <span class="reel-name">${escapeHTML(product.name)}</span>
-      <span class="reel-price">${money(minPrice(product))}</span>
-    </a>`);
-  const note = (fraction, big, small) => `<div class="reel-tile reel-note"><span class="reel-media">${dial(fraction, 64)}<span class="reel-note-big">${big}</span><span class="reel-note-small">${small}</span></span></div>`;
-  tiles.splice(2, 0, note(0.5, "6 hours", "From order to your door"));
-  tiles.splice(7, 0, note(0.25, "Order by 3 pm", "Delivered the same day"));
-  return tiles.join("");
+function heroStage() {
+  const first = heroPicks[0];
+  const slides = heroPicks.map((product, index) => `<a class="stage-slide${index ? "" : " is-active"}" href="#product/${product.id}" draggable="false" data-name="${escapeHTML(product.name)}" data-price="${escapeHTML(money(minPrice(product)))}" aria-label="${escapeHTML(product.name)}"${index ? ' tabindex="-1"' : ""}>${image(product.images[0], "", { eager: index < 2 })}</a>`).join("");
+  return `<div class="hero-stage" data-stage aria-roledescription="carousel" aria-label="Featured gadgets">
+      <div class="stage-track">${slides}</div>
+      <div class="stage-bar">
+        <a class="stage-tag" href="#product/${first.id}" data-stage-tag>
+          <span class="stage-tag-text"><span class="stage-tag-name">${escapeHTML(first.name)}</span><span class="stage-tag-price">${money(minPrice(first))}</span></span>
+          <span class="stage-tag-go">${icon("arrow-up-right", 18)}</span>
+        </a>
+        <div class="dots stage-dots" role="group" aria-label="Choose a gadget">${heroPicks.map((product, index) => `<button type="button" data-stage-dot="${index}" aria-label="${escapeHTML(product.name)}"${index ? "" : " aria-current"}></button>`).join("")}</div>
+      </div>
+    </div>`;
 }
 
 function homeView(state) {
@@ -36,24 +39,20 @@ function homeView(state) {
     title: "sixhours | Everyday tech, at your door in six hours",
     html: `
     <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero-panel">
+      <div class="hero-card">
         <div class="hero-copy">
-          <h1 id="hero-title" class="display">Everyday tech, at your door in six&nbsp;hours.</h1>
-          <div class="hero-side">
-            <p>Phones, laptops, audio and accessories. Order between 9 am and 3 pm in selected Lagos and Abuja areas, and it arrives the same day.</p>
-            <div class="hero-ctas">
-              <a class="pill pill-light" href="#shop">Shop gadgets</a>
-              <a class="pill pill-quiet-dark" href="#promise">How delivery works</a>
-            </div>
+          <h1 id="hero-title" class="hero-title">Everyday tech, at your door in six&nbsp;hours.</h1>
+          <p class="hero-sub">Phones, laptops, audio and accessories. Order between 9 am and 3 pm in selected Lagos and Abuja areas and it arrives the same day.</p>
+          <div class="hero-ctas">
+            <a class="pill pill-light" href="#shop">Shop gadgets</a>
+            <a class="pill pill-quiet-dark" href="#promise">How delivery works</a>
           </div>
+          <button type="button" class="hero-clock" data-action="open-location" data-clock data-size="22">
+            <span><strong data-clock-time></strong> <span data-clock-caption></span></span>
+            <span class="hero-clock-area">${state.location ? escapeHTML(locationLabel(state.location)) : "Check your area"}${icon("arrow-right", 16)}</span>
+          </button>
         </div>
-        <div class="reel" data-reel aria-label="Featured gadgets">
-          <div class="reel-track">${heroTiles()}</div>
-        </div>
-        <button type="button" class="hero-clock" data-action="open-location" data-clock data-size="22">
-          <span><strong data-clock-time></strong> <span data-clock-caption></span></span>
-          <span class="hero-clock-area">${state.location ? escapeHTML(locationLabel(state.location)) : "Check your area"}${icon("arrow-right", 16)}</span>
-        </button>
+        ${heroStage()}
       </div>
     </section>
 
