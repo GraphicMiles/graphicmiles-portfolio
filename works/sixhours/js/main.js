@@ -1,4 +1,4 @@
-// App shell: router, event delegation, bag actions, hero stage, galleries and fly-to-cart.
+// App shell: router, event delegation, bag actions, hero strip, galleries and fly-to-cart.
 import { getProduct, getVariant, addToCart, addBundleToCart, changeQuantity, cartTotals, quoteDelivery, getBundle, getCity, locationLabel, productAvailability } from "./domain.js";
 import { createStore } from "./store.js";
 import { icon } from "./icons.js";
@@ -109,7 +109,7 @@ function mountView() {
   watchImages(view);
   mountAccordions(view);
   renderClocks(view);
-  $$("[data-stage]", view).forEach((stage) => cleanups.push(mountStage(stage)));
+  $$("[data-strip]", view).forEach((strip) => cleanups.push(mountStrip(strip)));
   $$("[data-gallery]", view).forEach((gallery) => cleanups.push(mountGallery(gallery)));
   $$("[data-rail]", view).forEach((rail) => {
     mountRail(rail);
@@ -427,107 +427,108 @@ function submitCheckout(event) {
   location.hash = `#demo/${id}`;
 }
 
-/* ---------- Hero stage: one product at a time, auto-advances, swipe or drag, no scrollbar ---------- */
+/* ---------- Hero strip: drifts on its own, swipe or drag, bends like a curved screen, and lights the matching word ---------- */
 
-function mountStage(stage) {
-  const track = $(".stage-track", stage);
-  const slides = $$(".stage-slide", stage);
-  const dots = $$("[data-stage-dot]", stage);
-  const tag = $("[data-stage-tag]", stage);
+function mountStrip(strip) {
+  const track = $(".strip-track", strip);
+  const words = $$("[data-word]", strip.closest(".hero-frame"));
+  const original = [...track.children];
+  original.forEach((node) => {
+    const clone = node.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    clone.tabIndex = -1;
+    track.append(clone);
+  });
   watchImages(track);
-  let current = 0;
-  let timer = 0;
-  let resting = 0;
+  const tiles = [...track.children];
+  let position = 0;
+  let paused = 0;
   let frame = 0;
-  let holdUntil = 0;
+  let last = performance.now();
   let hovering = false;
-  let drag = null;
-  const width = () => track.clientWidth || 1;
-  const index = () => Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / width())));
-  const go = (to) => {
-    const target = (to + slides.length) % slides.length;
-    // Wrapping from the last slide fades through instead of rewinding past every product.
-    if (Math.abs(target - current) > 1 && !reducedMotion()) {
-      track.classList.add("is-wrapping");
-      setTimeout(() => {
-        track.scrollTo({ left: target * width(), behavior: "auto" });
-        requestAnimationFrame(() => track.classList.remove("is-wrapping"));
-      }, 380);
-      return;
+  let dragging = null;
+  let active = "";
+  const phone = innerWidth < 720;
+  const speed = phone ? 26 : 34;
+  const bend = phone ? 0.3 : 0.36;
+  const half = () => track.scrollWidth / 2;
+  const wrap = () => {
+    if (strip.scrollLeft >= half()) strip.scrollLeft -= half();
+    else if (strip.scrollLeft <= 0 && position > 0) strip.scrollLeft += half();
+  };
+  // Tiles grow taller toward the edges, so the strip reads as a concave screen; the one nearest the centre names the word.
+  const shape = () => {
+    const box = strip.getBoundingClientRect();
+    const centre = box.left + box.width / 2;
+    let nearest = null;
+    let best = Infinity;
+    for (const tile of tiles) {
+      const rect = tile.getBoundingClientRect();
+      if (rect.right < box.left - 200 || rect.left > box.right + 200) continue;
+      const offset = (rect.left + rect.width / 2 - centre) / (box.width / 2);
+      const d = Math.min(Math.abs(offset), 1.2);
+      // Stretch the tile's height only (gaps stay even) and counter-scale the photo so it never distorts.
+      const k = 1 + bend * d * d;
+      tile.style.transform = `scaleY(${k.toFixed(4)})`;
+      tile.firstElementChild.style.transform = `scaleY(${(1 / k).toFixed(4)})`;
+      if (Math.abs(offset) < best) { best = Math.abs(offset); nearest = tile; }
     }
-    track.scrollTo({ left: target * width(), behavior: reducedMotion() ? "auto" : "smooth" });
+    const cat = nearest?.dataset.cat;
+    if (cat && cat !== active) {
+      active = cat;
+      words.forEach((word) => word.toggleAttribute("aria-current", word.dataset.word === cat));
+    }
   };
-  const show = (next) => {
-    if (next === current) return;
-    current = next;
-    slides.forEach((slide, position) => {
-      slide.classList.toggle("is-active", position === next);
-      slide.tabIndex = position === next ? 0 : -1;
-    });
-    dots.forEach((dot, position) => dot.toggleAttribute("aria-current", position === next));
-    const slide = slides[next];
-    tag.classList.add("is-changing");
-    clearTimeout(resting);
-    resting = setTimeout(() => {
-      tag.href = slide.getAttribute("href");
-      $(".stage-tag-name", tag).textContent = slide.dataset.name;
-      $(".stage-tag-price", tag).textContent = slide.dataset.price;
-      tag.classList.remove("is-changing");
-    }, 220);
+  const loop = (now) => {
+    const delta = Math.min(now - last, 64);
+    last = now;
+    if (!hovering && !dragging && now > paused && !reducedMotion() && !document.hidden) {
+      position += (speed * delta) / 1000;
+      if (position >= half()) position -= half();
+      strip.scrollLeft = position;
+    }
+    shape();
+    frame = requestAnimationFrame(loop);
   };
-  const tick = () => {
-    if (!hovering && !drag && performance.now() > holdUntil && !document.hidden && !reducedMotion()) go(current + 1);
+  const hold = (ms = 2600) => { paused = performance.now() + ms; };
+  const onScroll = () => {
+    if (dragging || performance.now() < paused || hovering) {
+      wrap();
+      position = strip.scrollLeft;
+    }
   };
-  const hold = (ms = 5000) => { holdUntil = performance.now() + ms; };
-  timer = setInterval(tick, 4200);
-  track.addEventListener("scroll", () => {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => show(index()));
-  }, { passive: true });
-  stage.addEventListener("click", (event) => {
-    const dot = event.target.closest("[data-stage-dot]");
-    if (!dot) return;
-    hold();
-    go(Number(dot.dataset.stageDot));
-  });
-  track.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowRight") { event.preventDefault(); hold(); go(current + 1); }
-    if (event.key === "ArrowLeft") { event.preventDefault(); hold(); go(current - 1); }
-  });
-  // Touch swipes natively; a mouse can drag one slide at a time.
   const down = (event) => {
     hold();
     if (event.pointerType !== "mouse" || event.button !== 0) return;
-    drag = { x: event.clientX, start: track.scrollLeft, moved: false };
+    dragging = { x: event.clientX, start: strip.scrollLeft, moved: false };
   };
   const move = (event) => {
-    if (!drag) return;
-    const dx = event.clientX - drag.x;
-    if (Math.abs(dx) > 4 && !drag.moved) { drag.moved = true; track.classList.add("is-dragging"); }
-    if (drag.moved) track.scrollLeft = drag.start - dx;
+    if (!dragging) return;
+    const dx = event.clientX - dragging.x;
+    if (Math.abs(dx) > 4) dragging.moved = true;
+    strip.scrollLeft = dragging.start - dx;
+    strip.classList.toggle("is-dragging", dragging.moved);
   };
-  const up = (event) => {
-    if (!drag) return;
-    const { moved, x } = drag;
-    drag = null;
-    if (!moved) return;
-    const dx = event.clientX - x;
-    track.classList.remove("is-dragging");
-    track.addEventListener("click", (click) => click.preventDefault(), { capture: true, once: true });
-    go(Math.abs(dx) > 50 ? current + (dx < 0 ? 1 : -1) : current);
+  const up = () => {
+    if (!dragging) return;
+    const moved = dragging.moved;
+    dragging = null;
     hold();
+    setTimeout(() => strip.classList.remove("is-dragging"), 0);
+    if (moved) strip.addEventListener("click", (event) => event.preventDefault(), { capture: true, once: true });
   };
-  track.addEventListener("pointerdown", down);
+  strip.addEventListener("pointerdown", down);
   addEventListener("pointermove", move);
   addEventListener("pointerup", up);
-  stage.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") hovering = true; });
-  stage.addEventListener("pointerleave", () => { hovering = false; });
-  stage.addEventListener("touchstart", () => hold(), { passive: true });
-  stage.addEventListener("focusin", () => { hovering = true; });
-  stage.addEventListener("focusout", () => { hovering = false; });
+  strip.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") hovering = true; });
+  strip.addEventListener("pointerleave", () => { hovering = false; position = strip.scrollLeft; up(); });
+  strip.addEventListener("touchstart", () => hold(), { passive: true });
+  strip.addEventListener("wheel", () => hold(), { passive: true });
+  strip.addEventListener("scroll", onScroll, { passive: true });
+  strip.addEventListener("focusin", () => { hovering = true; });
+  strip.addEventListener("focusout", () => { hovering = false; position = strip.scrollLeft; });
+  frame = requestAnimationFrame(loop);
   return () => {
-    clearInterval(timer);
-    clearTimeout(resting);
     cancelAnimationFrame(frame);
     removeEventListener("pointermove", move);
     removeEventListener("pointerup", up);
