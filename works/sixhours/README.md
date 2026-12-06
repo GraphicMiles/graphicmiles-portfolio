@@ -16,4 +16,4 @@ changing anything here.
 
 ## Rights and limits
 
-See `LICENSE` for original-code terms and `licenses/` for third-party notices. Retail product-photo rights remain unverified. Manrope retains its OFL notice, and Lucide retains ISC. The Lagos skyline illustration is AI-generated and illustrative. Do not treat portfolio publication as permission to launch a commercial store with these assets.
+See `LICENSE` for original-code terms and `licenses/` for third-party notices. Retail product-photo rights remain unverified. Unbounded and Poppins retain their OFL notices, and Lucide retains ISC. The Lagos skyline illustration is AI-generated and illustrative. Do not treat portfolio publication as permission to launch a commercial store with these assets.
