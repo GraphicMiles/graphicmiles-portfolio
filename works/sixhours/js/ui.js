@@ -110,6 +110,9 @@ export function toast(message, { type = "info", action = null } = {}) {
   const root = $("#toast");
   clearTimeout(toastTimer);
   root.innerHTML = `<div class="toast-inner">${icon(type === "error" ? "alert" : "check", 18)}<p>${escapeHTML(message)}</p>${action ? `<button type="button" class="toast-action">${escapeHTML(action.label)}</button>` : ""}</div>`;
+  const overlay = $("#overlay");
+  const sheetOpen = overlay.classList.contains("is-open") && (overlay.dataset.placement === "bottom" || (overlay.dataset.placement === "center" && innerWidth < 720));
+  root.classList.toggle("is-top", sheetOpen);
   root.classList.add("is-visible");
   const hide = () => root.classList.remove("is-visible");
   if (action) root.querySelector(".toast-action").onclick = () => {
@@ -182,8 +185,41 @@ export function closeOverlay() {
 
 export const overlayKind = () => current?.kind || null;
 
+function isSheet(root) {
+  return ["bottom", "center"].includes(root.dataset.placement) && innerWidth < 720;
+}
+
+// Bottom sheets can be dragged down from their header to dismiss, like native sheets.
+function mountSheetDrag(root) {
+  const panel = $(".overlay-panel", root);
+  let drag = null;
+  panel.addEventListener("pointerdown", (event) => {
+    if (!isSheet(root) || event.pointerType === "mouse" || !event.target.closest(".overlay-head") || event.target.closest("button")) return;
+    drag = { y: event.clientY, dy: 0, at: performance.now() };
+    panel.style.transition = "none";
+    panel.setPointerCapture(event.pointerId);
+  });
+  panel.addEventListener("pointermove", (event) => {
+    if (!drag) return;
+    drag.dy = Math.max(0, event.clientY - drag.y);
+    panel.style.transform = `translateY(${drag.dy}px)`;
+  });
+  const end = () => {
+    if (!drag) return;
+    const fast = drag.dy / Math.max(1, performance.now() - drag.at) > 0.6;
+    const dismiss = drag.dy > 110 || (fast && drag.dy > 40);
+    drag = null;
+    panel.style.transition = "";
+    panel.style.transform = "";
+    if (dismiss) closeOverlay();
+  };
+  panel.addEventListener("pointerup", end);
+  panel.addEventListener("pointercancel", end);
+}
+
 export function mountOverlay() {
   const root = $("#overlay");
+  mountSheetDrag(root);
   root.addEventListener("click", (event) => {
     if (event.target === root || event.target.closest("[data-close]")) closeOverlay();
   });

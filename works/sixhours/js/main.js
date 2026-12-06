@@ -4,7 +4,8 @@ import { createStore } from "./store.js";
 import { icon } from "./icons.js";
 import { $, $$, money, escapeHTML, toast, openOverlay, closeOverlay, overlayKind, mountOverlay, mountAccordions, renderClocks, watchImages, reducedMotion, EASE } from "./ui.js";
 import { views, buyBox } from "./views.js";
-import { bagContent, searchContent, searchResults, menuContent, locationContent, quickAddContent } from "./overlays.js";
+import { bagContent, searchContent, searchResults, menuContent, locationContent, quickAddContent, authContent, authTitle } from "./overlays.js";
+import { validEmail } from "./store.js";
 
 const store = createStore();
 const view = $("#route-view");
@@ -182,12 +183,14 @@ function openSearch() {
         event.preventDefault();
         if (input.value.trim()) location.hash = `#shop?q=${encodeURIComponent(input.value.trim())}`;
       });
+      const controller = new AbortController();
       body.addEventListener("click", (event) => {
         const suggestion = event.target.closest("[data-suggest]");
         if (suggestion) { input.value = suggestion.dataset.suggest; update(); input.focus(); }
         if (event.target.closest("[data-clear-recent]")) { store.clearRecent(); update(); }
-      });
+      }, { signal: controller.signal });
       update();
+      return () => controller.abort();
     }
   });
 }
@@ -198,6 +201,135 @@ function openMenu() {
 
 function openLocation(city) {
   openOverlay({ kind: "location", title: "Delivery area", placement: "center", render: () => locationContent(store.get(), city) });
+}
+
+/* ---------- Account sheet ---------- */
+
+let auth = { view: "start", email: "", news: false, error: "" };
+
+function openAccount(view = "start") {
+  auth = { ...auth, view, error: "" };
+  openOverlay({ kind: "account", title: authTitle(store.get(), auth.view), placement: "bottom", render: () => authContent(store.get(), auth), onMount: mountAuth });
+}
+
+function setAuth(patch) {
+  auth = { ...auth, ...patch };
+  const body = $(".overlay-body");
+  const fill = () => {
+    $(".overlay-title").textContent = authTitle(store.get(), auth.view);
+    body.innerHTML = authContent(store.get(), auth);
+    watchImages(body);
+    ($("[data-autofocus]", body) || $(".overlay-close")).focus({ preventScroll: true });
+  };
+  if (reducedMotion()) return fill();
+  const panel = $(".overlay-panel");
+  body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: EASE }).onfinish = () => {
+    const from = panel.offsetHeight;
+    fill();
+    const to = panel.offsetHeight;
+    if (from !== to) panel.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 320, easing: EASE });
+    body.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: EASE });
+  };
+}
+
+function authError(body, message) {
+  const node = $("[data-auth-error]", body);
+  if (node) node.textContent = message;
+}
+
+function mountAuth(body) {
+  const controller = new AbortController();
+  const signal = controller.signal;
+  const signIn = (account, message) => {
+    store.signIn({ ...account, news: auth.news, since: Date.now() });
+    syncAccount();
+    setAuth({ view: "start", error: "" });
+    toast(message);
+  };
+  body.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (event.target.matches("[data-auth-email]")) {
+      const email = event.target.email.value.trim();
+      if (!validEmail(email)) {
+        authError(body, email ? "That email doesn’t look right. Check it and try again." : "Enter your email to continue.");
+        event.target.email.focus();
+        return;
+      }
+      setAuth({ view: "code", email, error: "" });
+    }
+    if (event.target.matches("[data-auth-code]")) {
+      const code = $$("[data-otp]", body).map((input) => input.value).join("");
+      if (!/^\d{6}$/.test(code)) {
+        authError(body, "Enter all six digits.");
+        $$("[data-otp]", body).find((input) => !input.value)?.focus();
+        return;
+      }
+      signIn({ method: "email", email: auth.email }, "You’re signed in");
+    }
+  }, { signal });
+  body.addEventListener("input", (event) => {
+    const otp = event.target.closest("[data-otp]");
+    if (otp) {
+      const digits = otp.value.replace(/\D/g, "");
+      const inputs = $$("[data-otp]", body);
+      const start = Number(otp.dataset.otp);
+      if (digits.length > 1) {
+        digits.slice(0, 6 - start).split("").forEach((digit, offset) => { inputs[start + offset].value = digit; });
+        inputs[Math.min(start + digits.length, 5)].focus();
+      } else {
+        otp.value = digits;
+        if (digits && start < 5) inputs[start + 1].focus();
+      }
+      authError(body, "");
+      if (inputs.every((input) => input.value)) $("[data-auth-code]", body).requestSubmit();
+    }
+    if (event.target.matches("#auth-email")) authError(body, "");
+  }, { signal });
+  body.addEventListener("keydown", (event) => {
+    const otp = event.target.closest("[data-otp]");
+    if (otp && event.key === "Backspace" && !otp.value && otp.dataset.otp !== "0") {
+      const previous = $(`[data-otp="${Number(otp.dataset.otp) - 1}"]`, body);
+      previous.value = "";
+      previous.focus();
+      event.preventDefault();
+    }
+  }, { signal });
+  body.addEventListener("change", (event) => {
+    if (event.target.matches("[data-auth-news]")) auth.news = event.target.checked;
+  }, { signal });
+  body.addEventListener("click", (event) => {
+    const target = event.target;
+    if (target.closest("[data-auth-apple]")) return signIn({ method: "apple" }, "Signed in with Apple");
+    if (target.closest("[data-auth-back]")) return setAuth({ view: "start" });
+    if (target.closest("[data-auth-resend]")) {
+      $$("[data-otp]", body).forEach((input) => { input.value = ""; });
+      $("[data-otp='0']", body)?.focus();
+      return toast(`New code sent to ${auth.email}`);
+    }
+    const need = target.closest("[data-auth-need]");
+    if (need) {
+      authError(body, `Sign in to see your ${need.dataset.authNeed === "orders" ? "orders" : "profile"}.`);
+      $("#auth-email", body)?.focus();
+      return;
+    }
+    const view = target.closest("[data-auth-view]");
+    if (view) return setAuth({ view: view.dataset.authView });
+    if (target.closest("[data-auth-signout]")) {
+      store.signOut();
+      syncAccount();
+      setAuth({ view: "start", email: "", error: "" });
+      toast("You’re signed out");
+    }
+  }, { signal });
+  return () => controller.abort();
+}
+
+function syncAccount() {
+  const account = store.get().account;
+  $$(".account-button").forEach((button) => {
+    button.setAttribute("aria-label", account ? "Your account" : "Sign in or create account");
+    button.classList.toggle("is-signed-in", Boolean(account));
+  });
 }
 
 function openQuickAdd(productId, variantId) {
@@ -483,6 +615,7 @@ document.addEventListener("click", async (event) => {
     const name = action.dataset.action;
     if (name === "open-cart") return openBag();
     if (name === "open-search") return openSearch();
+    if (name === "open-account") return openAccount();
     if (name === "open-menu") return openMenu();
     if (name === "open-location") return openLocation();
     if (name === "quick-add") return openQuickAdd(action.dataset.product, action.dataset.variant);
@@ -667,6 +800,7 @@ addEventListener("scroll", () => {
 
 mountOverlay();
 syncHeader(store.get());
+syncAccount();
 addEventListener("hashchange", () => render());
 render();
 renderClocks();
