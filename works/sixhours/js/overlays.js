@@ -159,7 +159,7 @@ export function authContent(state, { view = "start", email = "", news = false, e
   if (view === "code") {
     return `<form class="auth" data-auth-code novalidate>
       <p class="auth-lead">We sent a 6-digit code to <strong>${escapeHTML(email)}</strong>. Any six digits work in this preview.</p>
-      <div class="otp" role="group" aria-label="6-digit code">${Array.from({ length: 6 }, (_, index) => `<input inputmode="numeric" autocomplete="${index ? "off" : "one-time-code"}" maxlength="1" aria-label="Digit ${index + 1}" data-otp="${index}" ${index ? "" : "data-autofocus"}>`).join("")}</div>
+      <div class="otp" role="group" aria-label="6-digit code">${Array.from({ length: 6 }, (_, index) => `<input inputmode="numeric" autocomplete="${index ? "off" : "one-time-code"}" aria-label="Digit ${index + 1}" data-otp="${index}" ${index ? "" : "data-autofocus"}>`).join("")}</div>
       <p class="auth-error" data-auth-error aria-live="assertive">${escapeHTML(error)}</p>
       <button type="submit" class="pill pill-dark pill-tall wide">Verify and continue</button>
       <div class="auth-row">

@@ -159,7 +159,7 @@ store.subscribe((state) => {
 /* ---------- Overlays ---------- */
 
 function openBag() {
-  openOverlay({ kind: "bag", title: `Your bag`, placement: "right", render: () => bagContent(store.get()), onMount: (body) => renderClocks(body) });
+  openOverlay({ kind: "bag", title: `Your bag`, placement: innerWidth < 720 ? "bottom" : "right", render: () => bagContent(store.get()), onMount: (body) => renderClocks(body) });
   updateBagTitle();
 }
 function updateBagTitle() {
@@ -288,11 +288,11 @@ function mountAuth(body) {
   body.addEventListener("input", (event) => {
     const otp = event.target.closest("[data-otp]");
     if (otp) {
-      const digits = otp.value.replace(/\D/g, "");
+      const digits = otp.value.replace(/\D/g, "").slice(0, 6 - Number(otp.dataset.otp));
       const inputs = $$("[data-otp]", body);
       const start = Number(otp.dataset.otp);
       if (digits.length > 1) {
-        digits.slice(0, 6 - start).split("").forEach((digit, offset) => { inputs[start + offset].value = digit; });
+        digits.split("").forEach((digit, offset) => { inputs[start + offset].value = digit; });
         inputs[Math.min(start + digits.length, 5)].focus();
       } else {
         otp.value = digits;
@@ -423,6 +423,10 @@ function submitCheckout(event) {
     missing.push("a valid phone number");
   }
   const quote = quoteDelivery(state.location, state.cart);
+  if (quote.kind === "stock") {
+    error.textContent = quote.detail;
+    return;
+  }
   if (!quote.eligible) missing.push("a delivery area");
   if (missing.length) {
     error.textContent = `Please add ${missing.join(", ")}.`;
