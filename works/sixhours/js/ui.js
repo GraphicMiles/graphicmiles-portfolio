@@ -127,6 +127,16 @@ export function toast(message, { type = "info", action = null } = {}) {
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea, [tabindex]:not([tabindex="-1"])';
 let current = null;
 let swapTimer = 0;
+let ignorePop = false;
+
+// Each open overlay owns one history entry, so the phone's back button closes it instead of leaving the page.
+export const overlayOwnsEntry = () => Boolean(history.state?.overlay);
+addEventListener("popstate", (event) => {
+  if (ignorePop) { ignorePop = false; return; }
+  if (current) { closeOverlay({ fromHistory: true }); return; }
+  // Landed on a stale overlay entry (left behind by an in-overlay navigation): skip past it.
+  if (event.state?.overlay) { ignorePop = true; history.back(); }
+});
 
 export function openOverlay({ kind, title, render, onMount, placement = "right", returnFocus = document.activeElement, hideTitle = false }) {
   const root = $("#overlay");
@@ -176,6 +186,7 @@ export function openOverlay({ kind, title, render, onMount, placement = "right",
   panel.getBoundingClientRect();
   panel.style.transition = "";
   if (!root.classList.contains("is-open")) {
+    if (!overlayOwnsEntry()) history.pushState({ overlay: true }, "");
     const scrollbar = innerWidth - document.documentElement.clientWidth;
     document.documentElement.style.setProperty("--scrollbar", `${scrollbar}px`);
     document.body.classList.add("is-locked");
@@ -185,9 +196,10 @@ export function openOverlay({ kind, title, render, onMount, placement = "right",
   }
 }
 
-export function closeOverlay() {
+export function closeOverlay({ fromHistory = false, keepEntry = false } = {}) {
   const root = $("#overlay");
   if (!current) return;
+  if (!fromHistory && !keepEntry && overlayOwnsEntry()) { ignorePop = true; history.back(); }
   const { returnFocus, cleanup } = current;
   cleanup?.();
   current = null;

@@ -339,7 +339,7 @@ function checkoutView(state) {
             <p class="muted small">This is a design preview. No order is placed and no payment is taken.</p>
           </section>
           <p class="form-error" data-form-error aria-live="assertive"></p>
-          <button type="submit" class="pill pill-dark pill-tall wide checkout-submit" ${quote.eligible ? "" : "disabled"}>Place order · ${money(totals.subtotal + fee)}</button>
+          <button type="submit" class="pill pill-dark pill-tall wide checkout-submit">Place order · ${money(totals.subtotal + fee)}</button>
         </form>
         <aside class="summary" aria-label="Order summary">
           <h2 class="h3">Your bag <span class="muted">${plural(totals.count, "item")}</span></h2>
@@ -375,6 +375,16 @@ function demoView(state, id) {
         <div><dt>Delivery</dt><dd>${money(order.fee)}</dd></div>
         <div class="total"><dt>Total</dt><dd>${money(order.total)}</dd></div>
       </dl>
+      ${order.pay === "transfer" ? `<div class="transfer">
+        <h2 class="h3">Pay by bank transfer</h2>
+        <dl>
+          <div><dt>Amount</dt><dd>${money(order.total)}</dd></div>
+          <div><dt>Bank</dt><dd>Preview Bank</dd></div>
+          <div><dt>Account</dt><dd>0123456789</dd></div>
+          <div><dt>Name</dt><dd>sixhours Demo</dd></div>
+          <div><dt>Reference</dt><dd>${escapeHTML(order.id)}</dd></div>
+        </dl>
+      </div>` : `<p class="lead center">Pay the rider on delivery, by card or transfer.</p>`}
       <p class="muted small center">A design preview: nothing was charged and no rider is coming.</p>
       <div class="row-actions center"><a class="pill pill-dark" href="#shop">Continue shopping</a><a class="pill pill-soft" href="#home">Back home</a></div>
     </div>`

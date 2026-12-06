@@ -2,7 +2,7 @@
 import { getProduct, getVariant, addToCart, addBundleToCart, changeQuantity, cartTotals, quoteDelivery, getBundle, getCity, locationLabel, productAvailability } from "./domain.js";
 import { createStore } from "./store.js";
 import { icon } from "./icons.js";
-import { $, $$, money, escapeHTML, toast, openOverlay, closeOverlay, overlayKind, mountOverlay, mountAccordions, renderClocks, watchImages, reducedMotion, EASE } from "./ui.js";
+import { $, $$, money, escapeHTML, toast, openOverlay, closeOverlay, overlayKind, overlayOwnsEntry, mountOverlay, mountAccordions, renderClocks, watchImages, reducedMotion, EASE } from "./ui.js";
 import { views, buyBox } from "./views.js";
 import { bagContent, searchContent, searchResults, menuContent, locationContent, quickAddContent, authContent, authTitle } from "./overlays.js";
 import { validEmail } from "./store.js";
@@ -76,9 +76,12 @@ async function render({ keepScroll = false, instant = false } = {}) {
     else scrollTo(0, 0);
     return;
   }
+  // Hold the page open while it fades and loads, so the footer never jumps into view mid-transition.
+  view.style.minHeight = `${Math.max(view.offsetHeight, innerHeight)}px`;
   await fade(0);
   if (token !== renderToken) return;
   scrollTo(0, 0);
+  view.style.minHeight = `${innerHeight}px`;
   if (showSkeleton) {
     view.innerHTML = page.skeleton;
     document.body.dataset.route = next.name;
@@ -89,6 +92,7 @@ async function render({ keepScroll = false, instant = false } = {}) {
     if (token !== renderToken) return;
   }
   swap();
+  view.style.minHeight = "";
   await fade(1, 260);
 }
 
@@ -186,7 +190,7 @@ function openSearch() {
       clear.addEventListener("click", () => { input.value = ""; update(); input.focus(); });
       $("[data-search-form]", body).addEventListener("submit", (event) => {
         event.preventDefault();
-        if (input.value.trim()) location.hash = `#shop?q=${encodeURIComponent(input.value.trim())}`;
+        if (input.value.trim()) navigate(`#shop?q=${encodeURIComponent(input.value.trim())}`);
       });
       const controller = new AbortController();
       body.addEventListener("click", (event) => {
@@ -345,7 +349,7 @@ function openQuickAdd(productId, variantId) {
 
 /* ---------- Bag actions ---------- */
 
-function add(productId, variantId, quantity = 1, source = null) {
+function add(productId, variantId, quantity = 1, source = null, quiet = false) {
   const state = store.get();
   const result = addToCart(state.cart, productId, variantId, quantity, state.location?.city || null);
   if (!result.ok) {
@@ -356,7 +360,7 @@ function add(productId, variantId, quantity = 1, source = null) {
   store.setCart(result.lines);
   const product = getProduct(productId);
   const variant = getVariant(product, variantId);
-  if (overlayKind() !== "bag") toast(`${product.name}${product.variants.length > 1 ? `, ${variant.label}` : ""} added to your bag`, { action: { label: "View bag", run: openBag } });
+  if (!quiet && overlayKind() !== "bag") toast(`${product.name}${product.variants.length > 1 ? `, ${variant.label}` : ""} added to your bag`, { action: { label: "View bag", run: openBag } });
   return true;
 }
 
@@ -413,7 +417,8 @@ function submitCheckout(event) {
   if (!quote.eligible) missing.push("a delivery area");
   if (missing.length) {
     error.textContent = `Please add ${missing.join(", ")}.`;
-    form.querySelector(".is-invalid input")?.focus();
+    if (!state.location) openLocation();
+    else form.querySelector(".is-invalid input")?.focus();
     return;
   }
   const totals = cartTotals(state.cart);
@@ -422,9 +427,10 @@ function submitCheckout(event) {
     id, name: data.name.trim(), address: data.address.trim(), location: state.location,
     delivery: { kind: quote.kind, headline: quote.headline },
     items: totals.items.map((item) => ({ name: item.product.name, option: item.variant.label, quantity: item.quantity, lineTotal: item.lineTotal, image: item.product.images[0] })),
-    subtotal: totals.subtotal, fee: quote.fee, total: totals.subtotal + quote.fee
+    subtotal: totals.subtotal, fee: quote.fee, total: totals.subtotal + quote.fee, pay: data.pay === "delivery" ? "delivery" : "transfer"
   });
-  location.hash = `#demo/${id}`;
+  // Replace the checkout entry: Back from the confirmation should not land on an emptied checkout.
+  location.replace(`#demo/${id}`);
 }
 
 /* ---------- Hero strip: drifts on its own, swipe or drag, and lights the matching word ---------- */
@@ -633,6 +639,31 @@ function mountRail(rail) {
   rail.addEventListener("dragstart", (event) => event.preventDefault());
 }
 
+/* ---------- Navigation from inside an overlay ----------
+   The open overlay owns a history entry. Navigating from inside it replaces that entry with the new page,
+   so Back from the new page returns to where the user was, with no dead step in between. */
+function navigate(hash) {
+  if (overlayKind() && overlayOwnsEntry()) {
+    closeOverlay({ keepEntry: true });
+    history.replaceState(null, "", hash);
+    render();
+  } else location.hash = hash;
+}
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  if (link.classList.contains("skip-link")) {
+    event.preventDefault();
+    $("#main").focus();
+    return;
+  }
+  if (link.closest("#overlay") && overlayOwnsEntry()) {
+    event.preventDefault();
+    navigate(link.getAttribute("href"));
+  }
+}, true);
+
 /* ---------- Delegated events ---------- */
 
 document.addEventListener("click", async (event) => {
@@ -655,7 +686,7 @@ document.addEventListener("click", async (event) => {
       return;
     }
     if (name === "add-selected" || name === "buy-now") {
-      const ok = add(route.id, pdp.variant, pdp.quantity, name === "add-selected" ? $(".gallery-slide img", view) : null);
+      const ok = add(route.id, pdp.variant, pdp.quantity, name === "add-selected" ? $(".gallery-slide img", view) : null, name === "buy-now");
       if (ok) {
         pdp.quantity = 1;
         refreshBuyBox();
@@ -805,7 +836,28 @@ document.addEventListener("change", (event) => {
 document.addEventListener("input", (event) => {
   const field = event.target.closest(".field.is-invalid");
   if (field && event.target.value.trim()) field.classList.remove("is-invalid");
+  // Once every flagged field is fixed, the error line goes away instead of going stale.
+  const form = event.target.closest("[data-checkout]");
+  if (form && !form.querySelector(".is-invalid")) $("[data-form-error]", form).textContent = "";
 });
+
+/* Footer newsletter: checked in place, no browser validation bubble. */
+const joinForm = $(".join-form");
+joinForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const input = joinForm.querySelector("input");
+  const button = joinForm.querySelector("button");
+  if (!validEmail(input.value)) {
+    joinForm.classList.add("is-invalid");
+    input.focus();
+    return;
+  }
+  joinForm.classList.remove("is-invalid");
+  input.value = "";
+  button.textContent = "You’re on the list";
+  button.disabled = true;
+});
+joinForm?.addEventListener("input", () => joinForm.classList.remove("is-invalid"));
 
 async function rerender() {
   await render({ keepScroll: true });
