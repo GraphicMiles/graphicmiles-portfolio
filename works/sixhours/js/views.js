@@ -14,10 +14,10 @@ const byIds = (ids) => ids.map(getProduct).filter(Boolean);
 
 // The strip runs category by category, so the word line at the bottom can follow it.
 const heroWords = ["phones", "laptops", "tablets", "audio", "accessories"];
-const heroPicks = byIds(["iphone-16", "galaxy-a17", "macbook-air", "ipad-air", "ipad-mini", "airpods-pro", "beats-solo3", "jbl-flip-6", "airpods-4", "watch-series-10", "magic-keyboard", "apple-pencil-pro", "airtag-pack"]);
+const heroPicks = byIds(["iphone-16", "galaxy-a17", "macbook-air", "ipad-air", "ipad-mini", "airpods-pro", "beats-solo3", "jbl-flip-6", "airpods-4", "watch-series-10", "magic-keyboard", "magic-mouse", "airtag-pack"]);
 
 function heroStrip() {
-  return heroPicks.map((product, index) => `<a class="strip-tile" href="#product/${product.id}" draggable="false" data-cat="${product.category}" aria-label="${escapeHTML(product.name)}">${image(product.images[0], "", { eager: index < 6 })}</a>`).join("");
+  return heroPicks.map((product, index) => `<a class="strip-tile" href="#product/${product.id}" draggable="false" data-cat="${product.category}" aria-label="${escapeHTML(product.name)}">${image(`images/hero/${product.id}.webp`, "", { width: 960, height: 480, eager: index < 6 })}</a>`).join("");
 }
 
 function heroLine() {
@@ -33,18 +33,16 @@ function homeView(state) {
   return {
     title: "sixhours | Everyday tech, at your door in six hours",
     html: `
-    <section class="hero container" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="hero-frame">
+        <h1 id="hero-title" class="hero-title">Everyday tech,<br class="hero-br"> at your door in&nbsp;six&nbsp;hours.</h1>
         <div class="strip" data-strip aria-label="Featured gadgets">
           <div class="strip-track">${heroStrip()}</div>
         </div>
         <p class="hero-line" aria-label="Shop by category">${heroLine()}</p>
-      </div>
-      <div class="hero-intro">
-        <h1 id="hero-title" class="hero-title">Everyday tech,<br class="hero-br"> at your door in&nbsp;six&nbsp;hours.</h1>
         <div class="hero-ctas">
-          <a class="pill pill-dark" href="#shop">Shop gadgets</a>
-          <a class="pill pill-soft" href="#promise">How it works</a>
+          <a class="pill pill-light" href="#shop">Shop gadgets</a>
+          <a class="pill pill-quiet-dark" href="#promise">How it works</a>
         </div>
       </div>
     </section>
