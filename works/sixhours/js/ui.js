@@ -126,6 +126,7 @@ export function toast(message, { type = "info", action = null } = {}) {
 // Swapping between overlays crossfades the content instead of closing and reopening.
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea, [tabindex]:not([tabindex="-1"])';
 let current = null;
+let swapTimer = 0;
 
 export function openOverlay({ kind, title, render, onMount, placement = "right", returnFocus = document.activeElement, hideTitle = false }) {
   const root = $("#overlay");
@@ -147,6 +148,22 @@ export function openOverlay({ kind, title, render, onMount, placement = "right",
     current = { kind, cleanup, returnFocus: swapping ? current?.returnFocus : returnFocus };
     requestAnimationFrame(() => ($("[data-autofocus]", body) || $(".overlay-close", root)).focus({ preventScroll: true }));
   };
+  clearTimeout(swapTimer);
+  root.classList.remove("is-swapping");
+  if (swapping && root.dataset.placement !== placement && !reducedMotion()) {
+    // Different placement: slide the current panel out, then bring the new one in from its own edge.
+    root.classList.add("is-swapping");
+    root.classList.remove("is-open");
+    swapTimer = setTimeout(() => {
+      panel.style.transition = "none";
+      fill();
+      panel.getBoundingClientRect();
+      panel.style.transition = "";
+      root.classList.add("is-open");
+      root.classList.remove("is-swapping");
+    }, 320);
+    return;
+  }
   if (swapping && root.dataset.placement === placement) {
     body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: EASE }).onfinish = () => {
       fill();
@@ -154,7 +171,10 @@ export function openOverlay({ kind, title, render, onMount, placement = "right",
     };
     return;
   }
+  panel.style.transition = "none";
   fill();
+  panel.getBoundingClientRect();
+  panel.style.transition = "";
   if (!root.classList.contains("is-open")) {
     const scrollbar = innerWidth - document.documentElement.clientWidth;
     document.documentElement.style.setProperty("--scrollbar", `${scrollbar}px`);
@@ -171,7 +191,8 @@ export function closeOverlay() {
   const { returnFocus, cleanup } = current;
   cleanup?.();
   current = null;
-  root.classList.remove("is-open");
+  clearTimeout(swapTimer);
+  root.classList.remove("is-open", "is-swapping");
   const done = () => {
     if (current) return;
     root.hidden = true;

@@ -166,6 +166,11 @@ function refreshBag() {
 }
 
 function openSearch() {
+  if (overlayKind() === "search") return closeOverlay();
+  // The panel drops from under the header, so the header stays in view.
+  header.classList.remove("is-hidden");
+  const topbar = $(".topbar").getBoundingClientRect().bottom;
+  $("#overlay").style.setProperty("--overlay-top", `${Math.max(0, topbar) + header.offsetHeight}px`);
   openOverlay({
     kind: "search", title: "Search", placement: "top", hideTitle: true, render: searchContent,
     onMount(body) {
@@ -335,7 +340,7 @@ function syncAccount() {
 function openQuickAdd(productId, variantId) {
   const product = getProduct(productId);
   if (!product) return;
-  openOverlay({ kind: "quick", title: "Choose an option", placement: "right", hideTitle: false, render: () => quickAddContent(product, store.get(), variantId) });
+  openOverlay({ kind: "quick", title: "Choose an option", placement: innerWidth < 720 ? "bottom" : "right", hideTitle: false, render: () => quickAddContent(product, store.get(), variantId) });
 }
 
 /* ---------- Bag actions ---------- */

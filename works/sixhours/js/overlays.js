@@ -127,11 +127,15 @@ export function quickAddContent(product, state, variantId) {
   const variant = getVariant(product, variantId) || product.variants[0];
   const availability = productAvailability(state.cart, product.id, state.location?.city || null);
   return `<div class="quick" data-quick="${product.id}">
-    <div class="quick-media">${image(product.images[0], "")}</div>
+    <div class="quick-top">
+      <div class="quick-media">${image(product.images[0], "")}</div>
+      <div class="quick-info">
+        <p class="muted">${escapeHTML(product.brand)}</p>
+        <h3 class="h2">${escapeHTML(product.name)}</h3>
+        <p class="pdp-price">${money(variant.price)}</p>
+      </div>
+    </div>
     <div class="quick-body">
-      <p class="muted">${escapeHTML(product.brand)}</p>
-      <h3 class="h2">${escapeHTML(product.name)}</h3>
-      <p class="pdp-price">${money(variant.price)}</p>
       <div class="chips" role="radiogroup" aria-label="Option">${product.variants.map((item) => `<button type="button" class="chip chip-option ${item.id === variant.id ? "is-active" : ""}" role="radio" aria-checked="${item.id === variant.id}" data-quick-variant="${item.id}">${escapeHTML(item.label)}<small>${money(item.price)}</small></button>`).join("")}</div>
       <button type="button" class="pill pill-dark pill-tall wide" data-action="add" data-product="${product.id}" data-variant="${variant.id}" data-from-quick ${availability.reason ? "disabled" : ""} data-autofocus>Add to bag · ${money(variant.price)}</button>
       <a class="text-link" href="#product/${product.id}" data-close>View full details${icon("arrow-right", 16)}</a>
