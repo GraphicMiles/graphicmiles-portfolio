@@ -111,9 +111,12 @@ const SORTS = [["featured", "Featured"], ["price-asc", "Price, low to high"], ["
 
 function shopSkeleton() {
   return `<div class="container page">
-    <div class="shop-head">${skLine(220, 44)}${skLine(90, 16)}</div>
-    <div class="chips">${skRepeat(6, () => sk("sk-pill"))}</div>
-    <div class="grid grid-4">${skRepeat(8, () => `<div class="card">${sk("sk-square")}<div class="card-body">${skLine("80%", 16)}${skLine("55%", 13)}${skLine("35%", 16)}</div>${sk("sk-pill sk-pill-wide")}</div>`)}</div>
+    <div class="shop-head">${skLine(240, 44)}${skLine(96, 16)}</div>
+    <div class="shop-bar">
+      <div class="chips">${skRepeat(6, () => sk("sk-pill"))}</div>
+      <div class="shop-tools">${sk("sk-pill", "width:150px")}${sk("sk-pill", "width:88px")}</div>
+    </div>
+    <div class="grid grid-4">${skRepeat(8, () => `<div class="card">${sk("sk-square")}<div class="card-body">${skLine("82%", 15)}${skLine("48%", 12)}${skLine("38%", 15)}</div>${sk("sk-pill sk-pill-wide")}</div>`)}</div>
   </div>`;
 }
 
@@ -175,11 +178,33 @@ function gallery(images, name) {
 }
 
 function productSkeleton() {
-  return `<div class="container page"><div class="pdp">
-    <div class="pdp-info">${skLine(80, 14)}${skLine("70%", 36)}${skLine("90%", 14)}${skLine("60%", 14)}</div>
-    <div class="pdp-gallery">${sk("sk-square sk-gallery")}</div>
-    <div class="pdp-buy">${skLine(140, 28)}${skLine(90, 14)}<div class="chips">${sk("sk-pill")}${sk("sk-pill")}</div>${sk("sk-pill sk-pill-wide sk-tall")}${sk("sk-pill sk-pill-wide sk-tall")}</div>
-  </div></div>`;
+  return `<div class="container page">
+    ${skLine(132, 14)}
+    <div class="pdp">
+      <div class="pdp-info">
+        ${skLine(72, 12)}
+        ${skLine("88%", 36)}
+        ${skLine("78%", 14)}
+        ${skLine("64%", 14)}
+        <div class="sk-accordions">${skLine("100%", 52)}${skLine("100%", 52)}${skLine("100%", 52)}</div>
+      </div>
+      <div class="pdp-gallery">
+        ${sk("sk-square sk-gallery")}
+        <div class="gallery-nav">${skLine(148, 36)}</div>
+      </div>
+      <div class="pdp-buy">
+        ${skLine(148, 28)}
+        ${skLine(72, 12)}
+        <div class="chips">${sk("sk-pill")}${sk("sk-pill")}</div>
+        ${skLine(64, 12)}
+        ${sk("sk-pill", "width:132px;height:40px")}
+        <div class="buy-row">${sk("sk-pill", "width:118px;height:56px")}${sk("sk-pill", "width:150px;height:56px")}</div>
+        ${sk("sk-pill sk-pill-wide sk-tall")}
+        ${sk("sk-box")}
+        <div class="sk-notes">${skLine("70%", 13)}${skLine("55%", 13)}</div>
+      </div>
+    </div>
+  </div>`;
 }
 
 export function buyBox(product, state, selected) {
