@@ -1,0 +1,6 @@
+/index.html
+/node_modules/
+__pycache__/
+*.pyc
+.playwright/
+.ruff_cache/

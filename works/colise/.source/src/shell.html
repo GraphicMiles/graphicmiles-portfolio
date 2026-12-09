@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f3e6"><title>Colise · Colosseum in ballpoint</title><link rel="icon" href="data:,"><style>/* INLINE_STYLE */</style></head>
+<body data-state="boot" data-mode="walk">
+<main id="world" tabindex="0" aria-label="First-person Colosseum world" aria-describedby="keyHelp">
+  <canvas id="gpu" aria-hidden="true"></canvas><canvas id="cpu" hidden aria-hidden="true"></canvas>
+</main>
+<div id="hud">
+  <div class="tl"><h1>Colosseum</h1><div id="location" class="red">South approach</div></div>
+  <div class="tr"><button id="pause" type="button" aria-label="Pause and open controls"><span class="pause-icon" aria-hidden="true"></span><span>Pause</span></button></div>
+  <div id="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+  <div class="bl" id="journey"><div class="gauge"><span id="gaugeName" class="ticket">Seat XII</span><span class="bar" aria-hidden="true"><i id="fill"></i></span></div><div class="distance"><b id="metres">45</b><span id="unit"> m</span><span id="goal">to arch XII</span></div><div id="clue">One arch right of centre.</div></div>
+  <div class="br" id="gear"><div class="slots" aria-label="Camera mode"><button type="button" class="slot" id="walkSlot" aria-pressed="true"><kbd>1</kbd> On foot</button><button type="button" class="slot" id="orbitSlot" aria-pressed="false"><kbd>2</kbd> Orbit</button></div><div class="hint" id="hint">WASD to move · drag to look</div></div>
+  <div id="touchControls" hidden><div id="pad" aria-hidden="true"><i class="guide"></i><i id="nub"></i></div><button id="jump" type="button" aria-label="Jump"><span aria-hidden="true">↑</span> Jump</button></div>
+  <button type="button" id="seatAction" hidden><kbd>E</kbd> <span id="seatVerb">Sit here</span></button>
+  <div id="zoomControls" hidden><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button></div>
+</div>
+<div id="keyHelp" class="sr">W A S D to move, drag or use the arrows to look. Shift to run, Space to jump. On touch, move with the left pad and drag the world to look. Follow the red XII to your seat, or the straight central passage to the sand. Use E or the seat button to sit and stand. Pause opens controls.</div>
+<div id="announce" class="sr" role="status" aria-live="polite"></div>
+<dialog id="menu" aria-labelledby="menuTitle"><div class="panel">
+  <h2 id="menuTitle">Paused</h2><div class="sub" id="here">Colosseum</div>
+  <div class="controls" id="keyList"><span><b>WASD</b> move</span><span><b>Drag / arrows</b> look</span><span><b>Shift</b> run</span><span><b>Space</b> jump</span><span><b>E</b> sit / stand</span><span><b>P</b> pause</span></div>
+  <p class="touch-instructions">Left thumb to move; push to the rim to run. Drag the world with your other thumb to look.</p>
+  <div class="key-route"><b>XII</b> Red marks lead to your seat. The centre arch leads to the sand.</div>
+  <div class="setting"><label for="speed">Look speed</label><input id="speed" type="range" min="50" max="180" value="100" step="5"><output id="speedValue" for="speed">1.0×</output></div>
+  <div class="switches" aria-label="Camera"><button id="menuWalk" aria-pressed="true">On foot</button><button id="menuOrbit" aria-pressed="false">Orbit</button></div>
+  <div class="actions"><button id="resume" type="button">Resume</button><button class="alt" id="reset" type="button">Reset view</button></div>
+  <div class="tech" id="tech"></div>
+</div></dialog>
+<div id="fatal" hidden role="alert"><strong>Couldn’t open the world</strong><div id="reason"></div><button id="retry" type="button">Try again</button></div>
+<noscript><div class="nojs">Enable JavaScript to enter the Colosseum.</div></noscript>
+<script>/* INLINE_GAME */</script></body></html>
