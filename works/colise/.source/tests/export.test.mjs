@@ -14,6 +14,8 @@ test('the deliverable is a single offline HTML file, not a module loader', () =>
   const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
   for (const entry of css.matchAll(/url\(\s*['"]?([^)'"\s]+)/g))
     assert.ok(entry[1].startsWith('data:'), 'font or image is a network dependency');
+  // All portfolio works are reachable by URL but excluded from search indexing.
+  assert.match(html, /<meta\s+(?=[^>]*name=["']robots["'])(?=[^>]*content=["'][^"']*noindex)[^>]*>/i);
   assert.match(html, /Three\.js r170/);
   assert.match(html, /SIL OPEN FONT LICENSE/i);
 });
