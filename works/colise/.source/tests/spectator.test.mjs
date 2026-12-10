@@ -148,7 +148,7 @@ test('only the marked grounded seat offers an action; it punches the ticket and 
   near(cam.position.y, y + s.eye);
   near(cam.rotation.y, before.yaw);
   near(cam.rotation.x, before.pitch);
-  assert.equal(itinerary(j, v.body, 'Lower seating aisle').goal, 'to stair XII');
+  assert.equal(itinerary(j, v.body, 'Lower seating aisle').goal, 'Return to stair XII');
   itinerary(j, walkerAt(STATIONS.arena), 'Arena floor');
   assert.equal(itinerary(j, walkerAt(STATIONS.gate), 'Exterior approach').goal, 'Both routes complete');
 });

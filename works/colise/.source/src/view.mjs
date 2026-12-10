@@ -1,14 +1,21 @@
 import { perchCamera } from './seat.mjs';
 import { ringOffset, stairFloor, travelFloor } from './spectator.mjs';
 import * as T from '../vendor/three.module.js';
-import { STATIONS, SITE, BAYS, clamp } from './site.mjs';
+import { STATIONS, SITE, BAYS, STEPS, clamp, withinEllipse, floorAt } from './site.mjs';
 import { walkerAt } from './walk.mjs';
 
 export function createView(id) {
   const spec = STATIONS[id];
   return spec.mode === 'walk'
     ? { id, mode: 'walk', body: walkerAt(spec) }
-    : { id, mode: 'survey', az: spec.az, elev: spec.elev, zoom: spec.zoom, target: spec.target };
+    : {
+        id,
+        mode: 'survey',
+        az: spec.az,
+        elev: spec.elev,
+        zoom: spec.zoom,
+        target: spec.target,
+      };
 }
 export function orbit(view, dx, dy) {
   if (view.mode === 'survey') {
@@ -47,6 +54,23 @@ function exteriorDistance(v, camera) {
   }
   return distance;
 }
+// Smooth only the eye over the six exterior nosings. Interpolate between
+// consecutive ellipse contours; the feet and all collisions stay on stone.
+export function approachOffset(x, z) {
+  const { a, b } = SITE,
+    run = STEPS.run;
+  if (
+    !withinEllipse(x, z, a + run * STEPS.count, b + run * STEPS.count) ||
+    withinEllipse(x, z, a, b)
+  )
+    return 0;
+  const n = Math.round(floorAt(x, z) / STEPS.rise),
+    outer = run * (STEPS.count - n + 1);
+  const level = (r) => (x / (a + r)) ** 2 + (z / (b + r)) ** 2 - 1;
+  const lo = level(outer),
+    hi = level(outer - run);
+  return -STEPS.rise * clamp(hi / (hi - lo), 0, 1);
+}
 export function placeCamera(camera, view, width, height) {
   camera.aspect = width / height;
   if (view.mode === 'walk') {
@@ -55,10 +79,18 @@ export function placeCamera(camera, view, width, height) {
     camera.near = 0.12;
     camera.far = 660;
     const r = p.deck === 'stairs' ? ringOffset(p.x, p.z) : 0;
-    const soften = r ? travelFloor(r) - stairFloor(r) : 0;
+    const soften = r
+      ? travelFloor(r) - stairFloor(r)
+      : p.deck === 'ground'
+        ? approachOffset(p.x, p.z)
+        : 0;
     camera.position.set(p.x, p.y + SITE.eye + soften, p.z);
     camera.rotation.order = 'YXZ';
     camera.rotation.set(p.pitch, p.yaw, 0);
+    if (view.footing && !view.sitting && !view.sitBlend) {
+      camera.position.y += view.footing.offset + view.footing.bob;
+      camera.fov += view.footing.fov;
+    }
     perchCamera(camera, view);
   } else {
     const inside = view.id === 'cavea';

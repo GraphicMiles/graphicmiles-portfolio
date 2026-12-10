@@ -23,3 +23,7 @@ Commit changes **only under `works/colise/`** and push normally to `main`. Once 
 The browser acceptance harness in [`.source/tests/`](.source/tests/) uses Python Playwright and Chromium; after building, run e.g. `python tests/browser_walk.py --case ticket --browser /path/to/chrome` from `.source/`. The `ticket-portable` case exercises the same offline, sandboxed route with WebGL disabled.
 
 The original `assets/` and `textures/` are intentionally unchanged and are not loaded by the new game. The [original entry](https://github.com/GraphicMiles/graphicmiles-portfolio/blob/c90ea71d74e02f5c34dd8991c2917db83552ba96/works/colise/index.html) is retained in Git history.
+
+## Quality update
+
+This release adds conservative stair visibility, per-bay culling, contact-driven movement and sound, jump buffering, and Sound & comfort controls (mute and Stable camera). It preserves the ballpoint world, ticket, and both two-way routes. No character work is included.

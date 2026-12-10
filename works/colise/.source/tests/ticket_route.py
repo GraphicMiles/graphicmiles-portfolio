@@ -1,6 +1,7 @@
 """New XII journeys for the single-file acceptance harness. Physical input only."""
 
 import math
+from polish_checks import separate
 
 
 def touch_button(f, points, selector):
@@ -51,6 +52,8 @@ def phone_ticket(page, f, path, expected, points, x, y, radius, wait, screenshot
     screenshot(page, path, "daylight-" + expected)
     drive(0, 0.76, loc + "==='Lower seating aisle'")
     drive(0.77, 0.35, button)
+    assert not f.locator("#jump").is_visible()
+    assert f.locator("#seatVerb").inner_text() == "Sit here"
     touch_button(f, points, "#seatAction")
     wait(
         f,
@@ -76,6 +79,11 @@ def phone_ticket(page, f, path, expected, points, x, y, radius, wait, screenshot
             and r["y"] + r["height"] <= h
         )
         assert not f.locator("#pad").is_visible()
+        assert (
+            not f.locator("#jump").is_visible()
+            and f.locator("#seatVerb").inner_text() == "Stand up"
+        )
+        separate(f, "#journey", "#seatAction")
         if w == 844:
             screenshot(page, path, "seat-landscape-" + expected)
     touch_button(f, points, "#seatAction")
@@ -133,8 +141,14 @@ def desktop_ticket(page, url, path, wait, game, real_key, track, screenshot):
         page.mouse.move(20 + dx, 205, steps=10)
         page.mouse.up()
 
+    assert page.locator("#hint").is_visible()
     turn(0.152089 / 0.0042)
+    assert (
+        not page.locator("#lookHint").is_visible()
+        and page.locator("#moveHint").is_visible()
+    )
     key("w", "coliseInspection().body.z<92", True)
+    assert not page.locator("#hint").is_visible()
     screenshot(page, path, "arch-xii")
     key(
         "w",

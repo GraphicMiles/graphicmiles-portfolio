@@ -1,5 +1,6 @@
 import { SITE, TIER_RISE } from './site.mjs';
 import { visibility } from './batches.mjs';
+import { portalVisibility } from './visibility.mjs';
 
 // Like Doodle Shooter: a cheap geometry/data pass, then one pen pass over the sheet.
 // RGBA8 + depth24 are core WebGL2. No float-render extension or external images.
@@ -43,6 +44,13 @@ float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return 
 float noise(vec2 p){vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
 vec3 decode(vec2 rg){vec2 f=rg*2.-1.;vec3 n=vec3(f,1.-abs(f.x)-abs(f.y));float k=max(-n.z,0.);n.xy-=sign(n.xy)*k;return normalize(n);}
 float hatchLine(float u, float width){float t=abs(fract(u)-.5);float a=clamp(fwidth(u)*.48,.025,.20);return 1.-smoothstep(width-a,width+a,t);}
+// Thin nib in device pixels. At an octave boundary every other line has
+// already faded; the survivors keep their world-space phase and pixel weight.
+float nib(float u,float footprint,float oddFade,float weight){
+ float w=clamp(footprint,.0001,.88), hw=min(.105,w*weight),q=fract(u+.5)-.5;
+ float covered=max(0.,min(q+.5*w,hw)-max(q-.5*w,-hw))/w;
+ return covered*(1.-oddFade*mod(floor(u+.5),2.))*(1.-smoothstep(.45,1.4,footprint));
+}
 float reciprocalDepth(vec2 q){return mix(invClip.x,invClip.y,texture(depths,q).x);}
 float kind(vec4 data){return floor((data.a*255.+.5)/16.)-1.;}
 bool tier(float k){return k==4.||k==5.;}
@@ -61,28 +69,35 @@ void main(){
  float k=kind(mid), front=k, best=iw;
  // Keep the bowl silhouette, but let the area-filtered lips describe its
  // distant rows rather than outlining every change of normal at subpixel size.
- if(tier(k)&&tier(kind(l))&&tier(kind(r))&&tier(kind(t))&&tier(kind(b)))edge*=mix(1.,.22,smoothstep(18.,85.,d));
+ if(tier(k)&&tier(kind(l))&&tier(kind(r))&&tier(kind(t))&&tier(kind(b)))edge*=mix(1.,.14,smoothstep(12.,70.,d));
  if(wl>best){best=wl;front=kind(l);} if(wr>best){best=wr;front=kind(r);} if(wt>best){best=wt;front=kind(t);} if(wb>best){best=wb;front=kind(b);}
  // Only the notebook rules define empty space. Don't ink the edge of the ground disk.
  if((k<0.||k==2.) && (kind(l)<0.||kind(l)==2.) && (kind(r)<0.||kind(r)==2.) && (kind(t)<0.||kind(t)==2.) && (kind(b)<0.||kind(b)==2.))edge=0.;
  float marks=0.;
  if(k>=0. && z<1.){
-  vec4 v=invP*vec4(q*2.-1.,z*2.-1.,1.);vec3 point=(eyeToWorld*vec4(v.xyz/v.w,1.)).xyz;
-  vec3 a=abs(decode(mid.rg));vec2 st=a.y>max(a.x,a.z)?point.xz:(a.x>a.z?point.zy:point.xy);
-  float spacing=max(.08,.16*exp2(floor(log2(max(.03125,.0165*d/.16)))));
-  vec2 h=st/spacing;h+=.40*(noise(h*2.5)-.5);
-  float h1=hatchLine(dot(h,vec2(-.7071,.7071)),.085),h2=hatchLine(dot(h,vec2(-.7071,-.7071))/1.15,.085),h3=hatchLine(dot(h,vec2(-.9659,.2588))/.70,.085);
-  float shade=mid.b;
-  marks=max(h1*(1.-smoothstep(.50,.64,shade)),h2*(1.-smoothstep(.32,.42,shade)));
-  marks=max(marks,h3*(1.-smoothstep(.14,.24,shade)));
-  marks=max(marks,.9*(1.-smoothstep(.00,.12,shade)));
-  marks*=.72*mix(1.,.34,smoothstep(14.,120.,d));
+  vec4 viewPos=invP*vec4(q*2.-1.,z*2.-1.,1.);vec3 point=(eyeToWorld*vec4(viewPos.xyz/viewPos.w,1.)).xyz;
+  vec3 n=decode(mid.rg), a=abs(n);vec2 st=a.y>max(a.x,a.z)?point.xz:(a.x>a.z?point.zy:point.xy);
+  if(k!=2. && k!=3. && k<6. && mid.b<.66){
+   float lod=max(0.,log2(max(1.,d*.125))), spacing=.104*exp2(floor(lod));
+   float blend=smoothstep(.08,.97,fract(lod)), field=noise(st*1.03+vec2(5.1,7.3));
+   float bend=.015*(field-.5), run=dot(st,vec2(.7071));
+   float u=dot(st,vec2(-.7071,.7071))+bend, v=(dot(st,vec2(.88,.475))-bend)*.65;
+   float h1=nib(u/spacing,fwidth(u)/spacing,blend,.68),h2=nib(v/spacing,fwidth(v)/spacing,blend,.56);
+   // A pen lifts off the page. Break nearby shadows into tapered strokes;
+   // reserve the second direction for a few pockets under real overhangs.
+   float nearPen=1.-smoothstep(4.,13.,d), pool=smoothstep(.19,.70,field);
+   float lane=floor(u/.104+.5), endDist=abs(fract(run*.92+.23*sin(lane*1.81)+.24*field)-.5);
+   h1*=mix(1.,(.055+.945*pool)*(1.-smoothstep(.22,.50,endDist)),nearPen);
+   h2*=mix(.75,(.05+.95*smoothstep(.24,.82,-n.y))*smoothstep(.49,.77,field),nearPen);
+   float shade=mid.b, primary=1.-smoothstep(.48,.66,shade), cross=1.-smoothstep(.278,.395,shade);
+   marks=((.031+.025*pool)*primary+max(.68*h1*primary,.36*h2*cross))*mix(1.,.46,smoothstep(16.,128.,d));
+  }
   if(k==1.){ // Light pen joints, only visible up close to the actual stone.
    vec2 brick=vec2(st.x/1.75+mod(floor(st.y/.74),2.)*.5,st.y/.74);
-   marks=max(marks,.125*max(hatchLine(brick.x+.5,.005),hatchLine(brick.y+.5,.006))*(1.-smoothstep(12.,42.,d)));
+   marks=max(marks,.20*max(hatchLine(brick.x+.5,.005),hatchLine(brick.y+.5,.006))*(1.-smoothstep(12.,42.,d)));
   }
   if(k==3.){vec2 grain=st*4.;float g=hash(floor(grain));marks=.11*(1.-smoothstep(.04,.13,length(fract(grain)-vec2(g,.41))))*(1.-smoothstep(18.,66.,d));}
-  if(k==4.) marks=max(marks,.85*mod(floor(mid.a*255.+.5),16.)/15.);
+  if(k==4.) marks=max(marks,mix(.80,.55,smoothstep(25.,110.,d))*mod(floor(mid.a*255.+.5),16.)/15.);
   if(k>=6.) marks=k==9.?.51:k==8.?.58:.95;
  }
  float grain=noise(px*.8)*.6+noise(px*.17)*.4;
@@ -143,7 +158,9 @@ export function glInk(canvas, batches) {
     gl.bindVertexArray(vao);
     let shared = buffers.get(geom);
     if (!shared) {
-      shared = ['position', 'normal', 'paperProps'].map((k) => allocBuffer(geom.attributes[k].array));
+      shared = ['position', 'normal', 'paperProps'].map((k) =>
+        allocBuffer(geom.attributes[k].array),
+      );
       buffers.set(geom, shared);
     }
     shared.forEach((buffer, i) => {
@@ -151,13 +168,21 @@ export function glInk(canvas, batches) {
       gl.enableVertexAttribArray(i);
       gl.vertexAttribPointer(i, i === 2 ? 2 : 3, gl.FLOAT, false, 0, 0);
     });
-    allocBuffer(instances);
+    const instanceBuffer = allocBuffer(instances);
     for (let k = 0; k < 4; k++) {
       gl.enableVertexAttribArray(3 + k);
       gl.vertexAttribPointer(3 + k, 4, gl.FLOAT, false, 64, 16 * k);
       gl.vertexAttribDivisor(3 + k, 1);
     }
-    return { ...batch, vao, vertices: geom.attributes.position.count };
+    return {
+      ...batch,
+      vao,
+      instanceBuffer,
+      selected: new Float32Array(instances.length),
+      mask: -1,
+      visibleCount: 0,
+      vertices: geom.attributes.position.count,
+    };
   });
   const empty = gl.createVertexArray(),
     fbo = gl.createFramebuffer();
@@ -176,14 +201,17 @@ export function glInk(canvas, batches) {
   let width = 0,
     height = 0,
     calls = 0,
-    worldTriangles = 0;
+    worldTriangles = 0,
+    room = 'open',
+    uploads = 0;
   gl.useProgram(sheet);
   gl.uniform1i(u.faces, 0);
   gl.uniform1i(u.depths, 1);
   return {
     name: 'WebGL ink',
     resize(w, h, quality = 1) {
-      const dpr = quality * Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(1500000 / (w * h)));
+      const dpr =
+        quality * Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(1500000 / (w * h)));
       const x = Math.max(2, Math.round(w * dpr)),
         y = Math.max(2, Math.round(h * dpr));
       if (x === width && y === height) return;
@@ -212,10 +240,12 @@ export function glInk(canvas, batches) {
         throw new Error('Incomplete ink buffer');
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     },
-    draw(camera) {
+    draw(camera, options = {}) {
       if (gl.isContextLost()) throw new Error('WebGL context lost');
       const { vp, frustum } = visible(camera);
-      calls = worldTriangles = 0;
+      const portal = portalVisibility(camera, options.visibility !== false);
+      room = portal.room;
+      calls = worldTriangles = uploads = 0;
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
       gl.viewport(0, 0, width, height);
       gl.enable(gl.DEPTH_TEST);
@@ -226,10 +256,27 @@ export function glInk(canvas, batches) {
       gl.uniformMatrix4fv(uVP, false, vp.elements);
       for (const b of draws) {
         if (!frustum.intersectsSphere(b.bounds)) continue;
+        let mask = 0,
+          count = 0;
+        for (let i = 0; i < b.count; i++) {
+          const sphere = b.spheres[i];
+          if (frustum.intersectsSphere(sphere) && portal.allows(b.name, sphere)) {
+            mask |= 1 << i;
+            b.selected.set(b.instances.subarray(i * 16, i * 16 + 16), count++ * 16);
+          }
+        }
+        if (!count) continue;
+        if (mask !== b.mask) {
+          gl.bindBuffer(gl.ARRAY_BUFFER, b.instanceBuffer);
+          gl.bufferSubData(gl.ARRAY_BUFFER, 0, b.selected.subarray(0, count * 16));
+          b.mask = mask;
+          b.visibleCount = count;
+          uploads++;
+        }
         gl.bindVertexArray(b.vao);
-        gl.drawArraysInstanced(gl.TRIANGLES, 0, b.vertices, b.count);
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, b.vertices, count);
         calls++;
-        worldTriangles += (b.vertices / 3) * b.count;
+        worldTriangles += (b.vertices / 3) * count;
       }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.disable(gl.DEPTH_TEST);
@@ -246,6 +293,13 @@ export function glInk(canvas, batches) {
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       calls++;
     },
-    stats: () => ({ width, height, calls, worldTriangles }),
+    stats: () => ({
+      width,
+      height,
+      calls,
+      worldTriangles,
+      visibilityRoom: room,
+      instanceUploads: uploads,
+    }),
   };
 }

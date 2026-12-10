@@ -1,13 +1,28 @@
 import { clamp } from './site.mjs';
+import { brake, motor, newDrive, readStick } from './input-feel.mjs';
 
-// No permission prompt is required. Independent pointer capture lets a moving
-// thumb stay on the pad while a second finger turns the camera, even in srcdoc.
-export function gameInput({ world, pad, nub, mode, usable, wake, turn, zoom, command }) {
+// The stick and the look surface own independent pointer IDs. No permission
+// prompt, simulated mouse events, or global touch cancellation is necessary.
+export function gameInput({
+  world,
+  pad,
+  nub,
+  mode,
+  canMove,
+  usable,
+  wake,
+  turn,
+  zoom,
+  command,
+  used,
+  cleared,
+}) {
   const keys = new Set(),
-    contacts = new Map();
+    contacts = new Map(),
+    drive = newDrive();
   let padId = null,
-    side = 0,
-    forward = 0,
+    padBox = null,
+    stick = readStick(0, 0),
     jump = false;
   const held = new Set([
     'KeyW',
@@ -35,35 +50,51 @@ export function gameInput({ world, pad, nub, mode, usable, wake, turn, zoom, com
     NumpadSubtract: 'out',
   };
   const amount = (hi, lo) => Number(keys.has(hi)) - Number(keys.has(lo));
+  const side = () => clamp(stick.side + amount('KeyD', 'KeyA'), -1, 1),
+    forward = () => clamp(stick.forward + amount('KeyW', 'KeyS'), -1, 1);
   function releasePad() {
     padId = null;
-    side = forward = 0;
+    padBox = null;
+    stick = readStick(0, 0);
+    brake(drive, side(), forward());
     nub.style.transform = 'none';
+    delete pad.dataset.down;
   }
   function clear() {
     keys.clear();
     contacts.clear();
     releasePad();
     jump = false;
+    cleared?.();
   }
   function requestJump() {
-    if (usable() && mode() === 'walk') {
+    if (usable() && canMove()) {
       jump = true;
       wake();
     }
   }
   window.addEventListener('keydown', (e) => {
-    if (!usable() || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,select,textarea'))
+    if (
+      !usable() ||
+      e.defaultPrevented ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey ||
+      e.target.closest?.('input,select,textarea')
+    )
       return;
     if (held.has(e.code)) {
-      if (mode() === 'survey' && !e.code.startsWith('Arrow')) return;
+      const looking = e.code.startsWith('Arrow');
+      if (!canMove() && !looking) return;
       e.preventDefault();
+      if (e.repeat && !keys.has(e.code)) return;
       keys.add(e.code);
+      if (!e.code.startsWith('Shift')) used(looking ? 'look' : 'move');
       wake();
       return;
     }
     if (e.code === 'Space') {
-      if (mode() !== 'walk' || e.target.closest?.('button')) return;
+      if (!canMove() || e.target.closest?.('button,summary')) return;
       e.preventDefault();
       if (!e.repeat) requestJump();
       return;
@@ -73,7 +104,10 @@ export function gameInput({ world, pad, nub, mode, usable, wake, turn, zoom, com
       if (!e.repeat) command(shortcuts[e.code]);
     }
   });
-  window.addEventListener('keyup', (e) => keys.delete(e.code));
+  window.addEventListener('keyup', (e) => {
+    keys.delete(e.code);
+    brake(drive, side(), forward());
+  });
   const distance = () => {
     const [a, b] = contacts.values();
     return b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
@@ -85,9 +119,7 @@ export function gameInput({ world, pad, nub, mode, usable, wake, turn, zoom, com
     if (document.pointerLockElement === world) return;
     try {
       world.setPointerCapture(e.pointerId);
-    } catch {
-      /* Detached or cancelled contact. */
-    }
+    } catch {}
     contacts.set(e.pointerId, { x: e.clientX, y: e.clientY });
   });
   world.addEventListener('pointermove', (e) => {
@@ -101,7 +133,10 @@ export function gameInput({ world, pad, nub, mode, usable, wake, turn, zoom, com
     if (contacts.size === 2 && mode() === 'survey') {
       const next = distance();
       if (prior > 2 && next > 2) zoom(Math.log(next / prior));
-    } else if (contacts.size === 1) turn(dx, dy);
+    } else if (contacts.size === 1 && (dx || dy)) {
+      used('look');
+      turn(dx, dy, e.pointerType);
+    }
   });
   for (const name of ['pointerup', 'pointercancel', 'lostpointercapture'])
     world.addEventListener(name, (e) => contacts.delete(e.pointerId));
@@ -115,8 +150,6 @@ export function gameInput({ world, pad, nub, mode, usable, wake, turn, zoom, com
     },
     { passive: false },
   );
-  // Optional in a standalone tab only. A sandbox without allow-pointer-lock
-  // never even requests it; dragging and arrow keys work in BOTH environments.
   world.addEventListener('dblclick', () => {
     if (
       window.top !== window ||
@@ -129,55 +162,72 @@ export function gameInput({ world, pad, nub, mode, usable, wake, turn, zoom, com
     try {
       const p = world.requestPointerLock();
       if (p?.catch) p.catch(() => {});
-    } catch {
-      /* Keep drag-look. */
-    }
+    } catch {}
   });
   document.addEventListener('pointerlockchange', () => {
     contacts.clear();
     document.body.classList.toggle('locked', document.pointerLockElement === world);
   });
   document.addEventListener('mousemove', (e) => {
-    if (usable() && document.pointerLockElement === world) turn(e.movementX, e.movementY);
+    if (usable() && document.pointerLockElement === world && (e.movementX || e.movementY)) {
+      used('look');
+      turn(e.movementX, e.movementY, 'mouse');
+    }
   });
   function padMove(e) {
-    if (e.pointerId !== padId) return;
-    const r = pad.getBoundingClientRect(),
-      range = r.width * 0.34;
-    const x = (e.clientX - r.left - r.width * 0.5) / range,
-      y = (e.clientY - r.top - r.height * 0.5) / range,
-      n = Math.max(1, Math.hypot(x, y));
-    side = x / n;
-    forward = -y / n;
-    nub.style.transform = `translate(${side * range}px,${-forward * range}px)`;
-    wake();
+    if (e.pointerId !== padId || !padBox) return;
+    const { x, y, r } = padBox,
+      u = (e.clientX - x) / r,
+      v = (e.clientY - y) / r,
+      len = Math.max(1, Math.hypot(u, v));
+    stick = readStick(u, v);
+    brake(drive, side(), forward());
+    nub.style.transform = `translate(${(r * u) / len}px,${(r * v) / len}px)`;
+    if (stick.side || stick.forward) {
+      used('move');
+      wake();
+    }
   }
   pad.addEventListener('pointerdown', (e) => {
-    if (!usable() || padId !== null) return;
+    if (!usable() || !canMove() || padId !== null) return;
     e.preventDefault();
     world.focus({ preventScroll: true });
     padId = e.pointerId;
+    const b = pad.getBoundingClientRect();
+    padBox = { x: b.x + b.width / 2, y: b.y + b.height / 2, r: b.width * 0.34 };
+    pad.dataset.down = 'true';
     try {
       pad.setPointerCapture(padId);
     } catch {}
     padMove(e);
   });
-  pad.addEventListener('pointermove', padMove);
   for (const name of ['pointerup', 'pointercancel', 'lostpointercapture'])
     pad.addEventListener(name, (e) => {
       if (e.pointerId === padId) releasePad();
     });
+  pad.addEventListener('pointermove', padMove);
   window.addEventListener('blur', clear);
+  window.addEventListener('pagehide', clear);
+  window.addEventListener('resize', clear);
   return {
     clear,
     requestJump,
     active: () =>
-      jump || Math.abs(side) + Math.abs(forward) > 0.001 || [...keys].some((k) => !k.startsWith('Shift')),
-    look: () => ({ x: amount('ArrowRight', 'ArrowLeft'), y: amount('ArrowUp', 'ArrowDown') }),
-    movement: () => ({
-      side: clamp(side + amount('KeyD', 'KeyA'), -1, 1),
-      forward: clamp(forward + amount('KeyW', 'KeyS'), -1, 1),
-      run: Math.hypot(side, forward) > 0.91 || keys.has('ShiftLeft') || keys.has('ShiftRight'),
+      jump ||
+      Math.abs(stick.side) + Math.abs(stick.forward) > 0.00001 ||
+      keys.size > Number(keys.has('ShiftLeft')) + Number(keys.has('ShiftRight')),
+    look: () => ({
+      x: amount('ArrowRight', 'ArrowLeft'),
+      y: amount('ArrowUp', 'ArrowDown'),
+    }),
+    movement: (dt) => ({
+      ...motor(
+        drive,
+        side(),
+        forward(),
+        keys.has('ShiftLeft') || keys.has('ShiftRight') ? 1 : stick.stride,
+        dt,
+      ),
       jump,
     }),
     consumeJump: () => {

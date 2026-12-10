@@ -1,31 +1,252 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f3e6"><title>Colise · Colosseum in ballpoint</title><link rel="icon" href="data:,"><style>/* INLINE_STYLE */</style></head>
-<body data-state="boot" data-mode="walk">
-<main id="world" tabindex="0" aria-label="First-person Colosseum world" aria-describedby="keyHelp">
-  <canvas id="gpu" aria-hidden="true"></canvas><canvas id="cpu" hidden aria-hidden="true"></canvas>
-</main>
-<div id="hud">
-  <div class="tl"><h1>Colosseum</h1><div id="location" class="red">South approach</div></div>
-  <div class="tr"><button id="pause" type="button" aria-label="Pause and open controls"><span class="pause-icon" aria-hidden="true"></span><span>Pause</span></button></div>
-  <div id="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
-  <div class="bl" id="journey"><div class="gauge"><span id="gaugeName" class="ticket">Seat XII</span><span class="bar" aria-hidden="true"><i id="fill"></i></span></div><div class="distance"><b id="metres">45</b><span id="unit"> m</span><span id="goal">to arch XII</span></div><div id="clue">One arch right of centre.</div></div>
-  <div class="br" id="gear"><div class="slots" aria-label="Camera mode"><button type="button" class="slot" id="walkSlot" aria-pressed="true"><kbd>1</kbd> On foot</button><button type="button" class="slot" id="orbitSlot" aria-pressed="false"><kbd>2</kbd> Orbit</button></div><div class="hint" id="hint">WASD to move · drag to look</div></div>
-  <div id="touchControls" hidden><div id="pad" aria-hidden="true"><i class="guide"></i><i id="nub"></i></div><button id="jump" type="button" aria-label="Jump"><span aria-hidden="true">↑</span> Jump</button></div>
-  <button type="button" id="seatAction" hidden><kbd>E</kbd> <span id="seatVerb">Sit here</span></button>
-  <div id="zoomControls" hidden><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button></div>
-</div>
-<div id="keyHelp" class="sr">W A S D to move, drag or use the arrows to look. Shift to run, Space to jump. On touch, move with the left pad and drag the world to look. Follow the red XII to your seat, or the straight central passage to the sand. Use E or the seat button to sit and stand. Pause opens controls.</div>
-<div id="announce" class="sr" role="status" aria-live="polite"></div>
-<dialog id="menu" aria-labelledby="menuTitle"><div class="panel">
-  <h2 id="menuTitle">Paused</h2><div class="sub" id="here">Colosseum</div>
-  <div class="controls" id="keyList"><span><b>WASD</b> move</span><span><b>Drag / arrows</b> look</span><span><b>Shift</b> run</span><span><b>Space</b> jump</span><span><b>E</b> sit / stand</span><span><b>P</b> pause</span></div>
-  <p class="touch-instructions">Left thumb to move; push to the rim to run. Drag the world with your other thumb to look.</p>
-  <div class="key-route"><b>XII</b> Red marks lead to your seat. The centre arch leads to the sand.</div>
-  <div class="setting"><label for="speed">Look speed</label><input id="speed" type="range" min="50" max="180" value="100" step="5"><output id="speedValue" for="speed">1.0×</output></div>
-  <div class="switches" aria-label="Camera"><button id="menuWalk" aria-pressed="true">On foot</button><button id="menuOrbit" aria-pressed="false">Orbit</button></div>
-  <div class="actions"><button id="resume" type="button">Resume</button><button class="alt" id="reset" type="button">Reset view</button></div>
-  <div class="tech" id="tech"></div>
-</div></dialog>
-<div id="fatal" hidden role="alert"><strong>Couldn’t open the world</strong><div id="reason"></div><button id="retry" type="button">Try again</button></div>
-<noscript><div class="nojs">Enable JavaScript to enter the Colosseum.</div></noscript>
-<script>/* INLINE_GAME */</script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f3e6" />
+    <title>Colise · Colosseum in ballpoint</title>
+    <link rel="icon" href="data:," />
+    <style>
+      /* INLINE_STYLE */
+    </style>
+  </head>
+  <body data-state="boot" data-mode="walk">
+    <svg class="symbols" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="arcade-mark" viewBox="0 0 52 42">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.55"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <path
+              d="M2 34.6Q23 40 50 33.8M4.3 32.5 5.6 13Q14 7.6 25.4 7.1L25.7 3.8Q31.5 2.6 37.9 3.7L38 7.1Q43.2 7.4 46.9 9.9L48.2 32.1Q24 38 4.3 32.5Z"
+            />
+            <path
+              d="M5.1 21.1Q24 16.4 47.3 18.1M5.4 17.5Q23 12.6 47.1 14.8M5.2 22.7Q23 18.2 47.1 19.7M7.7 31.7 8.1 27.5Q9.8 21.6 12.5 25.4L12.5 32.3M16.5 32.6 16.6 25.7Q18.8 19.1 22.6 24.8L22.6 33.2M27 33 27 24.8Q30.1 18.9 33.7 24.5L33.7 32.5M38 32 37.8 24Q40.2 19.8 43.4 23.7L44 31.4M9.2 13.1 9 15.1M15 11.5 15 13.9M21.1 10.1 21.2 12.5M29.2 7.2 29.2 11.6M34.3 6.6 34.2 11.2M40.8 9.3 41 11.7"
+            />
+          </g>
+          <path
+            d="m9 36.9 10.3 1.3"
+            fill="none"
+            stroke="#bd293c"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="pause-mark" viewBox="0 0 20 20">
+          <path
+            d="m6.2 3.5-.3 13m8-13.3-.2 13.1"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.2"
+            stroke-linecap="square"
+          />
+        </symbol>
+        <symbol id="jump-mark" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="m3 19 6.5.2 1-4.4 9.5.1M5.3 13.2C6.4 8.6 11.1 4.8 17.6 5.1m-4.1-2.5 4.8 2.5-3.1 4.2"
+            />
+          </g>
+        </symbol>
+        <symbol id="seat-mark" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="m4.8 4.3 1.2 9.8 13.7-.3-.4 3.1-14.7.1-1.4-12.7ZM6.6 17l-.4 3.2M17.4 17l.7 3.1"
+            />
+          </g>
+        </symbol>
+        <symbol id="back-mark" viewBox="0 0 24 24">
+          <path
+            d="m8.5 6.3-4.7 4.4 4.8 4.4m-4.4-4.2 10-.2c4.4-.1 6.2 3.1 5.6 6.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <main
+      id="world"
+      tabindex="0"
+      aria-label="First-person Colosseum world"
+      aria-describedby="keyHelp"
+    >
+      <canvas id="gpu" aria-hidden="true"></canvas
+      ><canvas id="cpu" hidden aria-hidden="true"></canvas>
+    </main>
+    <div id="hud">
+      <header id="identity">
+        <svg class="arcade" aria-hidden="true"><use href="#arcade-mark" /></svg>
+        <div>
+          <h1>Colosseum</h1>
+          <div id="location">South approach</div>
+        </div>
+      </header>
+      <button
+        id="pause"
+        class="ink-button"
+        type="button"
+        aria-label="Pause and open controls"
+        title="Pause (P or Escape)"
+      >
+        <svg aria-hidden="true"><use href="#pause-mark" /></svg><span>Pause</span>
+      </button>
+      <span id="reticle" aria-hidden="true"></span>
+      <aside id="journey" data-style="ticket" aria-label="Route ticket">
+        <svg class="ticket-cut" viewBox="0 0 300 82" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M3 2.7 55 1.5 59 4.1 63 1.7 297.8 2.5 298.3 32.5Q288 41.2 298.2 49.4L297.2 79.1 63 80.2 59 77.5 55 80.4 2.8 79.5 2 48.3Q10.5 41 2.2 34.2Z"
+          />
+        </svg>
+        <div class="stub" aria-hidden="true">
+          <span id="stubType">Seat</span><b id="stubMark">XII</b>
+        </div>
+        <div class="ticket-copy">
+          <span class="sr" id="gaugeName">Seat XII</span>
+          <div class="ticket-line">
+            <strong id="goal">Find your arch</strong
+            ><span class="measure"><b id="metres">45</b><span id="unit"> m</span></span>
+          </div>
+          <span id="clue">One arch right of centre.</span>
+          <div class="track" aria-hidden="true"><i id="fill"></i></div>
+        </div>
+      </aside>
+      <div id="gear">
+        <div id="hint" aria-hidden="true">
+          <span id="moveHint"><kbd>WASD</kbd> move</span
+          ><span id="lookHint"><i class="drag-icon"></i> drag to look</span>
+        </div>
+        <button id="walkSlot" class="ink-button" type="button" hidden>
+          <svg aria-hidden="true"><use href="#back-mark" /></svg>Back on foot
+        </button>
+      </div>
+      <div id="touchControls" hidden>
+        <div id="pad" aria-hidden="true">
+          <svg class="pad-lines" viewBox="0 0 100 100">
+            <path
+              class="pad-edge"
+              d="M24 12 13 13 12 25m64-13 11 1 1 12M12 75l1 12 12 .5m50-.5 12-.3 1-12"
+            />
+            <path
+              d="m44.7 20.8 5.2-4.6 5.4 4.6m-9.9 58.5 4.6 4 4.9-4m-34.4-34-4.4 4.8 4.3 4.8m59.2-9.6 4.3 4.8-4.2 4.5"
+            /></svg
+          ><i id="nub"></i>
+        </div>
+        <button id="jump" type="button" class="ink-button field-action" aria-label="Jump">
+          <svg aria-hidden="true"><use href="#jump-mark" /></svg>Jump
+        </button>
+      </div>
+      <button type="button" id="seatAction" class="ink-button field-action" hidden>
+        <svg aria-hidden="true"><use id="seatIcon" href="#seat-mark" /></svg
+        ><span id="seatVerb">Sit here</span><kbd>E</kbd>
+      </button>
+      <div id="zoomControls" hidden aria-label="Orbit zoom">
+        <button id="zoomOut" type="button" aria-label="Zoom out">−</button
+        ><span aria-hidden="true">Zoom</span
+        ><button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+    <div id="keyHelp" class="sr">
+      W A S D to move, drag or use the arrows to look. Shift to run, Space to jump. On touch, move
+      with the pad and drag the world to look. Follow XII to your seat, or the centre arch to the
+      sand. E sits or stands at the marked seat. Pause opens controls and orbit.
+    </div>
+    <div id="announce" class="sr" role="status" aria-live="polite"></div>
+    <dialog id="menu" aria-labelledby="menuTitle">
+      <div class="panel">
+        <header class="panel-head">
+          <div>
+            <div class="imprint">Colosseum</div>
+            <h2 id="menuTitle">Paused</h2>
+            <div id="here">South approach</div>
+          </div>
+          <svg class="menu-arcade" aria-hidden="true">
+            <use href="#arcade-mark" />
+          </svg>
+        </header>
+        <div class="setting">
+          <span id="cameraLabel">Camera</span>
+          <div class="switches" role="group" aria-labelledby="cameraLabel">
+            <button id="menuWalk" aria-pressed="true">On foot</button
+            ><button id="menuOrbit" aria-pressed="false">Orbit</button>
+          </div>
+        </div>
+        <div class="setting">
+          <label for="speed">Look speed</label>
+          <div class="range-wrap">
+            <input id="speed" type="range" min="50" max="180" value="100" step="5" /><output
+              id="speedValue"
+              for="speed"
+              >1.0×</output
+            >
+          </div>
+        </div>
+        <details id="comfort">
+          <summary>Sound &amp; comfort</summary>
+          <label class="check-setting"
+            ><input id="contactSound" type="checkbox" checked /> Footsteps &amp; ticket sound</label
+          >
+          <label class="check-setting"
+            ><input id="stableCamera" type="checkbox" /> Stable camera</label
+          >
+          <p class="setting-note">
+            Stable camera removes stride, landing dip and running zoom. Stair smoothing stays on.
+            Sound starts only after a gesture.
+          </p>
+        </details>
+        <details id="help">
+          <summary id="helpTitle">Controls &amp; route</summary>
+          <div id="keyList">
+            <span><kbd>WASD</kbd> Move</span><span><kbd>Shift</kbd> Run</span
+            ><span><kbd>← → ↑ ↓</kbd> Look</span><span><kbd>Space</kbd> Jump</span
+            ><span><kbd>E</kbd> Sit / stand</span><span><kbd>P</kbd> Pause / resume</span>
+          </div>
+          <div id="orbitKeys" class="orbit-help" hidden>
+            <kbd>← → ↑ ↓</kbd> Rotate &nbsp; <kbd>+ −</kbd> Zoom &nbsp; <kbd>1</kbd> On foot
+          </div>
+          <p id="touchGuide" class="touch-instructions">
+            Use the left pad to walk. Ease toward its edge to run. Drag the world with your other
+            thumb to look.
+          </p>
+          <p class="route-help" id="routeHelp">
+            Red XII leads to the seats. The centre arch leads to the sand.
+          </p>
+          <small id="tech"></small>
+        </details>
+        <footer class="actions">
+          <button id="reset" type="button" class="reset">
+            <svg aria-hidden="true"><use href="#back-mark" /></svg><span>Reset view</span></button
+          ><button id="resume" type="button">Resume <span aria-hidden="true">→</span></button>
+        </footer>
+      </div>
+    </dialog>
+    <div id="fatal" hidden role="alert">
+      <strong>Couldn’t open the world</strong>
+      <div id="reason"></div>
+      <button id="retry" type="button">Try again</button>
+    </div>
+    <noscript><div class="nojs">Enable JavaScript to enter the Colosseum.</div></noscript>
+    <script>
+      /* INLINE_GAME */
+    </script>
+  </body>
+</html>

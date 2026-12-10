@@ -49,6 +49,8 @@ export function walkerAt(view) {
     pitch: view.pitch,
     vy: 0,
     grounded: true,
+    jumpBuffer: 0,
+    jumpHeld: false,
   };
 }
 function headroom(x, z, deck) {
@@ -72,10 +74,24 @@ export function support(x, z, from) {
   return atIntake(x, z) && ringOffset(x, z) < TIER.back ? 'stairs' : 'ground';
 }
 export function feetAt(x, z, deck) {
-  return deck === 'tier' ? TIER.y : deck === 'stairs' ? stairFloor(ringOffset(x, z)) : floorAt(x, z);
+  return deck === 'tier'
+    ? TIER.y
+    : deck === 'stairs'
+      ? stairFloor(ringOffset(x, z))
+      : floorAt(x, z);
+}
+export function clearJump(body) {
+  body.jumpBuffer = 0;
+  body.jumpHeld = false;
 }
 export function stepWalk(body, input, dt) {
-  const speed = input.run ? 9 : 4.8,
+  if (input.jump && !body.jumpHeld) body.jumpBuffer = 0.15;
+  else body.jumpBuffer = Math.max(0, (body.jumpBuffer || 0) - dt);
+  body.jumpHeld = !!input.jump;
+  let jumped = false,
+    landed = false,
+    impact = 0;
+  const speed = input.speed ?? (input.run ? 9 : 4.8),
     cs = Math.cos(body.yaw),
     sn = Math.sin(body.yaw);
   const inv = 1 / Math.max(1, Math.hypot(input.side, input.forward));
@@ -88,7 +104,11 @@ export function stepWalk(body, input, dt) {
     const x = body.x,
       z = body.z;
     const clear = (t) =>
-      support(x + (axis === 'x' ? distance * t : 0), z + (axis === 'z' ? distance * t : 0), body.deck);
+      support(
+        x + (axis === 'x' ? distance * t : 0),
+        z + (axis === 'z' ? distance * t : 0),
+        body.deck,
+      );
     const deck = clear(1);
     if (deck) {
       body[axis] += distance;
@@ -115,7 +135,10 @@ export function stepWalk(body, input, dt) {
   // Without this a perfectly straight thumb push sticks to the converging stair.
   const remX = dx - (body.x - oldX),
     remZ = dz - (body.z - oldZ);
-  if (Math.abs(remX) + Math.abs(remZ) > 0.00008 && (body.deck !== 'ground' || atIntake(body.x, body.z))) {
+  if (
+    Math.abs(remX) + Math.abs(remZ) > 0.00008 &&
+    (body.deck !== 'ground' || atIntake(body.x, body.z))
+  ) {
     const r = ringOffset(body.x, body.z),
       t = thetaAt(body.x, body.z, r);
     let x, z;
@@ -168,7 +191,9 @@ export function stepWalk(body, input, dt) {
     }
   }
   const floor = feetAt(body.x, body.z, body.deck);
-  if (body.grounded && input.jump) {
+  if (body.grounded && body.jumpBuffer > 0) {
+    body.jumpBuffer = 0;
+    jumped = true;
     body.grounded = false;
     body.vy = 4.9;
   }
@@ -183,10 +208,18 @@ export function stepWalk(body, input, dt) {
     }
     if (body.y <= floor) {
       body.y = floor;
+      impact = Math.max(0, -body.vy);
+      landed = true;
       body.vy = 0;
       body.grounded = true;
     }
   }
+  return {
+    jumped,
+    landed,
+    impact,
+    distance: Math.hypot(body.x - oldX, body.z - oldZ),
+  };
 }
 export class FixedClock {
   remainder = 0;

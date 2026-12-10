@@ -1,6 +1,6 @@
 """Acceptance tests for the shipped single file. No teleports or clock substitution.
 python tests/browser_walk.py --case viewer --browser /path/to/chrome --evidence /tmp/ink-qa
-Other cases: portable (GPU disabled), desktop, loss, ticket, ticket-portable, ticket-desktop.
+Other cases: portable (GPU disabled), desktop, loss, ticket, ticket-portable, ticket-desktop, controls.
 Playwright for Python required.
 """
 
@@ -15,6 +15,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
+from polish_checks import controls
 from ticket_route import phone_ticket, desktop_ticket, touch_button
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -189,7 +190,7 @@ def viewer(page, ctx, path, software, ticket=False):
         "document.querySelector('#nub').style.transform.startsWith('translate')",
         4000,
     )
-    wait(f, "document.querySelector('#goal').textContent==='round trip complete'")
+    wait(f, "document.querySelector('#goal').textContent==='Sand route complete'")
     points("touchEnd")
     assert f.locator("#location").inner_text() == "South approach"
     seen = f.evaluate("window.seen")
@@ -339,6 +340,7 @@ def main():
             "ticket",
             "ticket-portable",
             "ticket-desktop",
+            "controls",
         ],
         required=True,
     )
@@ -361,10 +363,14 @@ def main():
         )
         browser = p.chromium.launch(executable_path=cfg.browser, args=args)
         phone = cfg.case in ["viewer", "portable", "ticket", "ticket-portable"]
+        touch_device = phone or cfg.case == "controls"
         ctx = browser.new_context(
-            viewport={"width": 390 if phone else 800, "height": 844 if phone else 450},
-            has_touch=phone,
-            is_mobile=phone,
+            viewport={
+                "width": 390 if touch_device else 800,
+                "height": 844 if touch_device else 450,
+            },
+            has_touch=touch_device,
+            is_mobile=touch_device,
             device_scale_factor=2 if phone else 1,
         )
         net = []
@@ -406,6 +412,8 @@ def main():
                     page, url, path, wait, game, real_key, track, screenshot
                 )
                 if cfg.case == "ticket-desktop"
+                else controls(page, ctx, url, path, wait, game, screenshot)
+                if cfg.case == "controls"
                 else loss(page, url, path)
             )
             assert not errors and not warnings, (errors, warnings)

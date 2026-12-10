@@ -3,135 +3,228 @@ import { seatInReach } from './spectator.mjs';
 import { SITE as s } from './site.mjs';
 import { locationAt } from './walk.mjs';
 export const id = (n) => document.getElementById(n);
-const names = {
-  'Exterior approach': 'South approach',
-  'Lower arcade': 'Lower arcade',
-  'South passage': 'Vaulted passage',
-  'Arena floor': 'Arena floor',
-  'Lower seating aisle': 'Lower seating aisle',
-  'Open stair': 'Open stair',
-  'Spectator stair': 'Spectator stair',
+const text = (el, value) => {
+  if (el.textContent !== value) el.textContent = value;
 };
-function text(node, value) {
-  if (node.textContent !== value) node.textContent = value;
-}
+const hidden = (el, value) => {
+  if (el.hidden !== value) el.hidden = value;
+};
+const attr = (el, name, value) => {
+  if (el.getAttribute(name) !== value) el.setAttribute(name, value);
+};
 export function gameHud(actions) {
-  const menu = id('menu'),
-    body = document.body,
-    coords = id('location'),
-    readout = id('metres'),
-    goal = id('goal'),
-    fill = id('fill');
-  const coarse = matchMedia('(any-pointer: coarse)');
-  let touch = coarse.matches || navigator.maxTouchPoints > 0,
-    journey = newJourney(),
+  const body = document.body,
+    coarse = matchMedia('(any-pointer: coarse)');
+  const el = Object.fromEntries([...document.querySelectorAll('[id]')].map((n) => [n.id, n]));
+  let journey = newJourney(),
     place = '',
-    lastFraction = -1;
-  let activeMode = 'walk',
-    renderer = '';
-  const bt = (key, f) =>
-    id(key).addEventListener('click', (e) => {
-      f();
-      if (e.detail > 0 && !menu.open) id('world').focus({ preventScroll: true });
-    });
-  function layout() {
-    body.classList.toggle('touch', touch);
-    body.dataset.mode = activeMode;
-    id('touchControls').hidden = !touch || activeMode !== 'walk';
-    id('zoomControls').hidden = activeMode === 'walk';
-    for (const el of ['walkSlot', 'menuWalk'])
-      id(el).setAttribute('aria-pressed', String(activeMode === 'walk'));
-    for (const el of ['orbitSlot', 'menuOrbit'])
-      id(el).setAttribute('aria-pressed', String(activeMode === 'survey'));
-    text(
-      id('hint'),
-      activeMode === 'walk' ? 'WASD to move · drag to look' : 'Drag to orbit · scroll to zoom',
-    );
+    area = '',
+    mode = 'walk',
+    touch = false,
+    fraction = -1,
+    learnedMove = false,
+    learnedLook = false,
+    seated = false,
+    near = false;
+  function primer() {
+    hidden(el.moveHint, learnedMove);
+    hidden(el.lookHint, learnedLook);
+    hidden(el.hint, touch || seated || near || mode === 'survey' || (learnedMove && learnedLook));
   }
-  const onDevice = () => {
+  function learn(what) {
+    if (what === 'move' && !learnedMove) {
+      learnedMove = true;
+      primer();
+    } else if (what === 'look' && !learnedLook) {
+      learnedLook = true;
+      primer();
+    }
+  }
+  function layout() {
     touch = coarse.matches || navigator.maxTouchPoints > 0;
-    layout();
-  };
-  if (coarse.addEventListener) coarse.addEventListener('change', onDevice);
-  else coarse.addListener(onDevice);
+    body.classList.toggle('touch', touch);
+    body.dataset.mode = mode;
+    const walking = mode === 'walk';
+    hidden(el.touchControls, !touch || !walking);
+    hidden(el.zoomControls, walking);
+    hidden(el.keyList, !walking);
+    hidden(el.orbitKeys, walking);
+    text(el.helpTitle, walking ? 'Controls & route' : 'Orbit controls');
+    text(
+      el.touchGuide,
+      walking
+        ? 'Use the left pad to walk. Ease toward its edge to run. Drag the world with your other thumb to look.'
+        : 'Drag to orbit. Pinch or tap + and − to zoom.',
+    );
+    text(
+      el.routeHelp,
+      walking
+        ? 'Red XII leads to the seats. The centre arch leads to the sand.'
+        : touch
+          ? 'Back on foot returns to the spot you left.'
+          : 'Drag to rotate, scroll to zoom. Back on foot returns to your last spot.',
+    );
+    hidden(el.walkSlot, walking);
+    attr(el.menuWalk, 'aria-pressed', String(walking));
+    attr(el.menuOrbit, 'aria-pressed', String(!walking));
+    hidden(el.jump, near || seated || !walking);
+    primer();
+  }
+  if (coarse.addEventListener) coarse.addEventListener('change', layout);
+  else coarse.addListener(layout);
   function pause() {
-    if (menu.open) return;
+    if (el.menu.open) return;
     actions.pause();
     if (document.pointerLockElement) document.exitPointerLock?.();
-    text(id('here'), `Colosseum · ${coords.textContent}`);
+    text(el.here, area);
+    el.help.open = false;
     body.classList.add('paused');
-    if (menu.showModal) menu.showModal();
-    else menu.setAttribute('open', '');
-    id('resume').focus();
+    if (el.menu.showModal) el.menu.showModal();
+    else el.menu.setAttribute('open', '');
+    el.menu.scrollTop = 0;
+    el.resume.focus({ preventScroll: true });
   }
   function resume() {
-    if (!menu.open) return;
-    if (menu.close) menu.close();
-    else menu.removeAttribute('open');
+    if (!el.menu.open) return;
+    if (el.menu.close) el.menu.close();
+    else el.menu.removeAttribute('open');
     body.classList.remove('paused');
     actions.resume();
-    id('world').focus({ preventScroll: true });
+    el.world.focus({ preventScroll: true });
   }
-  menu.addEventListener('cancel', (e) => {
+  el.menu.addEventListener('cancel', (e) => {
     e.preventDefault();
     resume();
   });
-  menu.addEventListener('keydown', (e) => {
-    if (e.code === 'KeyP') {
+  el.menu.addEventListener('keydown', (e) => {
+    if (!e.ctrlKey && !e.altKey && !e.metaKey && (e.code === 'KeyP' || e.code === 'Escape')) {
       e.preventDefault();
-      resume();
+      e.stopPropagation();
+      if (!e.repeat) resume();
     }
   });
-  bt('pause', pause);
-  bt('resume', resume);
-  bt('reset', () => {
+  const on = (key, fn) =>
+    el[key].addEventListener('click', (e) => {
+      fn();
+      if (e.detail > 0 && !el.menu.open) el.world.focus({ preventScroll: true });
+    });
+  on('pause', pause);
+  on('resume', resume);
+  on('reset', () => {
     actions.reset();
     resume();
   });
-  for (const el of ['walkSlot', 'menuWalk']) bt(el, () => actions.mode('walk'));
-  for (const el of ['orbitSlot', 'menuOrbit']) bt(el, () => actions.mode('survey'));
-  bt('jump', () => actions.jump());
-  bt('seatAction', () => actions.seat());
-  bt('zoomOut', () => actions.zoom(-0.18));
-  bt('zoomIn', () => actions.zoom(0.18));
-  id('speed').addEventListener('input', () => {
-    const val = Number(id('speed').value) / 100;
-    actions.speed(val);
-    text(id('speedValue'), `${Number(val.toFixed(2))}×`);
+  on('walkSlot', () => actions.mode('walk'));
+  on('menuWalk', () => actions.mode('walk'));
+  on('menuOrbit', () => actions.mode('survey'));
+  on('seatAction', actions.seat);
+  on('zoomOut', () => actions.zoom(-0.18));
+  on('zoomIn', () => actions.zoom(0.18));
+  // Touch jump is a press, not a delayed click on the second thumb's release.
+  el.jump.addEventListener('pointerdown', (e) => {
+    if (e.button === 0) {
+      e.preventDefault();
+      el.world.focus({ preventScroll: true });
+      actions.jump();
+    }
   });
+  el.jump.addEventListener('click', (e) => {
+    if (!e.detail) actions.jump();
+  });
+  // Optional local settings: opaque/offline iframe storage can throw.
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem('colise-comfort-v1') || '{}') || {};
+  } catch {}
+  el.contactSound.checked = saved.sound !== false;
+  el.stableCamera.checked =
+    matchMedia('(prefers-reduced-motion: reduce)').matches || saved.stable === true;
+  function comfort() {
+    actions.sound(el.contactSound.checked);
+    actions.stable(el.stableCamera.checked);
+  }
+  for (const key of ['contactSound', 'stableCamera'])
+    el[key].addEventListener('change', () => {
+      comfort();
+      try {
+        localStorage.setItem(
+          'colise-comfort-v1',
+          JSON.stringify({
+            sound: el.contactSound.checked,
+            stable: el.stableCamera.checked,
+          }),
+        );
+      } catch {}
+    });
+  el.speed.addEventListener('input', () => {
+    const v = Number(el.speed.value) / 100;
+    actions.speed(v);
+    text(el.speedValue, `${Number(v.toFixed(2))}×`);
+  });
+  function showArea(next) {
+    if (area === next) return;
+    area = next;
+    text(el.location, next);
+    text(el.here, next);
+    text(el.announce, next);
+  }
+  function presentRoute(r) {
+    text(el.gaugeName, r.label);
+    text(el.goal, r.goal);
+    text(el.clue, r.clue);
+    text(el.metres, r.m === null ? '✓' : String(Math.round(r.m)));
+    hidden(el.unit, r.m === null);
+    if (el.journey.dataset.style !== r.style) {
+      el.journey.dataset.style = r.style;
+    }
+    const pass = r.style === 'sand' ? 'Arena' : r.style === 'exit' ? 'Exit' : 'Seat';
+    text(el.stubType, pass);
+    text(el.stubMark, pass === 'Arena' ? 'A' : pass === 'Exit' ? '↩' : 'XII');
+    const f = Math.round(r.f * 125) / 125;
+    if (f !== fraction) {
+      fraction = f;
+      el.fill.style.transform = `scaleX(${f})`;
+    }
+  }
   layout();
   return {
     pause,
-    isPaused: () => menu.open,
-    resetJourney: () => {
-      journey = newJourney();
-      lastFraction = -1;
-    },
+    comfort,
+    learn,
+    isPaused: () => el.menu.open,
+    location: () => place,
     renderer(name) {
-      renderer = name;
       body.dataset.renderer = name.startsWith('Canvas') ? 'canvas' : 'webgl';
-      text(id('tech'), `${renderer} · Runs offline`);
+      text(el.tech, `${name} · Offline ready`);
+    },
+    resetJourney() {
+      journey = newJourney();
+      fraction = -1;
     },
     update(view) {
-      if (activeMode !== view.mode) {
-        activeMode = view.mode;
+      if (mode !== view.mode) {
+        mode = view.mode;
         layout();
       }
-      if (activeMode === 'survey') {
-        id('seatAction').hidden = true;
-        body.dataset.seated = 'false';
+      if (mode === 'survey') {
+        seated = near = false;
+        hidden(el.seatAction, true);
+        attr(body, 'data-seated', 'false');
         place = view.id === 'cavea' ? 'Seating bowl' : 'Exterior orbit';
-        text(coords, place);
-        text(id('here'), `Colosseum · ${place}`);
+        showArea(place);
+        primer();
         return;
       }
-      const { x, z } = view.body,
-        p = locationAt(x, z, view.body.deck);
-      const seated = !!view.sitting;
-      body.dataset.seated = String(seated);
-      text(id('hint'), seated ? 'Drag or use arrows to look' : 'WASD to move · drag to look');
-      id('seatAction').hidden = !(seated || seatInReach(view.body));
-      text(id('seatVerb'), seated ? 'Stand up' : 'Sit here');
+      const { x, z } = view.body;
+      place = locationAt(x, z, view.body.deck);
+      seated = !!view.sitting;
+      near = seatInReach(view.body);
+      attr(body, 'data-seated', String(seated));
+      hidden(el.seatAction, !(seated || near));
+      hidden(el.jump, seated || near);
+      primer();
+      text(el.seatVerb, seated ? 'Stand up' : 'Sit here');
+      attr(el.seatIcon, 'href', seated ? '#back-mark' : '#seat-mark');
       const outside =
         Math.abs(x / s.a) > Math.abs(z / s.b)
           ? x > 0
@@ -140,28 +233,16 @@ export function gameHud(actions) {
           : z >= 0
             ? 'South approach'
             : 'North exterior';
-      const label = seated ? 'Seat XII · ringside' : p === 'Exterior approach' ? outside : names[p];
-      if (place !== p || coords.textContent !== label) {
-        place = p;
-        text(coords, label);
-        text(id('announce'), label);
-        text(id('here'), `Colosseum · ${label}`);
-      }
-      const route = itinerary(journey, view.body, p, seated);
-      const fraction = Math.round(route.f * 125) / 125;
-      if (fraction !== lastFraction) {
-        fill.style.transform = `scaleX(${fraction})`;
-        lastFraction = fraction;
-      }
-      text(readout, route.m === null ? '✓' : String(Math.round(route.m)));
-      id('unit').hidden = route.m === null;
-      text(goal, route.goal);
-      text(id('clue'), route.clue);
-      const gauge = id('gaugeName');
-      text(gauge, route.label);
-      gauge.classList.toggle('ticket', route.style === 'ticket' || route.style === 'stamped');
-      id('journey').dataset.style = route.style;
+      showArea(
+        seated
+          ? 'Seat XII · ringside'
+          : place === 'Exterior approach'
+            ? outside
+            : place === 'South passage'
+              ? 'Vaulted passage'
+              : place,
+      );
+      presentRoute(itinerary(journey, view.body, place, seated));
     },
-    location: () => place,
   };
 }

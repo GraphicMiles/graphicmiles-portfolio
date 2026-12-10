@@ -37,8 +37,8 @@ export function itinerary(state, body, place, seated = false) {
       return mark(
         'Exit',
         m,
-        'to stair XII',
-        m < 2.4 ? 'Face away from the sand to go down.' : 'Follow the rail back to the stair opening.',
+        'Return to stair XII',
+        m < 2.4 ? 'Face away from the sand.' : 'Follow the rail to the opening.',
         1 - m / 40,
         'exit',
       );
@@ -47,8 +47,8 @@ export function itinerary(state, body, place, seated = false) {
     return mark(
       'Seat XII',
       m,
-      'along the aisle',
-      seatInReach(body) ? 'This is your seat.' : 'Find the matching XII on the rail.',
+      'Find your seat',
+      seatInReach(body) ? 'Match the XII on the stone.' : 'Find the matching XII on the rail.',
       0.82 + 0.17 * (1 - m / 9),
     );
   }
@@ -57,14 +57,19 @@ export function itinerary(state, body, place, seated = false) {
       p = down ? INTAKE : EXIT,
       m = Math.hypot(dist(p), body.y - p[1]);
     return down
-      ? mark('Exit', m, 'to lower arcade', 'Both flights lead back to the street.', 1 - m / 31, 'exit')
+      ? mark(
+          'Exit',
+          m,
+          'Descend to the arcade',
+          'Both flights lead back to the street.',
+          1 - m / 31,
+          'exit',
+        )
       : mark(
           'Seat XII',
           m,
-          'to the seating aisle',
-          place === 'Open stair'
-            ? 'At the rail, follow XII to the right.'
-            : 'Climb both flights toward daylight.',
+          'Climb to the aisle',
+          place === 'Open stair' ? 'Turn right at the rail.' : 'Two flights to daylight.',
           0.48 + 0.34 * (1 - m / 31),
         );
   }
@@ -77,22 +82,15 @@ export function itinerary(state, body, place, seated = false) {
     (state.sand === 2 && place === 'Exterior approach')
   ) {
     if (state.sand === 2 && state.stamped && place === 'Exterior approach')
-      return mark(
-        'XII · stamped',
-        null,
-        'Both routes complete',
-        'The arcade and aisle are yours to explore.',
-        1,
-        'stamped',
-      );
+      return mark('XII · stamped', null, 'Both routes complete', 'Explore at your own pace.', 1, 'stamped');
     if (state.sand === 2 && place === 'Exterior approach')
-      return mark('Route', null, 'round trip complete', 'Try red XII for the seats.', 1, 'sand');
+      return mark('Route', null, 'Sand route complete', 'Try red XII for the seats.', 1, 'sand');
     const returning = state.sand === 1,
       m = Math.hypot(x, z - (returning ? SITE.b + 3 : SITE.arenaB));
     return mark(
       returning ? 'Return' : 'Route',
       m,
-      returning ? 'to south gate' : 'to the sand',
+      returning ? 'Return to the gate' : 'Reach the sand',
       returning ? 'The marked arch leads back out.' : 'The straight passage opens onto the arena.',
       1 - m / (returning ? SITE.b + 3 - SITE.arenaB : gate.z - SITE.arenaB),
       'sand',
@@ -112,8 +110,8 @@ export function itinerary(state, body, place, seated = false) {
     return mark(
       'Seat XII',
       m,
-      'to the red stair',
-      m < 3 ? 'Enter beneath XII.' : 'Follow the red arrows. Sand is straight ahead.',
+      'Find the stair',
+      m < 3 ? 'Enter beneath XII.' : 'Follow the red floor arrows.',
       0.39 + 0.09 * (1 - m / 9),
     );
   }
@@ -121,7 +119,7 @@ export function itinerary(state, body, place, seated = false) {
   return mark(
     'Seat XII',
     m,
-    'to arch XII',
+    'Find your arch',
     'One arch right of centre.',
     0.39 * (1 - m / Math.hypot(gate.x - arch.x, gate.z - arch.z)),
   );
