@@ -1,0 +1,358 @@
+{
+  "preservedFrom": "static-05 accepted rifle only",
+  "bodyIncluded": false,
+  "originalExportPartCountsMatch": true,
+  "reloadPassed": true,
+  "meshes": 69,
+  "vertices": 35362,
+  "triangles": 35580,
+  "glbBytes": 1380428,
+  "source": "rifle.js",
+  "parts": [
+    {
+      "name": "Receiverchamferedmachinedoutline",
+      "vertices": 636,
+      "triangles": 212
+    },
+    {
+      "name": "Upperreceivercover",
+      "vertices": 420,
+      "triangles": 140
+    },
+    {
+      "name": "Recessedejectionport",
+      "vertices": 420,
+      "triangles": 140
+    },
+    {
+      "name": "Charginghandle",
+      "vertices": 582,
+      "triangles": 960
+    },
+    {
+      "name": "Barrelsteppedtaperandmuzzlebore",
+      "vertices": 1261,
+      "triangles": 2304
+    },
+    {
+      "name": "Paralleluppergastube",
+      "vertices": 582,
+      "triangles": 960
+    },
+    {
+      "name": "Handguardbevelledthroughcutventshell",
+      "vertices": 9120,
+      "triangles": 3040
+    },
+    {
+      "name": "Handguardlongitudinalsupportingrail",
+      "vertices": 533,
+      "triangles": 960
+    },
+    {
+      "name": "Handguardlongitudinalsupportingrail",
+      "vertices": 533,
+      "triangles": 960
+    },
+    {
+      "name": "Handguardlongitudinalsupportingrail",
+      "vertices": 533,
+      "triangles": 960
+    },
+    {
+      "name": "Handguardlongitudinalsupportingrail",
+      "vertices": 533,
+      "triangles": 960
+    },
+    {
+      "name": "Rearironsightblock",
+      "vertices": 420,
+      "triangles": 140
+    },
+    {
+      "name": "Frontsighthollowtriangularprotectivebracket",
+      "vertices": 504,
+      "triangles": 168
+    },
+    {
+      "name": "Frontsightopenprotectivering",
+      "vertices": 451,
+      "triangles": 800
+    },
+    {
+      "name": "Frontsightcentralpost",
+      "vertices": 388,
+      "triangles": 576
+    },
+    {
+      "name": "Muzzlecollar0",
+      "vertices": 388,
+      "triangles": 576
+    },
+    {
+      "name": "Muzzlecollar1",
+      "vertices": 388,
+      "triangles": 576
+    },
+    {
+      "name": "Muzzlecollar2",
+      "vertices": 388,
+      "triangles": 576
+    },
+    {
+      "name": "Inferredcompactshoulderstock",
+      "vertices": 636,
+      "triangles": 212
+    },
+    {
+      "name": "Stockroundedbuttplate",
+      "vertices": 420,
+      "triangles": 140
+    },
+    {
+      "name": "Inferredpistolgrip",
+      "vertices": 528,
+      "triangles": 176
+    },
+    {
+      "name": "Inferredcurveddetachablemagazine",
+      "vertices": 636,
+      "triangles": 212
+    },
+    {
+      "name": "Magazinepressedrib0",
+      "vertices": 325,
+      "triangles": 576
+    },
+    {
+      "name": "Magazinepressedrib1",
+      "vertices": 325,
+      "triangles": 576
+    },
+    {
+      "name": "Magazinepressedrib2",
+      "vertices": 325,
+      "triangles": 576
+    },
+    {
+      "name": "Triggerguardsweptclosedbridge",
+      "vertices": 533,
+      "triangles": 960
+    },
+    {
+      "name": "Receiverhardwarerecessedpin",
+      "vertices": 388,
+      "triangles": 576
+    },
+    {
+      "name": "Receiverhardwarerecessedpin",
+      "vertices": 388,
+      "triangles": 576
+    },
+    {
+      "name": "Receiverhardwarerecessedpin",
+      "vertices": 388,
+      "triangles": 576
+    },
+    {
+      "name": "Receiverselectorlever",
+      "vertices": 420,
+      "triangles": 140
+    },
+    {
+      "name": "Receiverpressedcoverseam",
+      "vertices": 637,
+      "triangles": 1152
+    },
+    {
+      "name": "Receiverdishedfastener",
+      "vertices": 325,
+      "triangles": 528
+    },
+    {
+      "name": "Receiverfastenerslot",
+      "vertices": 420,
+      "triangles": 140
+    },
+    {
+      "name": "Receiverdishedfastener",
+      "vertices": 325,
+      "triangles": 528
+    },
+    {
+      "name": "Receiverfastenerslot",
+      "vertices": 420,
+      "triangles": 140
+    },
+    {
+      "name": "Receiverdishedfastener",
+      "vertices": 325,
+      "triangles": 528
+    },
+    {
+      "name": "Receiverfastenerslot",
+      "vertices": 420,
+      "triangles": 140
+    },
+    {
+      "name": "Receiverdishedfastener",
+      "vertices": 325,
+      "triangles": 528
+    },
+    {
+      "name": "Receiverfastenerslot",
+      "vertices": 420,
+      "triangles": 140
+    },
+    {
+      "name": "Receiverselectorlever",
+      "vertices": 420,
+      "triangles": 140
+    },
+    {
+      "name": "Receiverpressedcoverseam",
+      "vertices": 637,
+      "triangles": 1152
+    },
+    {
+      "name": "Receiverdishedfastener",
+      "vertices": 325,
+      "triangles": 528
+    },
+    {
+      "name": "Receiverfastenerslot",
+      "vertices": 420,
+      "triangles": 140
+    },
+    {
+      "name": "Receiverdishedfastener",
+      "vertices": 325,
+      "triangles": 528
+    },
+    {
+      "name": "Receiverfastenerslot",
+      "vertices": 420,
+      "triangles": 140
+    },
+    {
+      "name": "Receiverdishedfastener",
+      "vertices": 325,
+      "triangles": 528
+    },
+    {
+      "name": "Receiverfastenerslot",
+      "vertices": 420,
+      "triangles": 140
+    },
+    {
+      "name": "Receiverdishedfastener",
+      "vertices": 325,
+      "triangles": 528
+    },
+    {
+      "name": "Receiverfastenerslot",
+      "vertices": 420,
+      "triangles": 140
+    },
+    {
+      "name": "Griprecessedtransverseflute",
+      "vertices": 169,
+      "triangles": 288
+    },
+    {
+      "name": "Griprecessedtransverseflute",
+      "vertices": 169,
+      "triangles": 288
+    },
+    {
+      "name": "Griprecessedtransverseflute",
+      "vertices": 169,
+      "triangles": 288
+    },
+    {
+      "name": "Griprecessedtransverseflute",
+      "vertices": 169,
+      "triangles": 288
+    },
+    {
+      "name": "Griprecessedtransverseflute",
+      "vertices": 169,
+      "triangles": 288
+    },
+    {
+      "name": "Griprecessedtransverseflute",
+      "vertices": 169,
+      "triangles": 288
+    },
+    {
+      "name": "Griprecessedtransverseflute",
+      "vertices": 169,
+      "triangles": 288
+    },
+    {
+      "name": "Griprecessedtransverseflute",
+      "vertices": 169,
+      "triangles": 288
+    },
+    {
+      "name": "Griprecessedtransverseflute",
+      "vertices": 169,
+      "triangles": 288
+    },
+    {
+      "name": "Griprecessedtransverseflute",
+      "vertices": 169,
+      "triangles": 288
+    },
+    {
+      "name": "Griprecessedtransverseflute",
+      "vertices": 169,
+      "triangles": 288
+    },
+    {
+      "name": "Griprecessedtransverseflute",
+      "vertices": 169,
+      "triangles": 288
+    },
+    {
+      "name": "Griprecessedtransverseflute",
+      "vertices": 169,
+      "triangles": 288
+    },
+    {
+      "name": "Griprecessedtransverseflute",
+      "vertices": 169,
+      "triangles": 288
+    },
+    {
+      "name": "Griprecessedtransverseflute",
+      "vertices": 169,
+      "triangles": 288
+    },
+    {
+      "name": "Griprecessedtransverseflute",
+      "vertices": 169,
+      "triangles": 288
+    },
+    {
+      "name": "Griprecessedtransverseflute",
+      "vertices": 169,
+      "triangles": 288
+    },
+    {
+      "name": "Griprecessedtransverseflute",
+      "vertices": 169,
+      "triangles": 288
+    },
+    {
+      "name": "Slingclosedsteelswivel",
+      "vertices": 637,
+      "triangles": 1152
+    },
+    {
+      "name": "Slingclosedsteelswivel",
+      "vertices": 637,
+      "triangles": 1152
+    }
+  ]
+}
