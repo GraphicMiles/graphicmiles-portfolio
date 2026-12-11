@@ -73,9 +73,11 @@ function enter() {
     dpr = 0,
     intervals = [];
   // Only reduce render resolution after sustained slow active frames. Projection,
-  // physics and the DOM HUD never change scale. Restore the crisp sheet at rest.
+  // physics and the DOM HUD never change scale; the applied value eases toward
+  // the policy target so steps never pop, and rest eases back to a crisp sheet.
   let motionScale = 1,
-    drawScale = 1;
+    drawScale = 1,
+    prevEase = 0;
   let lookInk = false,
     lookTail = 0,
     lastInk = null;
@@ -282,12 +284,20 @@ function enter() {
       if (moving && renderDt > 0 && renderDt < 1) {
         motionScale = policy.observe(renderDt * 1000);
       }
-      const scale = moving ? motionScale : 1;
-      if (scale !== drawScale && width > 0 && height > 0) {
-        drawScale = scale;
+      const target = moving ? motionScale : 1;
+      if (target !== drawScale && width > 0 && height > 0) {
+        // Ease instead of stepping: ~300 ms at 60 Hz, dt clamped so a stall
+        // settles within a frame or two, exact snap so rest lands full-res.
+        const gap = target - drawScale,
+          easeDt = Math.min(0.15, Math.max(0, (time - prevEase) / 1000));
+        drawScale =
+          Math.abs(gap) < 0.005
+            ? target
+            : drawScale + gap * (1 - Math.exp(-easeDt / 0.08));
         guarded(() => pen.resize(width, height, drawScale));
         changed = true;
       }
+      prevEase = time;
       clock.advance(dt, (step) => {
         const look = input.look();
         if (look.x || look.y) {

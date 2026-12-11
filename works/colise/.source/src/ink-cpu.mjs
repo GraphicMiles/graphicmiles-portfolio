@@ -218,7 +218,7 @@ export function cpuInk(canvas, batches) {
       raster(...verts[0], ...verts[i], ...verts[i + 1], front, back);
   }
   function geometry(camera, options) {
-    const portal = portalVisibility(camera, options.visibility !== false);
+    const portal = portalVisibility(camera, options.visibility !== false, height);
     const { frustum } = visible(camera),
       m = camera.matrixWorldInverse.elements;
     for (const { name, world, index, front, back, bound, cam, screen } of chunks) {

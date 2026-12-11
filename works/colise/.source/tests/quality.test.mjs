@@ -105,7 +105,7 @@ test('presentation policy ignores one spike, reduces repeated tails and recovers
   Array(48)
     .fill(80)
     .forEach((ms) => p.observe(ms));
-  assert.ok(p.scale >= 0.56 && p.scale < 0.65);
+  assert.ok(p.scale >= 0.8 && p.scale < 0.85);
   const low = p.scale;
   Array(8)
     .fill(16.7)

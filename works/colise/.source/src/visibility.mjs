@@ -65,10 +65,11 @@ export function stairRoom(eye) {
     eye.y < vaultSpring(r) - 0.25
   );
 }
-export function portalVisibility(camera, enabled = true) {
+export function portalVisibility(camera, enabled = true, height = Infinity) {
   const eye = camera.position;
   if (!enabled || !stairRoom(eye)) return { room: 'open', allows: () => true };
   const exits = [cone(eye, inner, inner.z0), cone(eye, outer, outer.z1)];
+  const tanHalf = 1 / camera.projectionMatrix.elements[5];
   return {
     room: 'covered stair',
     allows(name, sphere) {
@@ -76,8 +77,14 @@ export function portalVisibility(camera, enabled = true) {
       if (name === 'Bowl, passage and ledges 1' || name === 'Bowl, passage and ledges 8')
         return true;
       const { x, y, z } = sphere.center;
+      // A sphere just past a portal plane can still show a centre-hit sliver
+      // (and any resampling exposes it), so pad by the live pixel footprint;
+      // at normal resolutions the 0.3 floor rules.
+      const d = Math.hypot(x - eye.x, y - eye.y, z - eye.z),
+        slack = height > 0 ? (3 * d * tanHalf) / height : 0,
+        pad = Math.max(0.3, slack);
       return exits.some((planes) =>
-        planes.every((p) => p.x * x + p.y * y + p.z * z + p.w >= -sphere.radius - 0.3),
+        planes.every((p) => p.x * x + p.y * y + p.z * z + p.w >= -sphere.radius - pad),
       );
     },
   };

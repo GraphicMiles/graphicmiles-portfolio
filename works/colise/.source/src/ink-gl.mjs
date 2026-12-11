@@ -4,6 +4,8 @@ import { portalVisibility } from './visibility.mjs';
 
 // Like Doodle Shooter: a cheap geometry/data pass, then one pen pass over the sheet.
 // RGBA8 + depth24 are core WebGL2. No float-render extension or external images.
+// The pen pass draws at 1.5x the buffer and the result is filtered down, so
+// every line the sheet makes is sampled like a higher-density screen.
 const geometryVS = `#version 300 es
 layout(location=0) in vec3 pos;
 layout(location=1) in vec3 normal;
@@ -37,7 +39,7 @@ const sheetFS = `#version 300 es
 precision highp float;
 in vec2 uv; out vec4 pixel;
 uniform sampler2D faces, depths;
-uniform vec2 size, invClip;
+uniform vec2 size, pen, invClip;
 uniform mat4 invP, eyeToWorld;
 const vec3 blue=vec3(.10,.19,.76), red=vec3(.86,.12,.20), ochre=vec3(.92,.55,.08);
 float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -59,7 +61,7 @@ void main(){
  vec2 px=gl_FragCoord.xy, p=1./size; float sc=size.y/900.;
  vec2 wob=vec2(noise(uv*size/size.y*6.+11.3),noise(uv*size/size.y*6.+37.))-.5;
  vec2 q=uv+wob*2.*sc*p;
- vec2 dx=vec2(max(.83,1.15*sc)*p.x,0.),dy=vec2(0.,max(.83,1.15*sc)*p.y);
+ float scb=1./(900.*pen.y); vec2 dx=vec2(max(.83,1.15*scb)*pen.x,0.),dy=vec2(0.,max(.83,1.15*scb)*pen.y);
  vec4 mid=texture(faces,q), l=texture(faces,q-dx),r=texture(faces,q+dx),t=texture(faces,q+dy),b=texture(faces,q-dy);
  float z=texture(depths,q).x, iw=mix(invClip.x,invClip.y,z),d=1./iw;
  float wl=reciprocalDepth(q-dx),wr=reciprocalDepth(q+dx),wt=reciprocalDepth(q+dy),wb=reciprocalDepth(q-dy);
@@ -143,7 +145,7 @@ export function glInk(canvas, batches) {
     sheet = program(gl, sheetVS, sheetFS);
   const uVP = gl.getUniformLocation(geo, 'vp'),
     u = {};
-  for (const k of ['faces', 'depths', 'size', 'invClip', 'invP', 'eyeToWorld'])
+  for (const k of ['faces', 'depths', 'size', 'pen', 'invClip', 'invP', 'eyeToWorld'])
     u[k] = gl.getUniformLocation(sheet, k);
   const allocBuffer = (data) => {
     const b = gl.createBuffer();
@@ -185,7 +187,11 @@ export function glInk(canvas, batches) {
     };
   });
   const empty = gl.createVertexArray(),
-    fbo = gl.createFramebuffer();
+    fbo = gl.createFramebuffer(),
+    penFB = gl.createFramebuffer();
+  const PEN_SS = 1.5; // pen-pass supersampling factor
+  let penW = 0,
+    penH = 0;
   function tex() {
     const t = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, t);
@@ -197,6 +203,7 @@ export function glInk(canvas, batches) {
   }
   const ink = tex(),
     depth = tex(),
+    penTex = tex(),
     visible = visibility();
   let width = 0,
     height = 0,
@@ -238,12 +245,31 @@ export function glInk(canvas, batches) {
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, depth, 0);
       if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE)
         throw new Error('Incomplete ink buffer');
+      penW = Math.max(2, Math.round(x * PEN_SS));
+      penH = Math.max(2, Math.round(y * PEN_SS));
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, penTex);
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.RGBA8,
+        penW,
+        penH,
+        0,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        null,
+      );
+      gl.bindFramebuffer(gl.FRAMEBUFFER, penFB);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, penTex, 0);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE)
+        throw new Error('Incomplete pen buffer');
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     },
     draw(camera, options = {}) {
       if (gl.isContextLost()) throw new Error('WebGL context lost');
       const { vp, frustum } = visible(camera);
-      const portal = portalVisibility(camera, options.visibility !== false);
+      const portal = portalVisibility(camera, options.visibility !== false, height);
       room = portal.room;
       calls = worldTriangles = uploads = 0;
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
@@ -286,12 +312,30 @@ export function glInk(canvas, batches) {
       gl.bindTexture(gl.TEXTURE_2D, ink);
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, depth);
-      gl.uniform2f(u.size, width, height);
+      gl.uniform2f(u.size, penW, penH);
+      gl.uniform2f(u.pen, 1 / width, 1 / height);
       gl.uniform2f(u.invClip, 1 / camera.near, 1 / camera.far);
       gl.uniformMatrix4fv(u.invP, false, camera.projectionMatrixInverse.elements);
       gl.uniformMatrix4fv(u.eyeToWorld, false, camera.matrixWorld.elements);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, penFB);
+      gl.viewport(0, 0, penW, penH);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       calls++;
+      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, penFB);
+      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
+      gl.blitFramebuffer(
+        0,
+        0,
+        penW,
+        penH,
+        0,
+        0,
+        width,
+        height,
+        gl.COLOR_BUFFER_BIT,
+        gl.LINEAR,
+      );
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     },
     stats: () => ({
       width,
@@ -300,6 +344,7 @@ export function glInk(canvas, batches) {
       worldTriangles,
       visibilityRoom: room,
       instanceUploads: uploads,
+      penSupersample: PEN_SS,
     }),
   };
 }

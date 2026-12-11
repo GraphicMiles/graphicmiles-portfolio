@@ -1,5 +1,7 @@
 // Presentation policy only: never alter the 120 Hz motor or direct pointer gain.
 // A small window resists one-off OS stalls; repeated slow tails reduce cost.
+// The floor holds the sheet at 80% linear resolution at worst: the phones we
+// build for (4 GB / iPhone 11 and up) must never lose the pen to a slow tail.
 export class FramePolicy {
   scale = 1;
   samples = [];
@@ -12,7 +14,7 @@ export class FramePolicy {
       p75 = sorted[5];
     this.samples = [];
     if (p75 > 40) {
-      this.scale = Math.max(0.56, this.scale * 0.76);
+      this.scale = Math.max(0.8, this.scale * 0.9);
       this.fast = 0;
     } else if (p75 < 18) {
       if (++this.fast >= 3) {
