@@ -42,6 +42,7 @@ export function gameInput({
     KeyR: 'reset',
     KeyE: 'seat',
     KeyC: 'toggle',
+    KeyV: 'camera',
     Digit1: 'walk',
     Digit2: 'survey',
     Equal: 'in',

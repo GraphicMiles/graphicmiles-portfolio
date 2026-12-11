@@ -110,6 +110,9 @@ body.locked #world {
   position: absolute;
   pointer-events: none;
 }
+#player { z-index: 1; }
+#gpu, #cpu { z-index: 0; }
+#hud { z-index: 2; }
 #hud {
   pointer-events: none;
   user-select: none;

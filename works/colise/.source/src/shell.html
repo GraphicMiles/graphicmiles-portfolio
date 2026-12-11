@@ -91,7 +91,7 @@
       aria-describedby="keyHelp"
     >
       <canvas id="gpu" aria-hidden="true"></canvas
-      ><canvas id="cpu" hidden aria-hidden="true"></canvas>
+      ><canvas id="cpu" hidden aria-hidden="true"></canvas><canvas id="player" aria-hidden="true"></canvas>
     </main>
     <div id="hud">
       <header id="identity">
@@ -166,8 +166,8 @@
       </div>
     </div>
     <div id="keyHelp" class="sr">
-      W A S D to move, drag or use the arrows to look. Shift to run, Space to jump. On touch, move
-      with the pad and drag the world to look. Follow XII to your seat, or the centre arch to the
+      W A S D to move, drag or use the arrows to look. Shift to run, V toggles the follow camera,
+      Space to jump. On touch, move with the pad and drag the world to look. Follow XII to your seat, or the centre arch to the
       sand. E sits or stands at the marked seat. Pause opens controls and orbit.
     </div>
     <div id="announce" class="sr" role="status" aria-live="polite"></div>
@@ -218,7 +218,8 @@
           <div id="keyList">
             <span><kbd>WASD</kbd> Move</span><span><kbd>Shift</kbd> Run</span
             ><span><kbd>← → ↑ ↓</kbd> Look</span><span><kbd>Space</kbd> Jump</span
-            ><span><kbd>E</kbd> Sit / stand</span><span><kbd>P</kbd> Pause / resume</span>
+            ><span><kbd>E</kbd> Sit / stand</span><span><kbd>V</kbd> Follow camera</span
+            ><span><kbd>P</kbd> Pause / resume</span>
           </div>
           <div id="orbitKeys" class="orbit-help" hidden>
             <kbd>← → ↑ ↓</kbd> Rotate &nbsp; <kbd>+ −</kbd> Zoom &nbsp; <kbd>1</kbd> On foot
