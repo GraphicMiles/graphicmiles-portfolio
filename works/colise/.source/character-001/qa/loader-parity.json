@@ -1,0 +1,90 @@
+{
+  "matchedSkinnedMeshes": 29,
+  "attributesMaxAbsDifference": 5.960464477539063e-8,
+  "meshMatrixMaxAbsDifference": 0,
+  "bindPoseDeformedVertexMaxDifference": 0.000007298270089905298,
+  "staticWorldBoundsMaxDifference": 0.0010759609467846376,
+  "jointPoseParityMaxDifference": 5.960464477539063e-8,
+  "jointTests": [
+    {
+      "joint": "shoulder",
+      "bone": "ValveBiped.Bip01_L_UpperArm_26",
+      "maxSourceParityDifference": 5.960464477539063e-8,
+      "movedMax": 0.09223984679039583,
+      "movedCount": 3269
+    },
+    {
+      "joint": "elbow",
+      "bone": "ValveBiped.Bip01_L_Forearm_25",
+      "maxSourceParityDifference": 5.960464477539063e-8,
+      "movedMax": 0.09370240703568668,
+      "movedCount": 2996
+    },
+    {
+      "joint": "wrist",
+      "bone": "ValveBiped.Bip01_L_Hand_24",
+      "maxSourceParityDifference": 5.960464477539063e-8,
+      "movedMax": 0.01619972796364647,
+      "movedCount": 2582
+    },
+    {
+      "joint": "hip",
+      "bone": "ValveBiped.Bip01_L_Thigh_3",
+      "maxSourceParityDifference": 5.960464477539063e-8,
+      "movedMax": 0.08847226183977931,
+      "movedCount": 2748
+    },
+    {
+      "joint": "knee",
+      "bone": "ValveBiped.Bip01_L_Calf_2",
+      "maxSourceParityDifference": 5.960464477539063e-8,
+      "movedMax": 0.09745330621920359,
+      "movedCount": 1560
+    },
+    {
+      "joint": "index proximal",
+      "bone": "ValveBiped.Bip01_L_Finger1_14",
+      "maxSourceParityDifference": 5.960464477539063e-8,
+      "movedMax": 0.018306441045206432,
+      "movedCount": 478
+    },
+    {
+      "joint": "index middle",
+      "bone": "ValveBiped.Bip01_L_Finger11_13",
+      "maxSourceParityDifference": 5.960464477539063e-8,
+      "movedMax": 0.010468723542158586,
+      "movedCount": 402
+    },
+    {
+      "joint": "thumb",
+      "bone": "ValveBiped.Bip01_L_Finger0_11",
+      "maxSourceParityDifference": 5.960464477539063e-8,
+      "movedMax": 0.017705114962005237,
+      "movedCount": 498
+    }
+  ],
+  "referenceBounds": {
+    "min": [
+      -0.44254494647216536,
+      -0.05323533808588565,
+      0.26769722809040253
+    ],
+    "max": [
+      0.06147827996834432,
+      0.6898607808926298,
+      0.3995726001249735
+    ]
+  },
+  "rebuiltBounds": {
+    "min": [
+      -0.44254494647216536,
+      -0.05377314280920781,
+      0.2666212671436179
+    ],
+    "max": [
+      0.06147827996834432,
+      0.6907915843064714,
+      0.40061386721957415
+    ]
+  }
+}

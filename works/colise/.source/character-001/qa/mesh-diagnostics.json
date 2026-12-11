@@ -1,0 +1,1038 @@
+{
+  "source": "grand_theft_auto_vi_-_jason_duval_model_rip.glb",
+  "sha256": "99d4a1ae2d3c9758e5787eb325be1ceae0520f519c9e23471c66cbf96644dad2",
+  "meshCount": 29,
+  "meshInstances": 29,
+  "skinnedInstances": 29,
+  "summary": {
+    "vertices": 186314,
+    "triangles": 119725,
+    "boundaryEdges": 169635,
+    "nonManifoldEdges": 0,
+    "inconsistentWindingEdges": 19,
+    "duplicatePositionVertices_1e5": 4609,
+    "weldedBoundaryEdges_1e5": 161674,
+    "weldedNonManifoldEdges_1e5": null,
+    "weldedInconsistentEdges_1e5": 134,
+    "degenerateTriangles_areaLt1e10": 0
+  },
+  "instances": [
+    {
+      "node": "Object_7",
+      "mesh": 0,
+      "skin": 0
+    },
+    {
+      "node": "Object_9",
+      "mesh": 1,
+      "skin": 0
+    },
+    {
+      "node": "Object_11",
+      "mesh": 2,
+      "skin": 0
+    },
+    {
+      "node": "Object_13",
+      "mesh": 3,
+      "skin": 0
+    },
+    {
+      "node": "Object_15",
+      "mesh": 4,
+      "skin": 0
+    },
+    {
+      "node": "Object_17",
+      "mesh": 5,
+      "skin": 0
+    },
+    {
+      "node": "Object_19",
+      "mesh": 6,
+      "skin": 0
+    },
+    {
+      "node": "Object_21",
+      "mesh": 7,
+      "skin": 0
+    },
+    {
+      "node": "Object_23",
+      "mesh": 8,
+      "skin": 0
+    },
+    {
+      "node": "Object_25",
+      "mesh": 9,
+      "skin": 0
+    },
+    {
+      "node": "Object_27",
+      "mesh": 10,
+      "skin": 0
+    },
+    {
+      "node": "Object_29",
+      "mesh": 11,
+      "skin": 0
+    },
+    {
+      "node": "Object_31",
+      "mesh": 12,
+      "skin": 0
+    },
+    {
+      "node": "Object_33",
+      "mesh": 13,
+      "skin": 0
+    },
+    {
+      "node": "Object_35",
+      "mesh": 14,
+      "skin": 0
+    },
+    {
+      "node": "Object_37",
+      "mesh": 15,
+      "skin": 0
+    },
+    {
+      "node": "Object_39",
+      "mesh": 16,
+      "skin": 0
+    },
+    {
+      "node": "Object_41",
+      "mesh": 17,
+      "skin": 0
+    },
+    {
+      "node": "Object_43",
+      "mesh": 18,
+      "skin": 0
+    },
+    {
+      "node": "Object_45",
+      "mesh": 19,
+      "skin": 0
+    },
+    {
+      "node": "Object_47",
+      "mesh": 20,
+      "skin": 0
+    },
+    {
+      "node": "Object_49",
+      "mesh": 21,
+      "skin": 0
+    },
+    {
+      "node": "Object_51",
+      "mesh": 22,
+      "skin": 0
+    },
+    {
+      "node": "Object_53",
+      "mesh": 23,
+      "skin": 0
+    },
+    {
+      "node": "Object_55",
+      "mesh": 24,
+      "skin": 0
+    },
+    {
+      "node": "Object_57",
+      "mesh": 25,
+      "skin": 0
+    },
+    {
+      "node": "Object_59",
+      "mesh": 26,
+      "skin": 0
+    },
+    {
+      "node": "Object_61",
+      "mesh": 27,
+      "skin": 0
+    },
+    {
+      "node": "Object_63",
+      "mesh": 28,
+      "skin": 0
+    }
+  ],
+  "meshes": [
+    {
+      "meshIndex": 0,
+      "name": "Object_0",
+      "materialIndex": 0,
+      "materialName": "necklacechain_bcbcbc",
+      "vertices": 531,
+      "triangles": 649,
+      "indexedEdges": 1161,
+      "boundaryEdges": 375,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 236,
+      "weldedPositionEdges_1e5": 696,
+      "weldedBoundaryEdges_1e5": 17,
+      "weldedNonmanifoldEdges_1e5": 287,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 17,
+        "selectedCreaseStrokes": 244,
+        "selectedShorterThan_002": 141,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 261
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        4.998719216171653e-9,
+        0.000007233931545640777
+      ]
+    },
+    {
+      "meshIndex": 1,
+      "name": "Object_1",
+      "materialIndex": 1,
+      "materialName": "shoescanvas_c4c4c4",
+      "vertices": 889,
+      "triangles": 908,
+      "indexedEdges": 1771,
+      "boundaryEdges": 818,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 1,
+      "duplicatePositionVertices_1e5": 421,
+      "weldedPositionEdges_1e5": 1373,
+      "weldedBoundaryEdges_1e5": 66,
+      "weldedNonmanifoldEdges_1e5": 44,
+      "weldedInconsistentEdges_1e5": 3,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 66,
+        "selectedCreaseStrokes": 90,
+        "selectedShorterThan_002": 1,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 156
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        0.000001262386654607119,
+        0.00009659441820968538
+      ]
+    },
+    {
+      "meshIndex": 2,
+      "name": "Object_2",
+      "materialIndex": 2,
+      "materialName": "shoescanvas_d4cccc",
+      "vertices": 298,
+      "triangles": 351,
+      "indexedEdges": 642,
+      "boundaryEdges": 231,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 78,
+      "weldedPositionEdges_1e5": 569,
+      "weldedBoundaryEdges_1e5": 85,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 85,
+        "selectedCreaseStrokes": 80,
+        "selectedShorterThan_002": 13,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 165
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        0.0000013429825993215324,
+        0.00016551219509407787
+      ]
+    },
+    {
+      "meshIndex": 3,
+      "name": "Object_3",
+      "materialIndex": 3,
+      "materialName": "shoescanvas_041424",
+      "vertices": 126,
+      "triangles": 134,
+      "indexedEdges": 254,
+      "boundaryEdges": 106,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 8,
+      "weldedPositionEdges_1e5": 250,
+      "weldedBoundaryEdges_1e5": 98,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 98,
+        "selectedCreaseStrokes": 5,
+        "selectedShorterThan_002": 9,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 103
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        6.80097923433743e-7,
+        0.00005987101698000096
+      ]
+    },
+    {
+      "meshIndex": 4,
+      "name": "Object_4",
+      "materialIndex": 4,
+      "materialName": "shoescanvas_040404",
+      "vertices": 243,
+      "triangles": 273,
+      "indexedEdges": 504,
+      "boundaryEdges": 189,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 6,
+      "weldedPositionEdges_1e5": 500,
+      "weldedBoundaryEdges_1e5": 181,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 4,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 181,
+        "selectedCreaseStrokes": 12,
+        "selectedShorterThan_002": 15,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 193
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        3.214795936221163e-7,
+        0.0000965975029149837
+      ]
+    },
+    {
+      "meshIndex": 5,
+      "name": "Object_5",
+      "materialIndex": 5,
+      "materialName": "shoescanvas_d4d4cc",
+      "vertices": 190,
+      "triangles": 116,
+      "indexedEdges": 272,
+      "boundaryEdges": 196,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 1,
+      "duplicatePositionVertices_1e5": 82,
+      "weldedPositionEdges_1e5": 220,
+      "weldedBoundaryEdges_1e5": 92,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 14,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 92,
+        "selectedCreaseStrokes": 54,
+        "selectedShorterThan_002": 52,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 146
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        5.333957516262009e-8,
+        0.00003128921492362411
+      ]
+    },
+    {
+      "meshIndex": 6,
+      "name": "Object_6",
+      "materialIndex": 6,
+      "materialName": "shoescanvas_141414",
+      "vertices": 325,
+      "triangles": 322,
+      "indexedEdges": 643,
+      "boundaryEdges": 320,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 67,
+      "weldedPositionEdges_1e5": 578,
+      "weldedBoundaryEdges_1e5": 190,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 2,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 190,
+        "selectedCreaseStrokes": 86,
+        "selectedShorterThan_002": 43,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 276
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        2.589764244199297e-7,
+        0.000019311197177662573
+      ]
+    },
+    {
+      "meshIndex": 7,
+      "name": "Object_7",
+      "materialIndex": 7,
+      "materialName": "shoescanvas_d4d4d4",
+      "vertices": 606,
+      "triangles": 657,
+      "indexedEdges": 1252,
+      "boundaryEdges": 533,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 233,
+      "weldedPositionEdges_1e5": 1028,
+      "weldedBoundaryEdges_1e5": 85,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 6,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 85,
+        "selectedCreaseStrokes": 124,
+        "selectedShorterThan_002": 6,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 209
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        3.4039502206305763e-7,
+        0.00025740719512279577
+      ]
+    },
+    {
+      "meshIndex": 8,
+      "name": "Object_8",
+      "materialIndex": 8,
+      "materialName": "shoescanvas_644434",
+      "vertices": 151,
+      "triangles": 131,
+      "indexedEdges": 271,
+      "boundaryEdges": 149,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 78,
+      "weldedPositionEdges_1e5": 206,
+      "weldedBoundaryEdges_1e5": 19,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 19,
+        "selectedCreaseStrokes": 60,
+        "selectedShorterThan_002": 6,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 79
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        2.3903015937488544e-7,
+        0.000038831328046843604
+      ]
+    },
+    {
+      "meshIndex": 9,
+      "name": "Object_9",
+      "materialIndex": 9,
+      "materialName": "shortscargo_545464",
+      "vertices": 1713,
+      "triangles": 2398,
+      "indexedEdges": 4065,
+      "boundaryEdges": 936,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 1,
+      "duplicatePositionVertices_1e5": 458,
+      "weldedPositionEdges_1e5": 3647,
+      "weldedBoundaryEdges_1e5": 100,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 12,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 100,
+        "selectedCreaseStrokes": 326,
+        "selectedShorterThan_002": 39,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 426
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        3.8371034570850655e-7,
+        0.0006251750556811643
+      ]
+    },
+    {
+      "meshIndex": 10,
+      "name": "Object_10",
+      "materialIndex": 10,
+      "materialName": "shortscargo_949494",
+      "vertices": 136,
+      "triangles": 126,
+      "indexedEdges": 254,
+      "boundaryEdges": 130,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 62,
+      "weldedPositionEdges_1e5": 193,
+      "weldedBoundaryEdges_1e5": 8,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 8,
+        "selectedCreaseStrokes": 60,
+        "selectedShorterThan_002": 40,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 68
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        5.961044821822261e-7,
+        0.00005724725871102567
+      ]
+    },
+    {
+      "meshIndex": 11,
+      "name": "Object_11",
+      "materialIndex": 11,
+      "materialName": "hatcapcasual_bcbcc4",
+      "vertices": 264,
+      "triangles": 382,
+      "indexedEdges": 643,
+      "boundaryEdges": 140,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 41,
+      "weldedPositionEdges_1e5": 604,
+      "weldedBoundaryEdges_1e5": 62,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 62,
+        "selectedCreaseStrokes": 32,
+        "selectedShorterThan_002": 5,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 94
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        2.0680919845023866e-7,
+        0.000029008411373377048
+      ]
+    },
+    {
+      "meshIndex": 12,
+      "name": "Object_12",
+      "materialIndex": 12,
+      "materialName": "hatcapcasual_6c6464",
+      "vertices": 376,
+      "triangles": 607,
+      "indexedEdges": 979,
+      "boundaryEdges": 137,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 30,
+      "weldedPositionEdges_1e5": 951,
+      "weldedBoundaryEdges_1e5": 81,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 81,
+        "selectedCreaseStrokes": 110,
+        "selectedShorterThan_002": 38,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 191
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        2.239187351128383e-7,
+        0.000039758119998183944
+      ]
+    },
+    {
+      "meshIndex": 13,
+      "name": "Object_13",
+      "materialIndex": 13,
+      "materialName": "hatcapcasual_84848c",
+      "vertices": 3,
+      "triangles": 1,
+      "indexedEdges": 3,
+      "boundaryEdges": 3,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 0,
+      "weldedPositionEdges_1e5": 3,
+      "weldedBoundaryEdges_1e5": 3,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 3,
+        "selectedCreaseStrokes": 0,
+        "selectedShorterThan_002": 0,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 3
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        0.00000877857454413425,
+        0.00000877857454413425
+      ]
+    },
+    {
+      "meshIndex": 14,
+      "name": "Object_14",
+      "materialIndex": 14,
+      "materialName": "hatcapcasual_1c1c1c",
+      "vertices": 1110,
+      "triangles": 1634,
+      "indexedEdges": 2733,
+      "boundaryEdges": 564,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 197,
+      "weldedPositionEdges_1e5": 2548,
+      "weldedBoundaryEdges_1e5": 194,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 194,
+        "selectedCreaseStrokes": 339,
+        "selectedShorterThan_002": 382,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 533
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        3.102157019490207e-8,
+        0.00012681913801788726
+      ]
+    },
+    {
+      "meshIndex": 15,
+      "name": "Object_15",
+      "materialIndex": 15,
+      "materialName": "hatcapcasual_242424",
+      "vertices": 130,
+      "triangles": 152,
+      "indexedEdges": 277,
+      "boundaryEdges": 98,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 50,
+      "weldedPositionEdges_1e5": 232,
+      "weldedBoundaryEdges_1e5": 8,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 8,
+        "selectedCreaseStrokes": 73,
+        "selectedShorterThan_002": 37,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 81
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        7.07235377434236e-8,
+        0.000013999116999775715
+      ]
+    },
+    {
+      "meshIndex": 16,
+      "name": "Object_16",
+      "materialIndex": 16,
+      "materialName": "basetopssports_e4e4e4",
+      "vertices": 2410,
+      "triangles": 3670,
+      "indexedEdges": 6060,
+      "boundaryEdges": 1110,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 536,
+      "weldedPositionEdges_1e5": 5544,
+      "weldedBoundaryEdges_1e5": 78,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 78,
+        "selectedCreaseStrokes": 216,
+        "selectedShorterThan_002": 0,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 294
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        0.0000013628102010807321,
+        0.000856803965617165
+      ]
+    },
+    {
+      "meshIndex": 17,
+      "name": "Object_17",
+      "materialIndex": 17,
+      "materialName": "basetopssports_54bce4",
+      "vertices": 81,
+      "triangles": 107,
+      "indexedEdges": 186,
+      "boundaryEdges": 51,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 0,
+      "weldedPositionEdges_1e5": 186,
+      "weldedBoundaryEdges_1e5": 51,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 51,
+        "selectedCreaseStrokes": 0,
+        "selectedShorterThan_002": 0,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 51
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        0.000004509991118401428,
+        0.00022543061293461063
+      ]
+    },
+    {
+      "meshIndex": 18,
+      "name": "Object_18",
+      "materialIndex": 18,
+      "materialName": "basetopssports_3c4c54",
+      "vertices": 96,
+      "triangles": 135,
+      "indexedEdges": 229,
+      "boundaryEdges": 53,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 0,
+      "weldedPositionEdges_1e5": 229,
+      "weldedBoundaryEdges_1e5": 53,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 53,
+        "selectedCreaseStrokes": 3,
+        "selectedShorterThan_002": 0,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 56
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        0.0000030533772052943766,
+        0.00017786767793325487
+      ]
+    },
+    {
+      "meshIndex": 19,
+      "name": "Object_19",
+      "materialIndex": 19,
+      "materialName": "eyes",
+      "vertices": 217,
+      "triangles": 408,
+      "indexedEdges": 624,
+      "boundaryEdges": 24,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 0,
+      "weldedPositionEdges_1e5": 624,
+      "weldedBoundaryEdges_1e5": 24,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 24,
+        "selectedCreaseStrokes": 0,
+        "selectedShorterThan_002": 24,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 24
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        5.85402288624951e-8,
+        0.000001128470607761252
+      ]
+    },
+    {
+      "meshIndex": 20,
+      "name": "Object_20",
+      "materialIndex": 19,
+      "materialName": "eyes",
+      "vertices": 217,
+      "triangles": 408,
+      "indexedEdges": 624,
+      "boundaryEdges": 24,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 0,
+      "weldedPositionEdges_1e5": 624,
+      "weldedBoundaryEdges_1e5": 24,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 24,
+        "selectedCreaseStrokes": 0,
+        "selectedShorterThan_002": 24,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 24
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        5.694364316711575e-8,
+        0.0000011286505994507862
+      ]
+    },
+    {
+      "meshIndex": 21,
+      "name": "Object_21",
+      "materialIndex": 20,
+      "materialName": "teeth",
+      "vertices": 3638,
+      "triangles": 5582,
+      "indexedEdges": 9142,
+      "boundaryEdges": 1538,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 777,
+      "weldedPositionEdges_1e5": 8401,
+      "weldedBoundaryEdges_1e5": 56,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 6,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 56,
+        "selectedCreaseStrokes": 1119,
+        "selectedShorterThan_002": 1058,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 1175
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        3.5624325302070544e-9,
+        0.000008830268405338296
+      ]
+    },
+    {
+      "meshIndex": 22,
+      "name": "Object_22",
+      "materialIndex": 21,
+      "materialName": "head",
+      "vertices": 6842,
+      "triangles": 13320,
+      "indexedEdges": 20176,
+      "boundaryEdges": 392,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 16,
+      "duplicatePositionVertices_1e5": 210,
+      "weldedPositionEdges_1e5": 19893,
+      "weldedBoundaryEdges_1e5": 52,
+      "weldedNonmanifoldEdges_1e5": 113,
+      "weldedInconsistentEdges_1e5": 44,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 52,
+        "selectedCreaseStrokes": 409,
+        "selectedShorterThan_002": 353,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 461
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        2.443715722519576e-9,
+        0.000015257732526633135
+      ]
+    },
+    {
+      "meshIndex": 23,
+      "name": "Object_23",
+      "materialIndex": 22,
+      "materialName": "body_upper",
+      "vertices": 5436,
+      "triangles": 9440,
+      "indexedEdges": 14872,
+      "boundaryEdges": 1424,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 672,
+      "weldedPositionEdges_1e5": 14202,
+      "weldedBoundaryEdges_1e5": 84,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 84,
+        "selectedCreaseStrokes": 218,
+        "selectedShorterThan_002": 113,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 302
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        2.9788915595946424e-8,
+        0.00005855415483106038
+      ]
+    },
+    {
+      "meshIndex": 24,
+      "name": "Object_24",
+      "materialIndex": 23,
+      "materialName": "body_lower",
+      "vertices": 288,
+      "triangles": 481,
+      "indexedEdges": 769,
+      "boundaryEdges": 95,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 18,
+      "weldedPositionEdges_1e5": 751,
+      "weldedBoundaryEdges_1e5": 59,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": false,
+        "selectedBoundaryStrokes": 59,
+        "selectedCreaseStrokes": 23,
+        "selectedShorterThan_002": 0,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 82
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        0.000029696469873182604,
+        0.00024215918586751442
+      ]
+    },
+    {
+      "meshIndex": 25,
+      "name": "Object_25",
+      "materialIndex": 24,
+      "materialName": "fur_hair",
+      "vertices": 60000,
+      "triangles": 36000,
+      "indexedEdges": 84000,
+      "boundaryEdges": 60000,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 0,
+      "weldedPositionEdges_1e5": 84000,
+      "weldedBoundaryEdges_1e5": 60000,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": true,
+        "selectedBoundaryStrokes": 0,
+        "selectedCreaseStrokes": 0,
+        "selectedShorterThan_002": 0,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 0
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        5.667063089892341e-8,
+        0.00001176378876615426
+      ]
+    },
+    {
+      "meshIndex": 26,
+      "name": "Object_26",
+      "materialIndex": 24,
+      "materialName": "fur_hair",
+      "vertices": 34460,
+      "triangles": 19487,
+      "indexedEdges": 46461,
+      "boundaryEdges": 34461,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 324,
+      "weldedPositionEdges_1e5": 46412,
+      "weldedBoundaryEdges_1e5": 34366,
+      "weldedNonmanifoldEdges_1e5": 3,
+      "weldedInconsistentEdges_1e5": 43,
+      "inkGenerator": {
+        "excluded": true,
+        "selectedBoundaryStrokes": 0,
+        "selectedCreaseStrokes": 0,
+        "selectedShorterThan_002": 0,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 0
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        2.9044256186495328e-8,
+        0.0000063882524809588725
+      ]
+    },
+    {
+      "meshIndex": 27,
+      "name": "Object_27",
+      "materialIndex": 25,
+      "materialName": "fur_stubble",
+      "vertices": 60000,
+      "triangles": 20000,
+      "indexedEdges": 60000,
+      "boundaryEdges": 60000,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 3,
+      "weldedPositionEdges_1e5": 60000,
+      "weldedBoundaryEdges_1e5": 60000,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": true,
+        "selectedBoundaryStrokes": 0,
+        "selectedCreaseStrokes": 0,
+        "selectedShorterThan_002": 0,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 0
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        8.700591891941969e-9,
+        1.9670766495116028e-7
+      ]
+    },
+    {
+      "meshIndex": 28,
+      "name": "Object_28",
+      "materialIndex": 25,
+      "materialName": "fur_stubble",
+      "vertices": 5538,
+      "triangles": 1846,
+      "indexedEdges": 5538,
+      "boundaryEdges": 5538,
+      "nonManifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "duplicatePositionVertices_1e5": 22,
+      "weldedPositionEdges_1e5": 5538,
+      "weldedBoundaryEdges_1e5": 5538,
+      "weldedNonmanifoldEdges_1e5": 0,
+      "weldedInconsistentEdges_1e5": 0,
+      "inkGenerator": {
+        "excluded": true,
+        "selectedBoundaryStrokes": 0,
+        "selectedCreaseStrokes": 0,
+        "selectedShorterThan_002": 0,
+        "selectedTooShortToBuild_1e5": 0,
+        "selectedTotal": 0
+      },
+      "degenerateTriangles_areaLt1e10": 0,
+      "triangleAreaRange": [
+        2.2864453804329845e-8,
+        7.680198344785927e-8
+      ]
+    }
+  ]
+}

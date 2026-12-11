@@ -75,18 +75,6 @@ export function placeCamera(camera, view, width, height) {
   camera.aspect = width / height;
   if (view.mode === 'walk') {
     const p = view.body;
-    if (view.thirdPerson) {
-      camera.fov = 68;
-      camera.near = 0.12;
-      camera.far = 660;
-      const distance = view.followDistance || 5.2;
-      const horizontal = distance * Math.cos(p.pitch * 0.35);
-      camera.position.set(p.x + Math.sin(p.yaw) * horizontal, p.y + SITE.eye + 1.15 + Math.sin(p.pitch * 0.35) * distance, p.z + Math.cos(p.yaw) * horizontal);
-      camera.lookAt(p.x, p.y + SITE.eye * 0.62, p.z);
-      camera.updateProjectionMatrix();
-      camera.updateMatrixWorld();
-      return;
-    }
     camera.fov = 82;
     camera.near = 0.12;
     camera.far = 660;

@@ -12,7 +12,6 @@ import { FixedClock, stepWalk, clearJump } from './walk.mjs';
 import { createView, placeCamera, orbit, magnify } from './view.mjs';
 import { gameInput } from './controls.mjs';
 import { gameHud, id } from './hud.mjs';
-import { createPlayerVisual } from './player-visual.mjs';
 
 function failed(error) {
   document.body.dataset.state = 'error';
@@ -26,8 +25,6 @@ function enter() {
   const root = id('world'),
     gpu = id('gpu'),
     cpu = id('cpu'),
-    playerCanvas = id('player'),
-    playerVisual = createPlayerVisual(playerCanvas),
     camera = new PerspectiveCamera(),
     clock = new FixedClock();
   const query = new URLSearchParams(location.search),
@@ -163,7 +160,6 @@ function enter() {
     if (key === 'pause') hud.pause();
     else if (key === 'reset') reset();
     else if (key === 'seat') seat();
-    else if (key === 'camera' && view.mode === 'walk') { view.thirdPerson = !view.thirdPerson; redraw(); }
     else if (key === 'in' || key === 'out') zoom(key === 'in' ? 0.18 : -0.18);
     else mode(key === 'toggle' ? (view.mode === 'walk' ? 'survey' : 'walk') : key);
   }
@@ -256,7 +252,6 @@ function enter() {
     width = w;
     height = h;
     dpr = scale;
-    playerVisual.resize(w, h, scale);
     try {
       guarded(() => pen.resize(w, h, drawScale));
     } catch (error) {
@@ -325,10 +320,6 @@ function enter() {
       sound.flush(drainFooting(footing));
       if (changed && width > 0 && height > 0) {
         placeCamera(camera, view, width, height);
-        const player = view.mode === 'walk' ? view.body : null;
-        const playerSpeed = player && prev !== null && dt > 0 ? Math.hypot(player.x - (playerVisual._lastX ?? player.x), player.z - (playerVisual._lastZ ?? player.z)) / dt : 0;
-        if (player) { playerVisual._lastX = player.x; playerVisual._lastZ = player.z; }
-        playerVisual.update({ gameCamera: camera, body: player || {x:0,y:0,z:0,yaw:0}, dt, visible: !!player && !!view.thirdPerson, speed: playerSpeed, airborne: !!player && !player.grounded });
         renderOptions.visibility = view.mode === 'walk' && query.get('visibility') !== 'off';
         const drawStarted = performance.now();
         guarded(() => pen.draw(camera, renderOptions));
@@ -374,7 +365,6 @@ function enter() {
   window.addEventListener('pagehide', pause);
   window.addEventListener('focus', redraw);
   window.addEventListener('resize', size);
-  window.addEventListener('colise-player-ready', redraw);
   if (window.ResizeObserver) new ResizeObserver(size).observe(root);
   if (inspect)
     window.coliseInspection = () => ({
@@ -391,7 +381,6 @@ function enter() {
       renderedFrames: frames,
       rawIntervals: [...intervals],
       renderer: pen.name,
-      playerVisual: { ready: playerVisual.ready, error: playerVisual.error, bones: playerVisual.boneCount },
       motionScale,
       drawScale,
       fallbackReason: glReason,

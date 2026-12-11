@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 .playwright/
 .ruff_cache/
+/character-001/Character-001.html
+/character-001/source/.viewer-bundle.js
+/character-001/qa/*.png

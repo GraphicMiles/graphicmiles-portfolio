@@ -1,0 +1,67 @@
+{
+  "sourceSkinnedMeshes": 29,
+  "renderSkinnedMeshesIncludingInk": 54,
+  "bones": 57,
+  "sourceVertices": 186314,
+  "invalidWeightVertices": 0,
+  "weightSumMaxError": 8.940696716308594e-8,
+  "invalidBoneIndices": 0,
+  "poseTests": [
+    {
+      "label": "left shoulder",
+      "bone": "ValveBiped.Bip01_L_UpperArm_26",
+      "maxComponentDisplacement": 0.0909368097782135,
+      "movedComponents": 9807,
+      "nonFiniteComponents": 0
+    },
+    {
+      "label": "left elbow",
+      "bone": "ValveBiped.Bip01_L_Forearm_25",
+      "maxComponentDisplacement": 0.08885979279875755,
+      "movedComponents": 8987,
+      "nonFiniteComponents": 0
+    },
+    {
+      "label": "left wrist",
+      "bone": "ValveBiped.Bip01_L_Hand_24",
+      "maxComponentDisplacement": 0.012297600507736206,
+      "movedComponents": 7746,
+      "nonFiniteComponents": 0
+    },
+    {
+      "label": "left hip",
+      "bone": "ValveBiped.Bip01_L_Thigh_3",
+      "maxComponentDisplacement": 0.08846765756607056,
+      "movedComponents": 8241,
+      "nonFiniteComponents": 0
+    },
+    {
+      "label": "left knee",
+      "bone": "ValveBiped.Bip01_L_Calf_2",
+      "maxComponentDisplacement": 0.09681177139282227,
+      "movedComponents": 4680,
+      "nonFiniteComponents": 0
+    },
+    {
+      "label": "left index proximal",
+      "bone": "ValveBiped.Bip01_L_Finger1_14",
+      "maxComponentDisplacement": 0.01611998677253723,
+      "movedComponents": 1434,
+      "nonFiniteComponents": 0
+    },
+    {
+      "label": "left index middle",
+      "bone": "ValveBiped.Bip01_L_Finger11_13",
+      "maxComponentDisplacement": 0.009752556681632996,
+      "movedComponents": 1206,
+      "nonFiniteComponents": 0
+    },
+    {
+      "label": "left thumb",
+      "bone": "ValveBiped.Bip01_L_Finger0_11",
+      "maxComponentDisplacement": 0.01651257649064064,
+      "movedComponents": 1494,
+      "nonFiniteComponents": 0
+    }
+  ]
+}
