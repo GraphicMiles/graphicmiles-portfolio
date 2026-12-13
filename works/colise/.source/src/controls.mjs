@@ -131,7 +131,7 @@ export function gameInput({
       dy = e.clientY - p.y;
     p.x = e.clientX;
     p.y = e.clientY;
-    if (contacts.size === 2 && mode() === 'survey') {
+    if (contacts.size === 2 && (mode() === 'survey' || mode() === 'follow')) {
       const next = distance();
       if (prior > 2 && next > 2) zoom(Math.log(next / prior));
     } else if (contacts.size === 1 && (dx || dy)) {
@@ -144,7 +144,7 @@ export function gameInput({
   world.addEventListener(
     'wheel',
     (e) => {
-      if (!usable() || mode() !== 'survey') return;
+      if (!usable() || (mode() !== 'survey' && mode() !== 'follow')) return;
       e.preventDefault();
       const units = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? world.clientHeight : 1;
       zoom(clamp(-e.deltaY * units * 0.0014, -0.45, 0.45));

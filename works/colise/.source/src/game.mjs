@@ -4,12 +4,13 @@ import { FramePolicy, summarizeFrames } from './frame-policy.mjs';
 import { pointerGain } from './input-feel.mjs';
 import { useBench, settling, settle } from './seat.mjs';
 import { PerspectiveCamera } from '../vendor/three.module.js';
-import { resolveView } from './site.mjs';
+import { resolveView, withinEllipse, SITE, aisleSouth } from './site.mjs';
 import { buildLevel } from './architecture.mjs';
 import { glInk } from './ink-gl.mjs';
 import { cpuInk } from './ink-cpu.mjs';
-import { FixedClock, stepWalk, clearJump } from './walk.mjs';
-import { createView, placeCamera, orbit, magnify } from './view.mjs';
+import { FixedClock, stepWalk, clearJump, canStand, feetAt } from './walk.mjs';
+import { ringOffset, thetaAt, TIER } from './spectator.mjs';
+import { createView, placeCamera, orbit, magnify, followAllowed } from './view.mjs';
 import { initAvatar } from './avatar.mjs';
 import { gameInput } from './controls.mjs';
 import { gameHud, id } from './hud.mjs';
@@ -158,7 +159,7 @@ function enter() {
     redraw();
   }
   function zoom(delta) {
-    if (view.mode === 'survey') {
+    if (view.mode === 'survey' || view.mode === 'follow') {
       magnify(view, delta);
       inkMotion();
     }
@@ -419,6 +420,9 @@ function enter() {
       azimuth: view.az,
       elevation: view.elev,
       zoom: view.zoom,
+      camPitch: view.camPitch || 0,
+      followDist: view.followDist || 4.15,
+      bodyYaw: view.body ? view.body.yaw : null,
       camera: camera.position.toArray(),
       renderedFrames: frames,
       rawIntervals: [...intervals],
@@ -435,6 +439,8 @@ function enter() {
       ready: document.body.dataset.state,
       ...pen.stats(),
     });
+  if (inspect)
+    window.coliseGeo = { canStand, feetAt, ringOffset, thetaAt, TIER, SITE, withinEllipse, aisleSouth, followAllowed };
   hud.comfort();
   hud.update(view);
   size();
