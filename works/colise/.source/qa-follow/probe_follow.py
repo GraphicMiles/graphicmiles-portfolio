@@ -93,17 +93,30 @@ def main():
         # intake mouth (x 1..13, z 68..72), then walk north up onto the tier
         page.goto(f"{URL}?view=gate&inspect")
         page.wait_for_function(
-            "coliseInspection && (coliseInspection().renderedFrames||0) >= 20",
+            "document.body.dataset.state==='ready' && typeof coliseInspection==='function'",
             timeout=30000,
         )
-        page.keyboard.down("w")
-        page.keyboard.down("d")
-        time.sleep(2.5)
-        page.keyboard.up("d")
+        time.sleep(1.2)
         decks, y0, ymax = set(), None, None
         path, locs = [], []
-        for _ in range(30):
-            time.sleep(0.5)
+        tap = [None, 0.0]
+
+        def steer(tap_key):
+            now = time.time()
+            if tap[0] != tap_key:
+                if tap[0]:
+                    page.keyboard.up(tap[0])
+                if tap_key:
+                    page.keyboard.down(tap_key)
+                tap[0] = tap_key
+                tap[1] = now
+            elif tap_key and now - tap[1] > 0.28:
+                page.keyboard.up(tap_key)
+                tap[0] = None
+
+        page.keyboard.down("w")
+        for _ in range(170):
+            time.sleep(0.25)
             ins = page.evaluate("coliseInspection()")
             b = ins["body"]
             if y0 is None:
@@ -112,6 +125,18 @@ def main():
             ymax = b["y"] if ymax is None else max(ymax, b["y"])
             path.append([round(b.get("x", 0), 1), round(b.get("z", 0), 1)])
             locs.append(page.evaluate("document.querySelector('#hud .location')?.textContent || ''"))
+            # closed-loop route: bollard gap -> east to x~7 -> mouth -> stairs
+            if b["z"] > 94:
+                steer("a" if b["x"] > 1.5 else ("d" if b["x"] < -1.5 else None))
+            elif b["z"] > 74:
+                steer("d" if b["x"] < 6.5 else ("a" if b["x"] > 8.5 else None))
+            else:
+                steer("d" if b["x"] < 2.0 else ("a" if b["x"] > 11 else None))
+            if b.get("deck") in ("stairs", "tier"):
+                steer(None)
+                if b.get("deck") == "tier":
+                    break
+        steer(None)
         page.keyboard.up("w")
         result["stairs"] = {
             "decks": sorted(d for d in decks if d),

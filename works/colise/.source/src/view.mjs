@@ -22,7 +22,11 @@ export function createView(id, follow = false) {
 // the shared ground rules (piers, bollards, podium wall).
 export function followAllowed(x, z, body) {
   const { a, b } = SITE;
-  if (!withinEllipse(x, z, a + 0.4, b + 0.4)) return false;
+  // The envelope only prevents crossing the building shell: camera and body
+  // must stay on the same side (the south approach is legitimately outside).
+  const camIn = withinEllipse(x, z, a + 0.4, b + 0.4),
+    bodyIn = withinEllipse(body.x, body.z, a + 0.4, b + 0.4);
+  if (camIn !== bodyIn) return false;
   if (body.deck === 'tier') return ringOffset(x, z) <= TIER.outer + 2.0;
   if (body.deck === 'stairs') {
     const r = ringOffset(x, z);

@@ -74,6 +74,14 @@ def main():
                 fail(f"direction {key}: wrong way (align {dot:.2f})")
         result["directions"] = dirs
 
+        # camera must sit behind the body on the open approach (spawn regression:
+        # envelope clamp once collapsed it inside the avatar)
+        s = snap()
+        d = math.hypot(s["camera"][0] - s["body"]["x"], s["camera"][2] - s["body"]["z"])
+        result["spawn_cam_dist"] = round(d, 2)
+        if not 3.0 <= d <= 6.5:
+            fail(f"spawn camera distance {d:.2f} m (expected ~4.15)")
+
         # --- 2. vertical drag orbits the camera (was dead) ----------------
         c0 = snap()
         page.mouse.move(640, 400)
