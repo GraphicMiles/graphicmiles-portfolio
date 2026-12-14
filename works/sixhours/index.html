@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <base href="/sixhours/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="A working gadget-store design preview. Everyday tech with illustrative six-hour delivery in selected Lagos and Abuja areas. No real orders or payments.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="images/brand/emblem.svg">
+  <title>sixhours | Everyday tech, at your door in six hours</title>
+  <link rel="preload" href="fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/poppins-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-route="loading">
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div class="topbar">
+    <button type="button" data-action="open-location" class="topbar-inner" data-clock data-size="14">
+      <span data-clock-line>Order by 3 pm for six-hour delivery</span><span class="topbar-extra">· Selected Lagos and Abuja areas</span>
+    </button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" class="icon-button menu-button" data-action="open-menu" aria-label="Open menu"><span data-icon="menu" data-size="22"></span></button>
+        <button type="button" class="icon-button search-icon" data-action="open-search" aria-label="Search"><span data-icon="search" data-size="21"></span></button>
+        <nav class="primary-nav" aria-label="Main">
+          <a href="#shop">Shop</a>
+          <a href="#bundles">Gift sets</a>
+          <a href="#promise">Delivery</a>
+        </nav>
+      </div>
+      <a href="#home" class="wordmark" aria-label="sixhours, home">
+        <svg class="wordmark-dial" viewBox="0 0 100 100" width="22" height="22" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="currentColor" opacity=".16"/><path d="M50 50V0A50 50 0 0 1 50 100Z" fill="currentColor"/></svg>
+        <span>sixhours</span>
+      </a>
+      <div class="header-right">
+        <button type="button" class="search-trigger" data-action="open-search"><span data-icon="search" data-size="18"></span><span>Search</span></button>
+        <button type="button" class="icon-button account-button" data-action="open-account" aria-label="Sign in or create account"><span data-icon="user" data-size="21"></span></button>
+        <button type="button" class="icon-button bag-button" data-action="open-cart" aria-label="Open bag, 0 items"><span data-icon="bag" data-size="21"></span><span class="bag-count" data-bag-count>0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="route-view"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-panel">
+      <div class="container">
+        <div class="footer-join">
+          <h2 class="h2">Get the drop list</h2>
+          <p>New arrivals and restocks, once a week. No noise.</p>
+          <form class="join-form" novalidate>
+            <label class="sr-only" for="join-email">Email address</label>
+            <input id="join-email" type="email" placeholder="Email address" autocomplete="email" required>
+            <button type="submit" class="pill pill-accent">Subscribe</button>
+            <p class="join-error" aria-live="polite">Enter a valid email address.</p>
+          </form>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-brand">
+            <a href="#home" class="wordmark wordmark-light" aria-label="sixhours, home">
+              <svg class="wordmark-dial" viewBox="0 0 100 100" width="22" height="22" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="currentColor" opacity=".16"/><path d="M50 50V0A50 50 0 0 1 50 100Z" fill="currentColor"/></svg>
+              <span>sixhours</span>
+            </a>
+            <p>Everyday tech, at your door in six hours. A design preview; no real orders or payments.</p>
+          </div>
+          <nav class="footer-col" aria-label="Shop"><h3>Shop</h3><a href="#shop/phones">Phones</a><a href="#shop/laptops">Laptops</a><a href="#shop/tablets">Tablets</a><a href="#shop/audio">Audio</a><a href="#shop/accessories">Accessories</a></nav>
+          <nav class="footer-col" aria-label="Help"><h3>Help</h3><a href="#promise">Six-hour delivery</a><a href="#bundles">Gift sets</a><a href="#checkout">Checkout</a></nav>
+          <div class="footer-col"><h3>Visit</h3><p>Victoria Island, Lagos</p><p>Wuse 2, Abuja</p><p>9 am to 3 pm WAT, daily</p></div>
+        </div>
+        <p class="footer-legal">© <span id="year">2026</span> sixhours. Product names belong to their makers.</p>
+      </div>
+      <img class="footer-skyline" src="images/brand/lagos-skyline.webp" srcset="images/brand/lagos-skyline-1000.webp 1000w, images/brand/lagos-skyline.webp 1584w" sizes="100vw" width="1584" height="525" alt="" loading="lazy" decoding="async">
+    </div>
+  </footer>
+
+  <div id="overlay" class="overlay" hidden>
+    <div class="overlay-panel" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+      <div class="overlay-head">
+        <h2 id="overlay-title" class="overlay-title"></h2>
+        <button type="button" class="icon-button overlay-close" data-close aria-label="Close"><span data-icon="x" data-size="22"></span></button>
+      </div>
+      <div class="overlay-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

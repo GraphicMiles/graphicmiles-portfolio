@@ -1,0 +1,1503 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Sign in · Roadly</title>
+  <meta name="description" content="Sign in to your Roadly account.">
+  <style>
+    @font-face {
+      font-family: "PPNeueMontreal";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("/roadlydemo/assets/fonts/ppneuemontreal-400.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "PPNeueMontreal";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("/roadlydemo/assets/fonts/ppneuemontreal-500.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "PPNeueMontreal";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("/roadlydemo/assets/fonts/ppneuemontreal-600.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "PPNeueMontreal Fallback";
+      src: local("Arial");
+      ascent-override: 99.93%;
+      descent-override: 25.24%;
+      line-gap-override: 0%;
+      size-adjust: 95.87%;
+    }
+
+    :root {
+      color-scheme: light;
+      --paper: #ffffff;
+      --ink: #17171b;
+      --muted: #777780;
+      --soft-ink: #4b4b54;
+      --line: #e5e5ea;
+      --line-strong: #d9d9e1;
+      --field: #f3f3f6;
+      --field-active: #e9e9ef;
+      --accent: #3d5289;
+      --accent-hover: #26345e;
+      --accent-soft: #f0f2f8;
+      --accent-light: #a9b8dc;
+      --panel: #3d5289;
+      --font: "PPNeueMontreal", "PPNeueMontreal Fallback", Arial, sans-serif;
+      --font-display: var(--font);
+      --r-pill: 999px;
+      --r-field: 12px;
+      --r-card: 20px;
+      --frame-gap: 24px;
+    }
+
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    html { min-width: 320px; min-height: 100%; -webkit-text-size-adjust: 100%; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      display: flow-root;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 500;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    button,
+    input { font: inherit; }
+
+    button { color: inherit; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); }
+
+    :focus { outline: 0; }
+    :focus-visible { outline: 0; }
+    a:focus-visible { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 2px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .frame {
+      width: calc(100% - (var(--frame-gap) * 2));
+      min-height: calc(100vh - (var(--frame-gap) * 2));
+      min-height: calc(100svh - (var(--frame-gap) * 2));
+      margin: var(--frame-gap);
+      padding: 8px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 24px;
+      background: var(--paper);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+      min-height: calc(100vh - 66px);
+      min-height: calc(100svh - 66px);
+    }
+
+    .auth-panel {
+      position: relative;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-width: 0;
+      min-height: calc(100vh - 66px);
+      min-height: calc(100svh - 66px);
+      padding: 10px 16px 8px;
+      background: var(--paper);
+    }
+
+    .auth-top {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 32px;
+    }
+
+    .roadly-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 32px;
+      color: var(--ink);
+    }
+
+    .roadly-brand__mark {
+      display: block;
+      width: auto;
+      height: 24px;
+    }
+
+    .roadly-brand__name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .language-picker { position: relative; }
+
+    .language-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 30px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: var(--r-pill);
+      background: transparent;
+      color: #66666f;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s, color 0.16s;
+    }
+
+    .language-trigger:hover,
+    .language-trigger[aria-expanded="true"] {
+      background: #f4f4f6;
+      color: var(--ink);
+    }
+
+    .language-trigger__globe { width: 14px; height: 14px; flex: 0 0 auto; }
+    .language-trigger__chevron { width: 11px; height: 11px; flex: 0 0 auto; transition: transform .18s ease; }
+    .language-trigger[aria-expanded="true"] .language-trigger__chevron { transform: rotate(180deg); }
+
+    .language-menu {
+      position: absolute;
+      z-index: 20;
+      top: calc(100% + 8px);
+      right: 0;
+      width: min(360px, calc(100vw - 44px));
+      padding: 10px;
+      border: 0;
+      border-radius: 16px;
+      background: var(--field);
+      box-shadow: none;
+    }
+
+    .language-menu[hidden] { display: none; }
+
+    .language-menu__label {
+      margin: 1px 7px 7px;
+      color: #888891;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .13em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .language-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(4, auto);
+      grid-auto-flow: column;
+      gap: 2px 5px;
+      max-height: min(340px, calc(100svh - 118px));
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #d9d9e1 transparent;
+    }
+
+    .language-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      min-height: 34px;
+      padding: 0 8px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color .14s, color .14s;
+    }
+
+    .language-option:hover,
+    .language-option:focus-visible { background: var(--field-active); }
+
+    .language-option[aria-selected="true"] {
+      background: #eef1f8;
+      color: var(--accent-hover);
+    }
+
+    .language-option__name {
+      overflow: hidden;
+      color: #33333a;
+      font-size: 12px;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .language-option[aria-selected="true"] .language-option__name { color: #26345e; }
+
+    .language-option__code {
+      flex: 0 0 auto;
+      color: #86868f;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .03em;
+    }
+
+    .auth-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      padding: 8px 0 10px;
+    }
+
+    .auth-content {
+      width: min(100%, 400px);
+      min-width: 0;
+      margin: 0 auto;
+      transform: translateY(-9px);
+      text-align: center;
+    }
+
+    .auth-mark {
+      position: relative;
+      display: block;
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 14px;
+    }
+
+    .auth-mark::before,
+    .auth-mark::after {
+      position: absolute;
+      content: "";
+      border: 3px solid var(--accent);
+      border-radius: 50%;
+    }
+
+    .auth-mark::before { inset: 1px; }
+    .auth-mark::after {
+      inset: 10px;
+      border-width: 2px;
+      border-color: var(--accent-light);
+    }
+
+    .auth-mark__core {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .role-hint {
+      margin: -6px 0 2px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .role-step {
+      display: grid;
+      gap: 11px;
+      margin-top: 14px;
+    }
+
+    .role-step[hidden] { display: none; }
+    /* Moving between the role step and the form is a state change, so the
+       new step settles in instead of cutting. */
+    @keyframes step-in { from { opacity: 0; translate: 0 8px; } }
+    .role-step:not([hidden]), .auth-form-step:not([hidden]) { animation: step-in .26s cubic-bezier(.23, 1, .32, 1); }
+    .auth-form-step[hidden] { display: none; }
+
+    .role-card {
+      display: block;
+      width: 100%;
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--field);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color .16s;
+    }
+
+    .role-card:hover,
+    .role-card:focus-visible { background: var(--field-active); }
+
+    .role-card__name {
+      display: block;
+      color: #303036;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+
+    .role-card__sub {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .role-back {
+      display: block;
+      width: max-content;
+      margin: 3px auto 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #73737b;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .role-back:hover { color: var(--accent-hover); }
+
+    .role-chip {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      text-align: center;
+    }
+
+    .role-chip[hidden] { display: none; }
+
+    .role-chip button {
+      padding: 0;
+      border: 0;
+      background: none;
+      margin-left: 4px;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .auth-title {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 500;
+      letter-spacing: -.03em;
+      line-height: 1.05;
+    }
+
+    .auth-subtitle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .provider-stack {
+      display: grid;
+      gap: 11px;
+      margin-top: 16px;
+    }
+
+    .provider-button {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 45px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: var(--r-pill);
+      background: var(--field);
+      color: #303036;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      cursor: pointer;
+      transition: border-color .16s, background-color .16s, transform .16s;
+    }
+
+    .provider-button:hover,
+    .provider-icon:hover,
+    .provider-button:focus-visible,
+    .provider-icon:focus-visible { background: var(--field-active); }
+
+    .provider-button:active,
+    .provider-icon:active { transform: scale(.99); }
+
+    .provider-button svg { flex: 0 0 auto; width: 16px; height: 16px; }
+
+    .provider-icons {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 13px;
+    }
+
+    .provider-icon {
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      min-height: 45px;
+      padding: 0;
+      border: 0;
+      border-radius: var(--r-pill);
+      background: var(--field);
+      cursor: pointer;
+      transition: border-color .16s, background-color .16s, transform .16s;
+    }
+
+    .provider-icon svg { width: 18px; height: 18px; display: block; }
+
+    .sso-caption {
+      display: block;
+      width: max-content;
+      max-width: 100%;
+      margin: 12px auto 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #73737b;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sso-caption:hover { color: var(--accent-hover); }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0 21px;
+      color: #777780;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .divider { justify-content: center; }
+
+    .credential-form { text-align: left; }
+
+    .field { min-width: 0; margin-top: 12px; }
+    .field:first-child,
+    .field[hidden] + .field { margin-top: 0; }
+    .field[hidden],
+    .field__link[hidden],
+    .field__hint[hidden] { display: none; }
+
+    .field__hint {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .field__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 17px;
+      margin-bottom: 7px;
+    }
+
+    .field__label {
+      display: block;
+      color: #27272d;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .field__link {
+      flex: 0 0 auto;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+
+    .field__link:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 2px; }
+
+    .text-input {
+      display: block;
+      width: 100%;
+      height: 45px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: var(--r-field);
+      background: var(--field);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      direction: ltr;
+      text-align: left;
+      transition: background-color .16s;
+    }
+
+    .text-input::placeholder { color: #7c7c84; opacity: 1; }
+    .text-input:focus { background: var(--field-active); outline: 0; box-shadow: none; }
+
+    .password-wrap { position: relative; }
+    .password-wrap .text-input { padding-right: 44px; }
+
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 9px;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      transform: translateY(-50%);
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #777780;
+      cursor: pointer;
+    }
+
+    .password-toggle:hover { background: #f5f5f7; color: var(--ink); }
+    .password-toggle svg { width: 16px; height: 16px; }
+    .password-toggle .password-toggle__hide,
+    .password-toggle.is-visible .password-toggle__show { display: none; }
+    .password-toggle.is-visible .password-toggle__hide { display: block; }
+
+    .submit-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 15px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: var(--r-pill);
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color .16s, transform .16s;
+    }
+
+    .submit-button:hover:not(:disabled) { background: var(--accent-hover); }
+    .submit-button:active:not(:disabled) { transform: scale(.99); }
+    .submit-button:disabled { background: #f0f0f1; color: #77777d; cursor: not-allowed; }
+
+    .form-status {
+      margin: 10px 0 0;
+      color: #26345e;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .form-status[hidden] { display: none; }
+
+    .account-prompt {
+      margin: 15px 0 0;
+      color: #74747c;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .account-prompt button {
+      display: inline;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font-size: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .account-prompt button:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+    .support-prompt {
+      margin: 23px 0 0;
+      color: #73737b;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .support-prompt button {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font-size: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .support-prompt button:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+    .auth-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 24px;
+      color: #707078;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .auth-footer__note {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      min-width: 0;
+      text-align: right;
+    }
+
+    .auth-footer__note svg { width: 13px; height: 13px; flex: 0 0 auto; }
+
+    .brand-panel {
+      position: relative;
+      min-width: 0;
+      min-height: calc(100vh - 66px);
+      min-height: calc(100svh - 66px);
+      overflow: hidden;
+      border-radius: 20px;
+      background: var(--panel);
+      isolation: isolate;
+    }
+
+    .brand-panel__car {
+      position: absolute;
+      z-index: 2;
+      top: 43%;
+      left: 50%;
+      display: block;
+      width: clamp(170px, 16vw, 225px);
+      height: auto;
+      transform: translate(-50%, -52%);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .brand-panel__info {
+      position: absolute;
+      z-index: 4;
+      right: 40px;
+      bottom: 36px;
+      left: 40px;
+      max-width: 460px;
+      margin: 0;
+      color: #fff;
+    }
+
+    .brand-panel__info h2 {
+      max-width: 18em;
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: -.02em;
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    .brand-panel__info p {
+      max-width: 35em;
+      margin: 12px 0 0;
+      color: rgba(255, 255, 255, .72);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 100;
+      right: 20px;
+      bottom: 20px;
+      width: min(360px, calc(100vw - 32px));
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity .18s, transform .18s;
+    }
+
+    .toast.is-visible { opacity: 1; transform: none; }
+
+    .modal {
+      width: min(420px, calc(100vw - 32px));
+      max-width: 100%;
+      padding: 24px;
+      border: 0;
+      border-radius: 20px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .modal::backdrop { background: rgba(17, 17, 24, .32); }
+    .modal__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .modal h2 { margin: 0; font-family: var(--font-display); font-size: 32px; font-weight: 500; letter-spacing: -.02em; line-height: 1.08; }
+    .modal p { margin: 9px 0 18px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+    .modal__close {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      margin: -5px -5px 0 0;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #707078;
+      cursor: pointer;
+    }
+
+    .modal__close:hover { background: #f3f3f5; color: var(--ink); }
+    .modal__close svg { width: 16px; height: 16px; }
+    .modal .text-input { margin-top: 7px; }
+    .modal__submit { margin-top: 14px; }
+    .modal__status { min-height: 17px; margin: 11px 0 0 !important; color: #26345e !important; font-size: 12px; font-weight: 600; }
+
+    [dir="rtl"] .auth-content,
+    [dir="rtl"] .brand-panel__info { margin-left: auto; text-align: right; }
+    [dir="rtl"] .auth-content .credential-form { text-align: right; }
+    [dir="rtl"] .auth-content .field__head { flex-direction: row-reverse; }
+    [dir="rtl"] .auth-content .account-prompt,
+    [dir="rtl"] .auth-content .support-prompt { direction: rtl; }
+    [dir="rtl"] .auth-content .auth-mark { margin-right: auto; margin-left: auto; }
+
+    @media (max-width: 900px) {
+      :root { --frame-gap: 0px; }
+      .frame {
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+      }
+      .layout { display: block; min-height: 100vh; min-height: 100svh; }
+      .auth-panel {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: max(16px, env(safe-area-inset-top)) 24px max(14px, env(safe-area-inset-bottom));
+      }
+      .auth-main { align-items: center; padding: 12px 0; }
+      .auth-content { width: min(100%, 400px); }
+      .brand-panel { display: none; }
+      .auth-footer { font-size: 12px; }
+    }
+
+    @media (max-width: 480px) {
+      .auth-panel { padding-right: 24px; padding-left: 24px; }
+      .auth-main { padding: 8px 0 14px; }
+      .auth-content { transform: translateY(-15px); }
+      .auth-title { font-size: 36px; }
+      .auth-mark { margin-bottom: 14px; }
+      .provider-stack { gap: 11px; margin-top: 15px; }
+      .provider-button { min-height: 45px; }
+      .provider-icons { gap: 8px; margin-top: 12px; }
+      .provider-icon { min-height: 44px; }
+      .divider { margin-top: 21px; margin-bottom: 18px; }
+      .field { margin-top: 11px; }
+      .text-input { height: 45px; }
+      .support-prompt { margin-top: 26px; }
+      .auth-footer { font-size: 12px; }
+      .auth-footer__note { gap: 4px; }
+      .language-menu { width: min(360px, calc(100vw - 32px)); }
+      .language-option { min-height: 34px; padding-right: 7px; padding-left: 7px; }
+      .language-option__name { font-size: 12px; }
+    }
+
+    @media (max-width: 350px) {
+      .auth-panel { padding-right: 16px; padding-left: 16px; }
+      .auth-footer { font-size: 8px; }
+      .auth-footer__note svg { width: 11px; height: 11px; }
+      .provider-button { font-size: 12px; }
+      .language-menu { width: min(360px, calc(100vw - 24px)); }
+      .field__label { font-size: 12px; }
+      .field__link { font-size: 10.5px; }
+    }
+
+    @media (max-height: 850px) and (min-width: 901px) {
+      .auth-main { padding-top: 2px; padding-bottom: 3px; }
+    }
+
+    @media (max-height: 700px) and (min-width: 901px) {
+      .frame { min-height: 660px; }
+      .auth-panel, .brand-panel { min-height: 642px; }
+      .auth-main { padding-top: 16px; padding-bottom: 16px; }
+      .auth-mark { width: 34px; height: 34px; margin-bottom: 7px; }
+      .auth-mark::before { inset: 1px; }
+      .auth-mark::after { inset: 8px; }
+      .auth-mark__core { top: 13px; left: 13px; width: 8px; height: 8px; }
+      .provider-stack { margin-top: 11px; }
+      .divider { margin-top: 13px; margin-bottom: 12px; }
+      .support-prompt { margin-top: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <main class="layout" aria-label="Roadly account access">
+      <section class="auth-panel" aria-labelledby="auth-title">
+        <header class="auth-top">
+          <a class="roadly-brand" href="/roadlydemo/" aria-label="Back to Roadly home" data-home-link>
+            <svg class="roadly-brand__mark" viewBox="0 0 125.83 100" aria-hidden="true" focusable="false"><path fill="#3D5289" fill-rule="evenodd" d="M41.69 99.89C41.89 99.83 42.82 99.78 43.97 99.77C47.00 99.76 46.86 99.91 46.94 96.39C46.99 94.33 47.03 93.79 47.23 92.78C47.49 91.52 47.89 89.40 48.05 88.46C48.10 88.15 48.30 87.38 48.48 86.75C48.67 86.13 48.93 85.21 49.06 84.72C49.19 84.24 49.39 83.64 49.49 83.39C49.60 83.15 49.87 82.42 50.10 81.77C50.32 81.11 50.64 80.28 50.81 79.91C50.98 79.55 51.24 78.87 51.39 78.40C51.82 77.08 54.23 72.34 55.53 70.23C55.79 69.81 56.11 69.27 56.25 69.03C56.39 68.79 56.65 68.41 56.85 68.18C57.04 67.95 57.40 67.46 57.65 67.09C57.89 66.73 58.38 66.07 58.74 65.62C59.10 65.16 59.54 64.47 59.75 64.02C60.05 63.38 60.27 63.06 60.90 62.42C61.98 61.31 62.02 61.32 62.93 62.82C64.59 65.53 69.57 73.91 70.18 75.02C70.45 75.52 71.26 76.91 71.97 78.11C72.67 79.31 73.52 80.77 73.84 81.34C74.17 81.92 74.60 82.67 74.81 83.00C75.01 83.34 75.88 84.81 76.73 86.28C77.58 87.74 78.78 89.79 79.39 90.84C80.01 91.88 80.80 93.27 81.15 93.92C81.50 94.58 81.95 95.34 82.14 95.63C82.34 95.92 82.66 96.45 82.86 96.82C83.57 98.13 84.43 99.49 84.67 99.72C84.92 99.95 84.92 99.95 92.61 99.98C101.03 100.01 100.64 100.03 100.86 99.46C101.04 99.00 99.68 93.62 98.99 92.07C98.80 91.65 98.53 91.01 98.39 90.65C98.24 90.28 98.01 89.75 97.87 89.46C97.55 88.77 97.55 88.28 97.87 88.07C98.17 87.87 101.48 87.92 101.92 88.13C102.23 88.27 102.38 88.50 103.44 90.36C104.47 92.18 104.69 92.61 105.09 93.67C105.28 94.15 105.57 94.90 105.75 95.35C106.09 96.22 106.57 97.83 106.74 98.67C106.87 99.32 107.14 99.78 107.46 99.91C107.92 100.08 119.34 100.03 119.94 99.85C120.33 99.73 120.63 99.71 121.16 99.76C122.26 99.87 124.51 99.83 125.01 99.71C126.16 99.42 126.10 98.57 124.73 95.98C124.45 95.45 124.01 94.58 123.75 94.05C123.50 93.52 123.15 92.89 122.99 92.65C122.82 92.41 122.48 91.85 122.23 91.41C121.97 90.97 121.51 90.28 121.21 89.87C120.90 89.47 120.31 88.66 119.90 88.07C118.03 85.44 114.37 81.67 111.44 79.36C109.27 77.63 108.38 76.97 107.39 76.33C106.16 75.53 105.98 75.31 105.98 74.57C105.98 74.02 105.78 73.68 104.90 72.74C104.58 72.40 103.94 71.61 103.47 70.99C103.00 70.36 102.23 69.38 101.76 68.80C101.28 68.23 100.54 67.31 100.12 66.76C99.69 66.21 99.15 65.53 98.92 65.24C98.68 64.95 98.13 64.25 97.69 63.68C97.25 63.10 96.45 62.09 95.90 61.43C93.25 58.20 92.69 57.42 92.69 56.99C92.69 56.53 92.62 56.57 94.59 55.65C98.66 53.74 102.47 51.17 104.65 48.84C108.88 44.36 110.92 40.77 112.09 35.75C114.60 25.03 110.47 14.50 101.10 7.74C99.34 6.47 96.15 4.62 94.71 4.04C94.41 3.92 93.77 3.66 93.30 3.47C90.03 2.15 85.91 1.08 82.48 0.67C82.01 0.61 80.94 0.47 80.10 0.36C78.08 0.10 72.03 0.05 42.05 0.05C19.47 0.05 19.47 0.05 19.21 0.31C18.95 0.57 18.95 0.57 18.92 4.54C18.88 9.61 18.83 9.45 20.37 9.60C24.02 9.97 26.56 11.84 27.46 14.82C27.57 15.17 27.59 19.24 27.59 37.62C27.59 59.49 27.59 60.00 27.77 60.20C28.08 60.54 28.35 60.44 29.53 59.60C30.14 59.15 30.98 58.58 31.40 58.33C31.81 58.07 32.55 57.61 33.05 57.29C35.19 55.94 35.70 55.65 38.18 54.36C40.42 53.19 42.27 52.31 44.78 51.22C46.42 50.50 46.91 50.24 47.07 49.99C47.24 49.73 47.24 49.01 47.22 31.46C47.19 13.20 47.19 13.20 47.43 12.96C47.67 12.72 47.67 12.72 59.66 12.75C72.92 12.79 71.67 12.74 74.41 13.39C80.57 14.84 84.59 19.72 84.78 25.97C84.87 29.04 84.24 31.30 82.48 34.19C80.76 37.01 77.53 39.75 73.46 41.84C72.62 42.27 71.59 42.73 71.16 42.88C70.07 43.25 68.24 44.17 68.20 44.37C68.18 44.49 68.27 44.54 68.54 44.59C69.09 44.68 69.52 44.83 69.52 44.93C69.52 45.24 68.94 45.59 67.76 45.97C67.08 46.19 66.01 46.55 65.38 46.78C64.76 47.00 63.82 47.34 63.30 47.52C60.56 48.45 57.55 49.59 56.65 50.03C55.73 50.48 55.28 50.49 54.74 50.08C54.20 49.67 53.18 49.84 51.61 50.62C51.09 50.88 50.62 51.09 50.57 51.09C50.43 51.09 48.93 51.69 48.46 51.93C48.23 52.05 47.74 52.25 47.36 52.39C46.36 52.75 42.69 54.55 41.31 55.37C40.66 55.75 39.77 56.25 39.33 56.47C38.90 56.70 38.43 56.96 38.29 57.06C38.15 57.15 37.27 57.63 36.34 58.13C35.14 58.76 34.33 59.27 33.54 59.88C32.93 60.36 32.13 60.92 31.77 61.14C31.40 61.36 30.73 61.81 30.27 62.13C29.82 62.46 29.08 62.96 28.63 63.24C28.18 63.52 27.69 63.91 27.53 64.10C27.25 64.45 26.36 65.14 25.31 65.81C25.00 66.01 24.25 66.57 23.65 67.05C23.05 67.52 22.22 68.15 21.82 68.43C21.41 68.72 20.64 69.37 20.11 69.88C19.57 70.39 18.92 70.96 18.66 71.15C18.40 71.34 17.61 72.10 16.90 72.85C16.20 73.60 14.98 74.88 14.20 75.69C13.41 76.50 12.43 77.57 12.02 78.06C11.61 78.56 10.87 79.45 10.37 80.04C9.87 80.63 9.25 81.38 8.99 81.70C8.42 82.42 5.83 86.30 5.70 86.65C5.65 86.79 5.45 87.14 5.25 87.44C5.06 87.74 4.57 88.61 4.16 89.36C3.44 90.68 3.15 91.26 2.21 93.26C1.98 93.75 1.62 94.48 1.42 94.87C0.83 96.03 0.13 98.02 0.04 98.81C-0.07 99.69 -0.01 99.71 2.40 99.73C3.51 99.74 4.63 99.74 4.89 99.73C5.15 99.72 5.56 99.77 5.79 99.84C6.35 100.02 41.14 100.07 41.69 99.89ZM95.06 84.17C94.80 84.07 94.56 83.81 93.75 82.72C92.83 81.47 91.96 80.42 90.77 79.08C89.88 78.09 89.77 77.81 90.14 77.55C90.47 77.32 92.41 77.34 92.93 77.58C93.58 77.87 96.77 81.08 98.41 83.08C98.73 83.47 98.75 83.88 98.46 84.09C98.25 84.24 95.43 84.30 95.06 84.17ZM86.18 74.18C85.83 74.02 84.83 73.19 83.69 72.11C83.11 71.57 83.04 71.24 83.42 70.98C83.86 70.69 84.50 70.97 86.34 72.25C88.15 73.50 88.43 73.85 87.92 74.21C87.62 74.42 86.66 74.40 86.18 74.18ZM33.64 74.03C33.10 73.64 33.61 72.87 36.40 69.94C38.64 67.59 38.53 67.66 39.89 67.68C41.33 67.69 41.69 67.83 41.69 68.35C41.69 68.76 41.67 68.79 40.26 70.48C39.77 71.07 39.01 72.01 38.58 72.56C37.28 74.23 37.50 74.12 35.54 74.15C34.12 74.17 33.82 74.15 33.64 74.03ZM93.35 71.03C91.29 69.96 91.16 69.82 91.74 69.23C91.90 69.06 92.02 68.84 92.02 68.70C92.02 68.44 92.41 68.00 92.63 68.00C93.04 68.00 96.26 69.42 96.64 69.77C96.90 70.01 96.93 70.31 96.71 70.49C96.26 70.85 96.01 71.13 96.01 71.29C96.01 71.39 95.94 71.56 95.86 71.68C95.59 72.07 95.17 71.97 93.35 71.03ZM43.57 64.49C42.88 64.35 42.72 63.94 43.19 63.47C44.19 62.47 47.94 59.74 48.72 59.44C49.67 59.08 50.71 59.34 50.71 59.94C50.71 60.27 50.55 60.44 49.25 61.54C48.83 61.89 47.97 62.64 47.34 63.20C46.71 63.76 46.07 64.28 45.92 64.37C45.60 64.54 44.16 64.61 43.57 64.49ZM62.60 60.28C62.54 60.22 62.49 59.93 62.49 59.64C62.49 59.16 62.46 59.07 62.20 58.85C61.82 58.50 61.82 58.14 62.23 57.72C63.34 56.57 66.92 53.67 68.95 52.29C69.70 51.78 70.52 51.19 70.75 51.00C71.20 50.62 75.56 47.73 77.11 46.78C77.61 46.47 78.36 46.00 78.77 45.73C80.06 44.88 82.37 43.44 82.72 43.26C82.90 43.16 83.23 42.97 83.45 42.82C84.02 42.42 84.52 42.48 84.52 42.95C84.52 43.29 82.25 45.24 80.48 46.42C79.96 46.76 79.37 47.19 79.18 47.36C78.98 47.53 78.47 47.90 78.04 48.19C77.61 48.48 76.79 49.06 76.21 49.48C75.64 49.91 74.82 50.48 74.40 50.75C73.99 51.03 73.09 51.71 72.41 52.27C71.73 52.84 70.58 53.78 69.85 54.37C69.12 54.95 68.43 55.53 68.33 55.65C68.22 55.77 67.67 56.27 67.09 56.77C66.52 57.27 65.43 58.29 64.67 59.04C63.24 60.44 62.94 60.62 62.60 60.28ZM54.13 56.78C53.21 56.39 53.84 55.68 56.27 54.41C56.53 54.28 56.96 54.03 57.22 53.86C58.05 53.34 58.88 53.39 58.88 53.97C58.88 54.33 58.63 54.53 55.72 56.57C55.31 56.85 54.54 56.96 54.13 56.78ZM65.86 40.66C66.33 40.45 67.61 39.08 68.91 37.42C69.42 36.76 70.10 35.93 70.42 35.57C71.86 33.93 73.51 30.98 73.98 29.18C74.35 27.75 74.23 24.66 73.74 23.19C73.19 21.58 72.91 21.13 71.62 19.87C69.36 17.67 68.86 17.43 66.52 17.43C64.05 17.44 62.96 17.92 62.96 19.04C62.96 19.97 61.54 20.83 61.09 20.17C59.92 18.44 58.75 19.10 57.52 22.17C56.72 24.19 56.56 25.58 56.87 28.02C57.19 30.48 57.45 31.17 58.93 33.43C59.25 33.92 59.72 34.69 59.98 35.13C60.24 35.56 60.76 36.27 61.14 36.69C61.53 37.12 62.17 37.87 62.57 38.37C63.91 40.03 64.80 40.82 65.34 40.83C65.42 40.83 65.65 40.75 65.86 40.66ZM66.29 31.88C66.26 31.85 65.81 31.78 65.30 31.72C63.91 31.55 63.32 31.34 62.18 30.57C61.07 29.83 60.73 29.47 59.48 27.69C59.09 27.14 59.13 26.57 59.68 25.04C60.29 23.31 60.60 22.78 61.57 21.78C62.50 20.81 62.80 20.64 64.05 20.32C67.10 19.56 70.25 21.61 70.89 24.78C70.98 25.22 71.16 25.91 71.29 26.30C71.60 27.24 71.55 27.83 71.10 28.84C70.46 30.24 69.80 30.88 68.34 31.50C67.63 31.80 66.43 32.02 66.29 31.88ZM94.97 25.64C94.78 25.54 94.57 25.46 94.48 25.46C94.04 25.44 93.88 24.81 94.24 24.47C95.33 23.48 96.29 23.39 96.58 24.27C96.92 25.30 95.91 26.16 94.97 25.64Z"/></svg>
+            <span class="roadly-brand__name">Roadly</span>
+          </a>
+
+          <div class="language-picker">
+            <button class="language-trigger" id="language-trigger" type="button" aria-label="Language: English" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-menu">
+              <svg class="language-trigger__globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0m.6-3h16.8M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18m1-18a17 17 0 0 1 0 18"/></g></svg>
+              <span id="current-language">English</span>
+              <svg class="language-trigger__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg>
+            </button>
+            <div class="language-menu" id="language-menu" hidden>
+              <p class="language-menu__label" data-i18n="languageLabel">Language</p>
+              <div class="language-grid" id="language-options" role="listbox" aria-label="Language">
+                <button class="language-option" type="button" role="option" data-locale="en" lang="en" aria-selected="true"><span class="language-option__name">English</span><span class="language-option__code">EN</span></button>
+                <button class="language-option" type="button" role="option" data-locale="es" lang="es" aria-selected="false"><span class="language-option__name">Español</span><span class="language-option__code">ES</span></button>
+                <button class="language-option" type="button" role="option" data-locale="de" lang="de" aria-selected="false"><span class="language-option__name">Deutsch</span><span class="language-option__code">DE</span></button>
+                <button class="language-option" type="button" role="option" data-locale="fr" lang="fr" aria-selected="false"><span class="language-option__name">Français</span><span class="language-option__code">FR</span></button>
+                <button class="language-option" type="button" role="option" data-locale="pt" lang="pt" aria-selected="false"><span class="language-option__name">Português</span><span class="language-option__code">PT</span></button>
+                <button class="language-option" type="button" role="option" data-locale="yo" lang="yo" aria-selected="false"><span class="language-option__name">Yorùbá</span><span class="language-option__code">YO</span></button>
+                <button class="language-option" type="button" role="option" data-locale="ha" lang="ha" aria-selected="false"><span class="language-option__name">Hausa</span><span class="language-option__code">HA</span></button>
+                <button class="language-option" type="button" role="option" data-locale="ar" lang="ar" aria-selected="false"><span class="language-option__name">العربية</span><span class="language-option__code">AR</span></button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="auth-main">
+          <div class="auth-content" id="auth-content" dir="ltr">
+            <h1 class="auth-title" id="auth-title" data-i18n="welcome">Welcome back</h1>
+            <p class="auth-subtitle sr-only" id="auth-subtitle" data-i18n="pageTitle">Sign in to your Roadly account</p>
+
+            <div class="role-step" id="role-step" hidden>
+              <p class="role-hint" data-i18n="roleHint">Choose how you'll use Roadly.</p>
+              <button class="role-card" type="button" data-role="client">
+                <span class="role-card__name" data-i18n="roleHire">Hire a driver</span><span class="role-card__sub" data-i18n="roleHireSub">Book a verified driver for your car, bike or fleet.</span>
+              </button>
+              <button class="role-card" type="button" data-role="driver">
+                <span class="role-card__name" data-i18n="roleDrive">Drive &amp; earn</span><span class="role-card__sub" data-i18n="roleDriveSub">Get steady work driving a client's vehicle.</span>
+              </button>
+              <button class="role-back" type="button" data-close-dialog data-i18n="roleBack">Back to Roadly</button>
+            </div>
+
+            <div class="role-chip" id="role-chip" hidden><span id="role-chip-name">Hire a driver</span><button type="button" id="role-change" data-i18n="change">Change</button></div>
+
+            <div class="auth-form-step" id="form-step">
+            <div class="provider-stack" aria-label="Other sign-in methods">
+              <button class="provider-button" type="button" data-provider="Google">
+                <svg viewBox="0 0 256 262" aria-hidden="true" focusable="false"><path fill="#4285f4" d="M255.878 133.451c0-10.734-.871-18.567-2.756-26.69H130.55v48.448h71.947c-1.45 12.04-9.283 30.172-26.69 42.356l-.244 1.622l38.755 30.023l2.685.268c24.659-22.774 38.875-56.282 38.875-96.027"/><path fill="#34a853" d="M130.55 261.1c35.248 0 64.839-11.605 86.453-31.622l-41.196-31.913c-11.024 7.688-25.82 13.055-45.257 13.055c-34.523 0-63.824-22.773-74.269-54.25l-1.531.13l-40.298 31.187l-.527 1.465C35.393 231.798 79.49 261.1 130.55 261.1"/><path fill="#fbbc05" d="M56.281 156.37c-2.756-8.123-4.351-16.827-4.351-25.82c0-8.994 1.595-17.697 4.206-25.82l-.073-1.73L15.26 71.312l-1.335.635C5.077 89.644 0 109.517 0 130.55s5.077 40.905 13.925 58.602z"/><path fill="#eb4335" d="M130.55 50.479c24.514 0 41.05 10.589 50.479 19.438l36.844-35.974C195.245 12.91 165.798 0 130.55 0C79.49 0 35.393 29.301 13.925 71.947l42.211 32.783c10.59-31.477 39.891-54.251 74.414-54.251"/></svg>
+                <span data-i18n="google">Sign in with Google</span>
+              </button>
+              <button class="provider-button" type="button" data-provider="Passkey">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1-4.069 0l-.301-.301l-6.558 6.558a2 2 0 0 1-1.239.578L5.172 21H4a1 1 0 0 1-.993-.883L3 20v-1.172a2 2 0 0 1 .467-1.284l.119-.13L4 17h2v-2h2v-2l2.144-2.144l-.301-.301a2.877 2.877 0 0 1 0-4.069l2.643-2.643a2.877 2.877 0 0 1 4.069 0M15 9h.01"/></svg>
+                <span data-i18n="passkey">Sign in with passkey</span>
+              </button>
+            </div>
+
+            <div class="provider-icons" aria-label="Single sign-on providers">
+              <button class="provider-icon" type="button" aria-label="Sign in with Microsoft" title="Microsoft" data-provider="Microsoft">
+                <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="#f1511b" d="M121.666 121.666H0V0h121.666z"/><path fill="#80cc28" d="M256 121.666H134.335V0H256z"/><path fill="#00adef" d="M121.663 256.002H0V134.336h121.663z"/><path fill="#fbbc09" d="M256 256.002H134.335V134.336H256z"/></svg>
+              </button>
+              <button class="provider-icon" type="button" aria-label="Sign in with GitHub" title="GitHub" data-provider="GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              </button>
+              <button class="provider-icon" type="button" aria-label="Sign in with Apple" title="Apple" data-provider="Apple">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04c-2.04.027-3.91 1.183-4.961 3.014c-2.117 3.675-.546 9.103 1.519 12.09c1.013 1.454 2.208 3.09 3.792 3.039c1.52-.065 2.09-.987 3.935-.987c1.831 0 2.35.987 3.96.948c1.637-.026 2.676-1.48 3.676-2.948c1.156-1.688 1.636-3.325 1.662-3.415c-.039-.013-3.182-1.221-3.22-4.857c-.026-3.04 2.48-4.494 2.597-4.559c-1.429-2.09-3.623-2.324-4.39-2.376c-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83c-1.207.052-2.662.805-3.532 1.818c-.78.896-1.454 2.338-1.273 3.714c1.338.104 2.715-.688 3.559-1.701"/></svg>
+              </button>
+            </div>
+            <button class="sso-caption" type="button" data-provider="SSO" data-i18n="sso">Continue with SSO</button>
+
+            <div class="divider" aria-hidden="true"><span data-i18n="or">or</span></div>
+
+            <form class="credential-form" id="sign-in-form" novalidate>
+              <div class="field" data-signup-only hidden>
+                <div class="field__head"><label class="field__label" for="full-name" data-i18n="name">Full name</label></div>
+                <input class="text-input" id="full-name" name="name" type="text" autocomplete="name" placeholder="Your name" data-i18n-placeholder="namePlaceholder">
+              </div>
+              <div class="field">
+                <div class="field__head"><label class="field__label" for="email" data-i18n="email">Email</label></div>
+                <input class="text-input" id="email" name="email" type="email" autocomplete="username" inputmode="email" placeholder="you@email.com" required aria-describedby="form-status" data-i18n-placeholder="emailPlaceholder">
+              </div>
+              <div class="field">
+                <div class="field__head">
+                  <label class="field__label" for="password" data-i18n="password">Password</label>
+                  <button class="field__link" id="forgot-password" type="button" data-i18n="forgot">Forgot your password?</button>
+                </div>
+                <div class="password-wrap">
+                  <input class="text-input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required aria-describedby="form-status" data-i18n-placeholder="passwordPlaceholder">
+                  <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password" title="Show password">
+                    <svg class="password-toggle__show" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0"/><path d="M21 12q-3.6 6-9 6t-9-6q3.6-6 9-6t9 6"/></g></svg><svg class="password-toggle__hide" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10.585 10.587a2 2 0 0 0 2.829 2.828"/><path d="M16.681 16.673A8.7 8.7 0 0 1 12 18q-5.4 0-9-6q1.908-3.18 4.32-4.674m2.86-1.146A9 9 0 0 1 12 6q5.4 0 9 6q-1 1.665-2.138 2.87M3 3l18 18"/></g></svg>
+                  </button>
+                </div>
+                <p class="field__hint" id="password-hint" data-signup-only hidden data-i18n="passwordHint">At least 8 characters</p>
+              </div>
+              <button class="submit-button" id="submit-button" type="submit" disabled data-i18n="submit">Sign in</button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+            </form>
+
+            <p class="account-prompt"><span data-i18n="noAccount">New to Roadly?</span> <button type="button" data-mode-switch data-i18n="create">Create an account</button></p>
+            <p class="support-prompt"><span data-i18n="helpPrompt">Need help with your Roadly account?</span> <button type="button" data-demo-message="support" data-i18n="help">Get help</button></p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="auth-footer">
+          <span>© 2026 Roadly Mobility</span>
+          <span class="auth-footer__note">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.46 20.846A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3a12 12 0 0 1-.09 7.06M15 19l2 2l4-4"/></svg>
+            <span data-i18n="footerNote">Roadly account access</span>
+          </span>
+        </footer>
+      </section>
+
+      <aside class="brand-panel" aria-label="About Roadly">
+        <img class="brand-panel__car" src="/roadlydemo/assets/img/driver-topdown.webp" alt="" aria-hidden="true">
+
+        <section class="brand-panel__info" aria-labelledby="panel-title">
+          <h2 id="panel-title" data-i18n="panelTitle">Your vehicle. A trusted driver.</h2>
+          <p data-i18n="panelBody">Sign in to find, book and manage verified drivers — or register to start driving and earning.</p>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <dialog class="modal" id="reset-dialog" aria-labelledby="reset-title">
+    <div class="modal__head">
+      <h2 id="reset-title" data-i18n="resetTitle">Reset your password</h2>
+      <button class="modal__close" id="close-reset" type="button" aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <p data-i18n="resetBody">Enter the email on your Roadly account. We’ll show a preview confirmation; password recovery is not connected here.</p>
+    <form id="reset-form" novalidate>
+      <label class="field__label" for="reset-email" data-i18n="email">Email</label>
+      <input class="text-input" id="reset-email" name="reset-email" type="email" autocomplete="email" inputmode="email" required placeholder="you@email.com" data-i18n-placeholder="emailPlaceholder">
+      <button class="submit-button modal__submit" type="submit" data-i18n="resetSubmit">Continue</button>
+      <p class="modal__status" id="reset-status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const copy = {
+        en: {
+          languageLabel: "Language", welcome: "Welcome back", pageTitle: "Sign in to your Roadly account",
+          roleTitle: "Welcome to Roadly", roleHint: "Choose how you’ll use Roadly.",
+          roleHire: "Hire a driver", roleHireSub: "Book a verified driver for your car, bike or fleet.",
+          roleDrive: "Drive & earn", roleDriveSub: "Get steady work driving a client’s vehicle.",
+          roleBack: "Back to Roadly", change: "Change",
+          google: "Sign in with Google", passkey: "Sign in with passkey", sso: "Continue with SSO", or: "or",
+          email: "Email", emailPlaceholder: "you@email.com", password: "Password", passwordPlaceholder: "Your password",
+          forgot: "Forgot your password?", submit: "Sign in", noAccount: "New to Roadly?", create: "Create an account",
+          helpPrompt: "Need help with your Roadly account?", help: "Get help", footerNote: "Roadly account access",
+          panelEyebrow: "Driver as a Service · Nigeria", panelTitle: "Your vehicle. A trusted driver.",
+          panelBody: "Sign in to find, book and manage verified drivers — or register to start driving and earning.",
+          tagOne: "Verified drivers", tagTwo: "Clear pricing", tagThree: "Built-in safety",
+          resetTitle: "Reset your password", resetBody: "Enter the email on your Roadly account. We’ll show a preview confirmation; password recovery is not connected here.", resetSubmit: "Continue",
+          showPassword: "Show password", hidePassword: "Hide password", closeDialog: "Close dialog",
+          previewSignIn: "This is a design preview. Roadly account sign-in is not connected.",
+          previewProvider: "{provider} sign-in is not connected in this preview.",
+          previewSignup: "Account creation is not connected in this preview.", previewSupport: "Roadly account support is not connected in this preview.",
+          previewReset: "Preview only — password recovery is not connected.",
+          createTitle: "Create your account", signUpPageTitle: "Create your Roadly account", googleUp: "Sign up with Google", passkeyUp: "Sign up with passkey", name: "Full name", namePlaceholder: "Your name", newPasswordPlaceholder: "Create a password", passwordHint: "At least 8 characters", createSubmit: "Create account", haveAccount: "Already have an account?", signInLink: "Sign in", panelBodyUp: "Create an account to hire verified drivers and keep every booking detail in one place."
+        },
+        es: {
+          languageLabel: "Idioma", welcome: "Te damos la bienvenida", pageTitle: "Inicia sesión en tu cuenta de Roadly",
+          roleTitle: "Bienvenido a Roadly", roleHint: "Elige cómo usarás Roadly.",
+          roleHire: "Contratar un conductor", roleHireSub: "Reserva un conductor verificado para tu auto, moto o flota.",
+          roleDrive: "Conducir y ganar", roleDriveSub: "Consigue trabajo estable conduciendo el vehículo de un cliente.",
+          roleBack: "Volver a Roadly", change: "Cambiar",
+          google: "Continuar con Google", passkey: "Iniciar sesión con clave de acceso", sso: "Otras formas de iniciar sesión", or: "o",
+          email: "Correo electrónico", emailPlaceholder: "tu@correo.com", password: "Contraseña", passwordPlaceholder: "Tu contraseña",
+          forgot: "¿Olvidaste tu contraseña?", submit: "Iniciar sesión", noAccount: "¿Nuevo en Roadly?", create: "Crear una cuenta",
+          helpPrompt: "¿Necesitas ayuda con tu cuenta Roadly?", help: "Obtener ayuda", footerNote: "Acceso a la cuenta Roadly",
+          panelEyebrow: "Conductor bajo demanda · Nigeria", panelTitle: "Tu vehículo. Un conductor de confianza.",
+          panelBody: "Inicia sesión para encontrar, reservar y gestionar conductores verificados, o regístrate para empezar a conducir y ganar.",
+          tagOne: "Conductores verificados", tagTwo: "Precios claros", tagThree: "Seguridad integrada",
+          resetTitle: "Restablecer contraseña", resetBody: "Introduce el correo de tu cuenta Roadly. Verás una confirmación de prueba; la recuperación no está conectada.", resetSubmit: "Continuar",
+          showPassword: "Mostrar contraseña", hidePassword: "Ocultar contraseña", closeDialog: "Cerrar ventana",
+          previewSignIn: "Esta es una vista de diseño. El inicio de sesión de Roadly no está conectado.",
+          previewProvider: "El acceso con {provider} no está conectado en esta vista previa.", previewSignup: "La creación de cuentas no está conectada en esta vista previa.",
+          previewSupport: "El soporte de la cuenta Roadly no está conectado en esta vista previa.", previewReset: "Solo vista previa: la recuperación de contraseña no está conectada.",
+          createTitle: "Crea tu cuenta", signUpPageTitle: "Crea tu cuenta de Roadly", googleUp: "Registrarse con Google", passkeyUp: "Registrarse con clave de acceso", name: "Nombre completo", namePlaceholder: "Tu nombre", newPasswordPlaceholder: "Crea una contraseña", passwordHint: "Al menos 8 caracteres", createSubmit: "Crear cuenta", haveAccount: "¿Ya tienes una cuenta?", signInLink: "Iniciar sesión", panelBodyUp: "Crea una cuenta para contratar conductores verificados y tener cada detalle de tu reserva en un solo lugar."
+        },
+        fr: {
+          languageLabel: "Langue", welcome: "Bon retour", pageTitle: "Connectez-vous à votre compte Roadly",
+          roleTitle: "Bienvenue chez Roadly", roleHint: "Choisissez comment vous utiliserez Roadly.",
+          roleHire: "Engager un conducteur", roleHireSub: "Réservez un conducteur vérifié pour votre voiture, moto ou flotte.",
+          roleDrive: "Conduire et gagner", roleDriveSub: "Trouvez un travail régulier en conduisant le véhicule d'un client.",
+          roleBack: "Retour à Roadly", change: "Changer",
+          google: "Continuer avec Google", passkey: "Se connecter avec une clé d'accès", sso: "Autres options de connexion", or: "ou",
+          email: "E-mail", emailPlaceholder: "vous@exemple.com", password: "Mot de passe", passwordPlaceholder: "Votre mot de passe",
+          forgot: "Mot de passe oublié ?", submit: "Se connecter", noAccount: "Nouveau chez Roadly ?", create: "Créer un compte",
+          helpPrompt: "Besoin d'aide avec votre compte Roadly ?", help: "Obtenir de l'aide", footerNote: "Accès au compte Roadly",
+          panelEyebrow: "Conducteur à la demande · Nigeria", panelTitle: "Votre véhicule. Un conducteur de confiance.",
+          panelBody: "Connectez-vous pour trouver, réserver et gérer des conducteurs vérifiés, ou inscrivez-vous pour commencer à conduire et gagner.",
+          tagOne: "Conducteurs vérifiés", tagTwo: "Prix clairs", tagThree: "Sécurité intégrée",
+          resetTitle: "Réinitialiser le mot de passe", resetBody: "Saisissez l'adresse e-mail de votre compte Roadly. Une confirmation de démonstration s'affichera ; la récupération n'est pas connectée.", resetSubmit: "Continuer",
+          showPassword: "Afficher le mot de passe", hidePassword: "Masquer le mot de passe", closeDialog: "Fermer la fenêtre",
+          previewSignIn: "Ceci est un aperçu. La connexion au compte Roadly n'est pas connectée.",
+          previewProvider: "La connexion {provider} n'est pas connectée dans cet aperçu.", previewSignup: "La création de compte n'est pas connectée dans cet aperçu.",
+          previewSupport: "L'assistance du compte Roadly n'est pas connectée dans cet aperçu.", previewReset: "Aperçu uniquement : la récupération du mot de passe n'est pas connectée.",
+          createTitle: "Créez votre compte", signUpPageTitle: "Créez votre compte Roadly", googleUp: "S'inscrire avec Google", passkeyUp: "S'inscrire avec une clé d'accès", name: "Nom complet", namePlaceholder: "Votre nom", newPasswordPlaceholder: "Créez un mot de passe", passwordHint: "Au moins 8 caractères", createSubmit: "Créer un compte", haveAccount: "Vous avez déjà un compte ?", signInLink: "Se connecter", panelBodyUp: "Créez un compte pour engager des conducteurs vérifiés et garder chaque détail de réservation au même endroit."
+        },
+        de: {
+          languageLabel: "Sprache", welcome: "Willkommen zurück", pageTitle: "Bei deinem Roadly-Konto anmelden",
+          roleTitle: "Willkommen bei Roadly", roleHint: "Wähle aus, wie du Roadly nutzen möchtest.",
+          roleHire: "Fahrer buchen", roleHireSub: "Buche einen geprüften Fahrer für dein Auto, Motorrad oder deine Flotte.",
+          roleDrive: "Fahren & verdienen", roleDriveSub: "Erhalte feste Arbeit, indem du ein Kundenfahrzeug fährst.",
+          roleBack: "Zurück zu Roadly", change: "Ändern",
+          google: "Mit Google anmelden", passkey: "Mit Passkey anmelden", sso: "Weitere Anmeldeoptionen", or: "oder",
+          email: "E-Mail", emailPlaceholder: "du@beispiel.com", password: "Passwort", passwordPlaceholder: "Dein Passwort",
+          forgot: "Passwort vergessen?", submit: "Anmelden", noAccount: "Neu bei Roadly?", create: "Konto erstellen",
+          helpPrompt: "Brauchst du Hilfe mit deinem Roadly-Konto?", help: "Hilfe erhalten", footerNote: "Roadly-Kontozugang",
+          panelEyebrow: "Fahrer auf Abruf · Nigeria", panelTitle: "Dein Fahrzeug. Ein vertrauenswürdiger Fahrer.",
+          panelBody: "Melde dich an, um geprüfte Fahrer zu finden, zu buchen und zu verwalten – oder registriere dich, um mit dem Fahren und Verdienen zu starten.",
+          tagOne: "Geprüfte Fahrer", tagTwo: "Klare Preise", tagThree: "Integrierte Sicherheit",
+          resetTitle: "Passwort zurücksetzen", resetBody: "Gib die E-Mail-Adresse deines Roadly-Kontos ein. Die Bestätigung ist nur eine Vorschau; die Wiederherstellung ist nicht angebunden.", resetSubmit: "Weiter",
+          showPassword: "Passwort anzeigen", hidePassword: "Passwort ausblenden", closeDialog: "Dialog schließen",
+          previewSignIn: "Dies ist eine Designvorschau. Die Roadly-Anmeldung ist nicht verbunden.",
+          previewProvider: "Die Anmeldung mit {provider} ist in dieser Vorschau nicht verbunden.", previewSignup: "Die Kontoerstellung ist in dieser Vorschau nicht verbunden.",
+          previewSupport: "Der Roadly-Kontosupport ist in dieser Vorschau nicht verbunden.", previewReset: "Nur Vorschau — die Passwortwiederherstellung ist nicht verbunden.",
+          createTitle: "Erstelle dein Konto", signUpPageTitle: "Erstelle dein Roadly-Konto", googleUp: "Mit Google registrieren", passkeyUp: "Mit Passkey registrieren", name: "Vollständiger Name", namePlaceholder: "Dein Name", newPasswordPlaceholder: "Passwort festlegen", passwordHint: "Mindestens 8 Zeichen", createSubmit: "Konto erstellen", haveAccount: "Du hast bereits ein Konto?", signInLink: "Anmelden", panelBodyUp: "Erstelle ein Konto, um geprüfte Fahrer zu buchen und alle Buchungsdetails an einem Ort zu haben."
+        },
+        pt: {
+          languageLabel: "Idioma", welcome: "Bem-vindo de volta", pageTitle: "Entre na sua conta Roadly",
+          roleTitle: "Bem-vindo à Roadly", roleHint: "Escolha como você usará a Roadly.",
+          roleHire: "Contratar motorista", roleHireSub: "Reserve um motorista verificado para seu carro, moto ou frota.",
+          roleDrive: "Dirigir e ganhar", roleDriveSub: "Trabalhe com frequência dirigindo o veículo do cliente.",
+          roleBack: "Voltar à Roadly", change: "Alterar",
+          google: "Continuar com Google", passkey: "Entrar com chave de acesso", sso: "Outras formas de entrar", or: "ou",
+          email: "E-mail", emailPlaceholder: "voce@email.com", password: "Senha", passwordPlaceholder: "Sua senha",
+          forgot: "Esqueceu sua senha?", submit: "Entrar", noAccount: "Novo na Roadly?", create: "Criar uma conta",
+          helpPrompt: "Precisa de ajuda com sua conta Roadly?", help: "Fale com o suporte", footerNote: "Acesso à conta Roadly",
+          panelEyebrow: "Motorista sob demanda · Nigéria", panelTitle: "Seu veículo. Um motorista de confiança.",
+          panelBody: "Entre para encontrar, reservar e gerenciar motoristas verificados — ou cadastre-se para começar a dirigir e ganhar.",
+          tagOne: "Motoristas verificados", tagTwo: "Preços claros", tagThree: "Segurança integrada",
+          resetTitle: "Redefinir sua senha", resetBody: "Digite o e-mail da sua conta Roadly. Você verá uma confirmação de demonstração; a recuperação não está conectada.", resetSubmit: "Continuar",
+          showPassword: "Mostrar senha", hidePassword: "Ocultar senha", closeDialog: "Fechar janela",
+          previewSignIn: "Esta é uma prévia de design. O acesso à conta Roadly não está conectado.",
+          previewProvider: "O acesso com {provider} não está conectado nesta prévia.", previewSignup: "A criação de contas não está conectada nesta prévia.",
+          previewSupport: "O suporte da conta Roadly não está conectado nesta prévia.", previewReset: "Somente prévia — a recuperação de senha não está conectada.",
+          createTitle: "Crie sua conta", signUpPageTitle: "Crie sua conta Roadly", googleUp: "Cadastrar com Google", passkeyUp: "Cadastrar com chave de acesso", name: "Nome completo", namePlaceholder: "Seu nome", newPasswordPlaceholder: "Crie uma senha", passwordHint: "Pelo menos 8 caracteres", createSubmit: "Criar conta", haveAccount: "Já tem uma conta?", signInLink: "Entrar", panelBodyUp: "Crie uma conta para contratar motoristas verificados e manter cada detalhe da reserva em um só lugar."
+        },
+        yo: {
+          languageLabel: "Èdè", welcome: "Ẹ kú àbọ̀", pageTitle: "Wọlé sí àkọọ́lẹ̀ Roadly rẹ",
+          roleTitle: "Ẹ kú àbọ̀ sí Roadly", roleHint: "Yan bí o ṣe fẹ́ lo Roadly.",
+          roleHire: "Gba awakọ̀ síṣẹ́", roleHireSub: "Gba awakọ̀ tí a ti ṣàyẹ̀wò fún mọ́tò, alùpùpù tàbí àwọn ọkọ̀ ilé-iṣẹ́ rẹ.",
+          roleDrive: "Wakọ̀ kí o sì jèrè", roleDriveSub: "Rí iṣẹ́ déédé láti wa ọkọ̀ oníbàárà.",
+          roleBack: "Padà sí Roadly", change: "Yí padà",
+          google: "Tẹ̀síwájú pẹ̀lú Google", passkey: "Wọlé pẹ̀lú passkey", sso: "Àwọn ọ̀nà mìíràn láti wọlé", or: "tàbí",
+          email: "Íméèlì", emailPlaceholder: "iwọ@email.com", password: "Ọ̀rọ̀ aṣínà", passwordPlaceholder: "Ọ̀rọ̀ aṣínà rẹ",
+          forgot: "O gbàgbé ọ̀rọ̀ aṣínà rẹ?", submit: "Wọlé", noAccount: "Ṣé o ṣẹ̀ẹ̀ darapọ̀ mọ́ Roadly?", create: "Ṣẹ̀dá àkọọ́lẹ̀",
+          helpPrompt: "Ṣé o nílò ìrànlọ́wọ́ pẹ̀lú àkọọ́lẹ̀ Roadly rẹ?", help: "Gba ìrànlọ́wọ́", footerNote: "Wíwọlé sí àkọọ́lẹ̀ Roadly",
+          panelEyebrow: "Awakọ̀ gẹ́gẹ́ bí iṣẹ́ · Nàìjíríà", panelTitle: "Ọkọ̀ rẹ. Awakọ̀ tí o lè gbẹ́kẹ̀lé.",
+          panelBody: "Wọlé láti wá, gbà àti ṣàkóso àwọn awakọ̀ tí a ti ṣàyẹ̀wò, tàbí forúkọsílẹ̀ láti bẹ̀rẹ̀ sí í wakọ̀ kí o sì jèrè.",
+          tagOne: "Àwọn awakọ̀ tí a ti ṣàyẹ̀wò", tagTwo: "Iye owó tó ṣe kedere", tagThree: "Ààbò nínú gbogbo iṣẹ́",
+          resetTitle: "Tun ọ̀rọ̀ aṣínà ṣe", resetBody: "Tẹ íméèlì àkọọ́lẹ̀ Roadly rẹ sí. Ìmúdájú àpẹẹrẹ yóò hàn; a kò so ìmúpadàbọ̀sípò pọ̀ mọ́ iṣẹ́ gidi.", resetSubmit: "Tẹ̀síwájú",
+          showPassword: "Fi ọ̀rọ̀ aṣínà hàn", hidePassword: "Fi ọ̀rọ̀ aṣínà pamọ́", closeDialog: "Pa fèrèsé yìí",
+          previewSignIn: "Àwòrán àpẹẹrẹ ni èyí. A kò so wíwọlé sí àkọọ́lẹ̀ Roadly pọ̀ mọ́ iṣẹ́ gidi.",
+          previewProvider: "A kò so wíwọlé {provider} pọ̀ mọ́ iṣẹ́ gidi nínú àpẹẹrẹ yìí.", previewSignup: "A kò so ṣíṣẹ̀dá àkọọ́lẹ̀ pọ̀ mọ́ iṣẹ́ gidi nínú àpẹẹrẹ yìí.",
+          previewSupport: "A kò so ìrànlọ́wọ́ àkọọ́lẹ̀ Roadly pọ̀ mọ́ iṣẹ́ gidi nínú àpẹẹrẹ yìí.", previewReset: "Àpẹẹrẹ nìkan — a kò so ìmúpadàbọ̀sípò ọ̀rọ̀ aṣínà pọ̀ mọ́ iṣẹ́ gidi.",
+          createTitle: "Ṣẹ̀dá àkọọ́lẹ̀ rẹ", signUpPageTitle: "Ṣẹ̀dá àkọọ́lẹ̀ Roadly rẹ", googleUp: "Forúkọsílẹ̀ pẹ̀lú Google", passkeyUp: "Forúkọsílẹ̀ pẹ̀lú passkey", name: "Orúkọ kíkún", namePlaceholder: "Orúkọ rẹ", newPasswordPlaceholder: "Ṣẹ̀dá ọ̀rọ̀ aṣínà", passwordHint: "Ó kéré tán àmì mẹ́jọ (8)", createSubmit: "Ṣẹ̀dá àkọọ́lẹ̀", haveAccount: "Ṣé o ti ní àkọọ́lẹ̀ tẹ́lẹ̀?", signInLink: "Wọlé", panelBodyUp: "Ṣẹ̀dá àkọọ́lẹ̀ láti gba àwọn awakọ̀ tí a ti ṣàyẹ̀wò, kí o sì tọ́jú gbogbo àlàyé iṣẹ́ rẹ sí ibì kan."
+        },
+        ha: {
+          languageLabel: "Harshe", welcome: "Barka da dawowa", pageTitle: "Shiga cikin asusunka na Roadly",
+          roleTitle: "Barka da zuwa Roadly", roleHint: "Zaɓi yadda za ka yi amfani da Roadly.",
+          roleHire: "Ɗauki direba aiki", roleHireSub: "Yi odar direban da aka tantance don motarka, babur ɗinka ko rukunin motocinka.",
+          roleDrive: "Yi tuƙi ka samu kuɗi", roleDriveSub: "Samu aiki na dindindin wajen tuƙa motar abokin ciniki.",
+          roleBack: "Komawa Roadly", change: "Canza",
+          google: "Ci gaba da Google", passkey: "Shiga da passkey", sso: "Sauran hanyoyin shiga", or: "ko",
+          email: "Imel", emailPlaceholder: "kai@email.com", password: "Kalmar sirri", passwordPlaceholder: "Kalmar sirrinka",
+          forgot: "Ka manta kalmar sirrinka?", submit: "Shiga", noAccount: "Sabo ga Roadly?", create: "Ƙirƙiri asusu",
+          helpPrompt: "Kana buƙatar taimako da asusunka na Roadly?", help: "Samu taimako", footerNote: "Shiga asusun Roadly",
+          panelEyebrow: "Direba a matsayin sabis · Najeriya", panelTitle: "Motarka. Direban da za ka amince da shi.",
+          panelBody: "Shiga don nemo, yin oda da sarrafa direbobin da aka tantance — ko yi rajista don fara tuƙi da samun kuɗi.",
+          tagOne: "Direbobin da aka tantance", tagTwo: "Farashi a fili", tagThree: "Tsaro a cikin kowane aiki",
+          resetTitle: "Sake saita kalmar sirri", resetBody: "Shigar da imel ɗin asusunka na Roadly. Za a nuna saƙon gwaji; ba a haɗa dawo da kalmar sirri da sabis ba.", resetSubmit: "Ci gaba",
+          showPassword: "Nuna kalmar sirri", hidePassword: "Ɓoye kalmar sirri", closeDialog: "Rufe taga",
+          previewSignIn: "Wannan samfoti ne kawai. Ba a haɗa shiga asusun Roadly da sabis ba.",
+          previewProvider: "Ba a haɗa shiga ta {provider} da wannan samfoti ba.", previewSignup: "Ba a haɗa ƙirƙirar asusu da wannan samfoti ba.",
+          previewSupport: "Ba a haɗa tallafin asusun Roadly da wannan samfoti ba.", previewReset: "Samfoti kawai — ba a haɗa dawo da kalmar sirri ba.",
+          createTitle: "Ƙirƙiri asusunka", signUpPageTitle: "Ƙirƙiri asusunka na Roadly", googleUp: "Yi rajista da Google", passkeyUp: "Yi rajista da passkey", name: "Cikakken suna", namePlaceholder: "Sunanka", newPasswordPlaceholder: "Ƙirƙiri kalmar sirri", passwordHint: "Aƙalla haruffa 8", createSubmit: "Ƙirƙiri asusu", haveAccount: "Kana da asusu tuni?", signInLink: "Shiga", panelBodyUp: "Ƙirƙiri asusu don ɗaukar direbobin da aka tantance da adana duk bayanan odarka a wuri ɗaya."
+        },
+        ar: {
+          languageLabel: "اللغة", welcome: "مرحبًا بعودتك", pageTitle: "سجّل الدخول إلى حسابك في Roadly",
+          roleTitle: "مرحبًا بك في Roadly", roleHint: "اختر كيف ستستخدم Roadly.",
+          roleHire: "استئجار سائق", roleHireSub: "احجز سائقًا موثوقًا لسيارتك أو دراجتك النارية أو أسطولك.",
+          roleDrive: "قُد واكسب", roleDriveSub: "احصل على عمل ثابت من خلال قيادة مركبات العملاء.",
+          roleBack: "العودة إلى Roadly", change: "تغيير",
+          google: "المتابعة باستخدام Google", passkey: "تسجيل الدخول بمفتاح مرور", sso: "خيارات أخرى لتسجيل الدخول", or: "أو",
+          email: "البريد الإلكتروني", emailPlaceholder: "name@email.com", password: "كلمة المرور", passwordPlaceholder: "كلمة المرور",
+          forgot: "هل نسيت كلمة المرور؟", submit: "تسجيل الدخول", noAccount: "جديد في Roadly؟", create: "إنشاء حساب",
+          helpPrompt: "هل تحتاج إلى مساعدة في حسابك في Roadly؟", help: "احصل على الدعم", footerNote: "الوصول إلى حساب Roadly",
+          panelEyebrow: "سائق عند الطلب · نيجيريا", panelTitle: "مركبتك. سائق موثوق.",
+          panelBody: "سجّل الدخول للبحث عن سائقين موثوقين وحجزهم وإدارتهم — أو أنشئ حسابًا لتبدأ القيادة والكسب.",
+          tagOne: "سائقون موثوقون", tagTwo: "أسعار واضحة", tagThree: "سلامة مدمجة",
+          resetTitle: "إعادة تعيين كلمة المرور", resetBody: "أدخل البريد الإلكتروني لحسابك في Roadly. ستظهر رسالة تأكيد تجريبية؛ استعادة كلمة المرور غير متصلة هنا.", resetSubmit: "متابعة",
+          showPassword: "إظهار كلمة المرور", hidePassword: "إخفاء كلمة المرور", closeDialog: "إغلاق النافذة",
+          previewSignIn: "هذه معاينة للتصميم. تسجيل الدخول إلى حساب Roadly غير متصل.",
+          previewProvider: "تسجيل الدخول عبر {provider} غير متصل في هذه المعاينة.", previewSignup: "إنشاء الحساب غير متصل في هذه المعاينة.",
+          previewSupport: "دعم حساب Roadly غير متصل في هذه المعاينة.", previewReset: "للمعاينة فقط — استعادة كلمة المرور غير متصلة.",
+          createTitle: "أنشئ حسابك", signUpPageTitle: "أنشئ حسابك في Roadly", googleUp: "التسجيل باستخدام Google", passkeyUp: "التسجيل بمفتاح مرور", name: "الاسم الكامل", namePlaceholder: "اسمك", newPasswordPlaceholder: "أنشئ كلمة مرور", passwordHint: "8 أحرف على الأقل", createSubmit: "إنشاء حساب", haveAccount: "لديك حساب بالفعل؟", signInLink: "تسجيل الدخول", panelBodyUp: "أنشئ حسابًا لاستئجار سائقين موثوقين والاحتفاظ بكل تفاصيل حجزك في مكان واحد."
+        }
+      };
+
+      const languageNames = { en: "English", es: "Español", fr: "Français", de: "Deutsch", pt: "Português", yo: "Yorùbá", ha: "Hausa", ar: "العربية" };
+      const localeCodes = Object.keys(copy);
+      const languageTrigger = document.getElementById("language-trigger");
+      const languageMenu = document.getElementById("language-menu");
+      const languageOptions = [...document.querySelectorAll(".language-option")];
+      const currentLanguage = document.getElementById("current-language");
+      const authContent = document.getElementById("auth-content");
+      const panelInfo = document.querySelector(".brand-panel__info");
+      const toast = document.getElementById("toast");
+      const email = document.getElementById("email");
+      const password = document.getElementById("password");
+      const submit = document.getElementById("submit-button");
+      const signInForm = document.getElementById("sign-in-form");
+      const formStatus = document.getElementById("form-status");
+      const passwordToggle = document.getElementById("password-toggle");
+      const resetDialog = document.getElementById("reset-dialog");
+      const resetForm = document.getElementById("reset-form");
+      const resetEmail = document.getElementById("reset-email");
+      const resetStatus = document.getElementById("reset-status");
+      let activeLocale = "en";
+      let mode = "sign-in";
+      // Registering starts with a role choice; signing in goes straight to the form.
+      let step = "form";
+      let role = null;
+      const roleStep = document.getElementById("role-step");
+      const formStep = document.getElementById("form-step");
+      const roleChip = document.getElementById("role-chip");
+      const roleChipName = document.getElementById("role-chip-name");
+      const isEmbedded = window.parent !== window;
+      const fullName = document.getElementById("full-name");
+      const forgotPassword = document.getElementById("forgot-password");
+      const signUpKeys = {
+        welcome: "createTitle", pageTitle: "signUpPageTitle", google: "googleUp", passkey: "passkeyUp",
+        passwordPlaceholder: "newPasswordPlaceholder", submit: "createSubmit", noAccount: "haveAccount",
+        create: "signInLink", panelBody: "panelBodyUp"
+      };
+
+      function keyFor(key) {
+        return mode === "sign-up" && signUpKeys[key] ? signUpKeys[key] : key;
+      }
+
+      function notifyParent(type, detail = {}) {
+        if (isEmbedded) window.parent.postMessage({ source: "roadly-auth", type, ...detail }, "*");
+      }
+      let toastTimer = 0;
+
+      function getSavedLocale() {
+        try {
+          const saved = localStorage.getItem("roadly-sign-in-language");
+          return localeCodes.includes(saved) ? saved : "en";
+        } catch (_) { return "en"; }
+      }
+
+      function translate(locale) {
+        const strings = copy[locale] || copy.en;
+        activeLocale = locale;
+        document.documentElement.lang = locale;
+        authContent.dir = locale === "ar" ? "rtl" : "ltr";
+        panelInfo.dir = locale === "ar" ? "rtl" : "ltr";
+        currentLanguage.textContent = languageNames[locale];
+        languageTrigger.setAttribute("aria-label", `${strings.languageLabel}: ${languageNames[locale]}`);
+        document.getElementById("language-options").setAttribute("aria-label", strings.languageLabel);
+
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const key = keyFor(element.dataset.i18n);
+          if (strings[key] !== undefined) element.textContent = strings[key];
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+          const key = keyFor(element.dataset.i18nPlaceholder);
+          if (strings[key] !== undefined) element.placeholder = strings[key];
+        });
+        document.getElementById("auth-title").textContent = strings[step === "role" ? "roleTitle" : keyFor("welcome")];
+        document.getElementById("auth-subtitle").textContent = strings[step === "role" ? "roleHint" : keyFor("pageTitle")];
+        if (role) roleChipName.textContent = strings[role === "client" ? "roleHire" : "roleDrive"];
+
+        passwordToggle.setAttribute("aria-label", password.type === "password" ? strings.showPassword : strings.hidePassword);
+        passwordToggle.title = passwordToggle.getAttribute("aria-label");
+        document.getElementById("close-reset").setAttribute("aria-label", strings.closeDialog);
+
+        languageOptions.forEach((option) => {
+          const selected = option.dataset.locale === locale;
+          option.setAttribute("aria-selected", String(selected));
+          if (selected) option.setAttribute("tabindex", "0");
+          else option.setAttribute("tabindex", "-1");
+        });
+        document.querySelectorAll("[data-provider]").forEach((button) => {
+          button.dataset.message = strings.previewProvider.replace("{provider}", button.dataset.provider);
+        });
+        document.querySelectorAll("[data-demo-message]").forEach((button) => {
+          button.dataset.message = button.dataset.demoMessage === "signup" ? strings.previewSignup : strings.previewSupport;
+        });
+        if (!formStatus.hidden) formStatus.textContent = mode === "sign-up" ? strings.previewSignup : strings.previewSignIn;
+        document.title = `${strings[keyFor("submit")]} · Roadly`;
+        try { localStorage.setItem("roadly-sign-in-language", locale); } catch (_) { /* file previews may disable storage */ }
+      }
+
+      function setMenu(open, focusSelected = false) {
+        languageMenu.hidden = !open;
+        languageTrigger.setAttribute("aria-expanded", String(open));
+        if (open && focusSelected) {
+          const selected = languageOptions.find((option) => option.dataset.locale === activeLocale);
+          selected?.focus();
+        }
+      }
+
+      languageTrigger.addEventListener("click", () => {
+        const open = languageMenu.hidden;
+        setMenu(open, open);
+      });
+      languageOptions.forEach((option) => option.addEventListener("click", () => {
+        translate(option.dataset.locale);
+        setMenu(false);
+        languageTrigger.focus();
+      }));
+
+      document.addEventListener("pointerdown", (event) => {
+        if (!event.target.closest(".language-picker")) setMenu(false);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !languageMenu.hidden) {
+          setMenu(false);
+          languageTrigger.focus();
+        } else if (event.key === "Escape" && isEmbedded && !resetDialog.open) {
+          notifyParent("close");
+        }
+        if (languageMenu.hidden || !["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+        const options = languageOptions;
+        const current = Math.max(0, options.indexOf(document.activeElement));
+        let next = current;
+        if (event.key === "ArrowDown") next = (current + 1) % options.length;
+        if (event.key === "ArrowUp") next = (current - 1 + options.length) % options.length;
+        if (event.key === "Home") next = 0;
+        if (event.key === "End") next = options.length - 1;
+        event.preventDefault();
+        options[next].focus();
+      });
+
+      function updateSubmitState() {
+        const validEmail = email.value.trim() !== "" && email.validity.valid;
+        const validPassword = mode === "sign-up" ? password.value.length >= 8 : password.value.trim() !== "";
+        const validName = mode === "sign-in" || fullName.value.trim() !== "";
+        submit.disabled = !(validEmail && validPassword && validName);
+      }
+
+      function setMode(nextMode) {
+        mode = nextMode === "sign-up" ? "sign-up" : "sign-in";
+        const signingUp = mode === "sign-up";
+        document.querySelectorAll("[data-signup-only]").forEach((element) => { element.hidden = !signingUp; });
+        forgotPassword.hidden = signingUp;
+        password.autocomplete = signingUp ? "new-password" : "current-password";
+        formStatus.hidden = true;
+        applyStep(signingUp && !role ? "role" : "form");
+        translate(activeLocale);
+        updateSubmitState();
+      }
+
+      function applyStep(next) {
+        step = next;
+        roleStep.hidden = step !== "role";
+        formStep.hidden = step !== "form";
+        roleChip.hidden = step !== "form" || !role || mode !== "sign-up";
+      }
+
+      function firstField() {
+        if (step === "role") return document.querySelector(".role-card");
+        return mode === "sign-up" ? fullName : email;
+      }
+
+      function pickRole(nextRole) {
+        role = nextRole;
+        applyStep("form");
+        translate(activeLocale);
+        notifyParent("role", { role });
+        firstField().focus();
+      }
+
+      function switchMode(nextMode) {
+        setMode(nextMode);
+        notifyParent("mode", { mode });
+        if (!isEmbedded) {
+          try { history.replaceState(null, "", `#${mode}`); } catch (_) { /* opaque file previews block URL updates */ }
+        }
+        firstField().focus();
+      }
+
+      document.querySelector("[data-mode-switch]").addEventListener("click", () => {
+        switchMode(mode === "sign-up" ? "sign-in" : "sign-up");
+      });
+
+      window.addEventListener("message", (event) => {
+        const data = event.data;
+        if (event.source !== window.parent || !data || data.source !== "roadly-landing" || data.type !== "mode") return;
+        // "Hire a driver" and "Register as a driver" name the role, so the
+        // role question is skipped; plain Register still asks it.
+        if (data.role === "client" || data.role === "driver") role = data.role;
+        setMode(data.mode);
+      });
+
+      fullName.addEventListener("input", updateSubmitState);
+      email.addEventListener("input", updateSubmitState);
+      password.addEventListener("input", updateSubmitState);
+      signInForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!email.checkValidity()) { email.reportValidity(); return; }
+        if (mode === "sign-up" && !fullName.value.trim()) { fullName.focus(); return; }
+        if (!password.value) { password.focus(); return; }
+        formStatus.textContent = mode === "sign-up" ? copy[activeLocale].previewSignup : copy[activeLocale].previewSignIn;
+        formStatus.hidden = false;
+      });
+
+      passwordToggle.addEventListener("click", () => {
+        const reveal = password.type === "password";
+        password.type = reveal ? "text" : "password";
+        passwordToggle.classList.toggle("is-visible", reveal);
+        const label = reveal ? copy[activeLocale].hidePassword : copy[activeLocale].showPassword;
+        passwordToggle.setAttribute("aria-label", label);
+        passwordToggle.title = label;
+        password.focus();
+      });
+
+      function announce(message) {
+        window.clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 3600);
+      }
+
+      document.querySelectorAll("[data-provider]").forEach((button) => button.addEventListener("click", () => {
+        announce(button.dataset.message || copy[activeLocale].previewProvider.replace("{provider}", button.dataset.provider));
+      }));
+      document.querySelectorAll("[data-demo-message]").forEach((button) => button.addEventListener("click", () => announce(button.dataset.message)));
+      document.querySelector("[data-home-link]").addEventListener("click", (event) => {
+        if (!isEmbedded) return;
+        event.preventDefault();
+        notifyParent("close");
+      });
+
+      document.getElementById("forgot-password").addEventListener("click", () => {
+        resetEmail.value = email.value;
+        resetStatus.textContent = "";
+        if (typeof resetDialog.showModal === "function") resetDialog.showModal();
+        else resetDialog.setAttribute("open", "");
+        window.setTimeout(() => resetEmail.focus(), 20);
+      });
+
+      document.getElementById("close-reset").addEventListener("click", () => resetDialog.close());
+      resetDialog.addEventListener("click", (event) => {
+        const rect = resetDialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) resetDialog.close();
+      });
+      resetForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!resetEmail.checkValidity()) { resetEmail.reportValidity(); return; }
+        resetStatus.textContent = copy[activeLocale].previewReset;
+      });
+
+
+      document.querySelectorAll(".role-card").forEach((card) => card.addEventListener("click", () => pickRole(card.dataset.role)));
+      document.getElementById("role-change").addEventListener("click", () => {
+        applyStep("role");
+        translate(activeLocale);
+        firstField().focus();
+      });
+      document.querySelector("[data-close-dialog]").addEventListener("click", () => {
+        if (isEmbedded) notifyParent("close");
+        else window.location.href = document.querySelector("[data-home-link]").href;
+      });
+
+      activeLocale = getSavedLocale();
+      setMode(location.hash === "#sign-up" ? "sign-up" : "sign-in");
+    })();
+  </script>
+</body>
+</html>

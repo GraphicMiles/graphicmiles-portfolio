@@ -1,0 +1,5 @@
+import { chromium } from 'playwright';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const qaDir=path.dirname(fileURLToPath(import.meta.url));
+const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});const errors=[],failed=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});page.on('requestfailed',r=>failed.push(r.url()));await page.goto('file://'+path.resolve(qaDir,'../../../index.html'),{waitUntil:'load',timeout:60000});await page.waitForTimeout(8000);await page.screenshot({path:path.join(qaDir,'colise-game.png'),fullPage:true});console.log('state',await page.locator('body').getAttribute('data-state'));console.log('canvases',await page.locator('canvas').count());console.log({errors,failed});await browser.close();

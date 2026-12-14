@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+*.log
+node_modules
+dist
+.vercel
+
+# local agent scratch
+.agents/
+.claude/
+agent/
+skills-lock.json
+
+# test output
+test-results
+playwright-report
