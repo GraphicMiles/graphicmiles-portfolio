@@ -16,8 +16,128 @@
       "permanent": true
     },
     {
+      "source": "/atelier-drop",
+      "destination": "/atelier-drop/",
+      "permanent": false
+    },
+    {
+      "source": "/bragsheet",
+      "destination": "/bragsheet/",
+      "permanent": false
+    },
+    {
+      "source": "/breakdown",
+      "destination": "/breakdown/",
+      "permanent": false
+    },
+    {
+      "source": "/cala",
+      "destination": "/cala/",
+      "permanent": false
+    },
+    {
+      "source": "/cirrus",
+      "destination": "/cirrus/",
+      "permanent": false
+    },
+    {
+      "source": "/cirrus/privacy",
+      "destination": "/cirrus/privacy/",
+      "permanent": false
+    },
+    {
+      "source": "/cirrus/terms",
+      "destination": "/cirrus/terms/",
+      "permanent": false
+    },
+    {
+      "source": "/colise",
+      "destination": "/colise/",
+      "permanent": false
+    },
+    {
+      "source": "/demos",
+      "destination": "/demos/",
+      "permanent": false
+    },
+    {
+      "source": "/drop",
+      "destination": "/drop/",
+      "permanent": false
+    },
+    {
       "source": "/icgc",
       "destination": "/icgc/",
+      "permanent": false
+    },
+    {
+      "source": "/ilee",
+      "destination": "/ilee/",
+      "permanent": false
+    },
+    {
+      "source": "/ilee/ops",
+      "destination": "/ilee/ops/",
+      "permanent": false
+    },
+    {
+      "source": "/middleground",
+      "destination": "/middleground/",
+      "permanent": false
+    },
+    {
+      "source": "/quarry",
+      "destination": "/quarry/",
+      "permanent": false
+    },
+    {
+      "source": "/rewind",
+      "destination": "/rewind/",
+      "permanent": false
+    },
+    {
+      "source": "/roadlydemo",
+      "destination": "/roadlydemo/",
+      "permanent": false
+    },
+    {
+      "source": "/sixhours",
+      "destination": "/sixhours/",
+      "permanent": false
+    },
+    {
+      "source": "/sportybet-demo",
+      "destination": "/sportybet-demo/",
+      "permanent": false
+    },
+    {
+      "source": "/sportybet-demo/m",
+      "destination": "/sportybet-demo/m/",
+      "permanent": false
+    },
+    {
+      "source": "/sportybet-demo/ng",
+      "destination": "/sportybet-demo/ng/",
+      "permanent": false
+    },
+    {
+      "source": "/sportybet-demo/ng/m",
+      "destination": "/sportybet-demo/ng/m/",
+      "permanent": false
+    },
+    {
+      "source": "/tessera",
+      "destination": "/tessera/",
+      "permanent": false
+    },
+    {
+      "source": "/trace",
+      "destination": "/trace/",
+      "permanent": false
+    },
+    {
+      "source": "/trace/app",
+      "destination": "/trace/app/",
       "permanent": false
     },
     {
