@@ -14,6 +14,21 @@
       "source": "/screenrant/:path*",
       "destination": "/breakdown/:path*",
       "permanent": true
+    },
+    {
+      "source": "/icgc",
+      "destination": "/icgc/",
+      "permanent": false
+    },
+    {
+      "source": "/works/icgc",
+      "destination": "/icgc/",
+      "permanent": false
+    },
+    {
+      "source": "/works/icgc/:path*",
+      "destination": "/icgc/:path*",
+      "permanent": false
     }
   ],
   "headers": [
