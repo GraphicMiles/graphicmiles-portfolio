@@ -1,0 +1,1508 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Sign in · icgc</title>
+  <meta name="description" content="Sign in to your icgc account.">
+  <style>
+    @font-face {
+      font-family: "PPNeueMontreal";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/ppneuemontreal-400.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "PPNeueMontreal";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("assets/fonts/ppneuemontreal-500.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "PPNeueMontreal";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("assets/fonts/ppneuemontreal-600.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "PPNeueMontreal Fallback";
+      src: local("Arial");
+      ascent-override: 99.93%;
+      descent-override: 25.24%;
+      line-gap-override: 0%;
+      size-adjust: 95.87%;
+    }
+
+    :root {
+      color-scheme: light;
+      --paper: #ffffff;
+      --ink: #17171b;
+      --muted: #777780;
+      --soft-ink: #4b4b54;
+      --line: #e5e5ea;
+      --line-strong: #d9d9e1;
+      --field: #f3f3f6;
+      --field-active: #e9e9ef;
+      --accent: #4d63dd;
+      --accent-hover: #3347b8;
+      --accent-soft: #f0f2f8;
+      --accent-light: #a9baff;
+      --panel: #465ccf;
+      --font: "PPNeueMontreal", "PPNeueMontreal Fallback", Arial, sans-serif;
+      --font-display: var(--font);
+      --r-pill: 999px;
+      --r-field: 12px;
+      --r-card: 20px;
+      --frame-gap: 24px;
+    }
+
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    html { min-width: 320px; min-height: 100%; -webkit-text-size-adjust: 100%; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      display: flow-root;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 500;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    button,
+    input { font: inherit; }
+
+    button { color: inherit; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); }
+
+    :focus { outline: 0; }
+    :focus-visible { outline: 0; }
+    a:focus-visible { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 2px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .frame {
+      width: calc(100% - (var(--frame-gap) * 2));
+      min-height: calc(100vh - (var(--frame-gap) * 2));
+      min-height: calc(100svh - (var(--frame-gap) * 2));
+      margin: var(--frame-gap);
+      padding: 8px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 24px;
+      background: var(--paper);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+      min-height: calc(100vh - 66px);
+      min-height: calc(100svh - 66px);
+    }
+
+    .auth-panel {
+      position: relative;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-width: 0;
+      min-height: calc(100vh - 66px);
+      min-height: calc(100svh - 66px);
+      padding: 10px 16px 8px;
+      background: var(--paper);
+    }
+
+    .auth-top {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 32px;
+    }
+
+    .icgc-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 32px;
+      color: var(--ink);
+    }
+
+    .icgc-brand__mark {
+      display: block;
+      width: auto;
+      height: 24px;
+    }
+
+    .icgc-brand__name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .language-picker { position: relative; }
+
+    .language-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 30px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: var(--r-pill);
+      background: transparent;
+      color: #66666f;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s, color 0.16s;
+    }
+
+    .language-trigger:hover,
+    .language-trigger[aria-expanded="true"] {
+      background: #f4f4f6;
+      color: var(--ink);
+    }
+
+    .language-trigger__globe { width: 14px; height: 14px; flex: 0 0 auto; }
+    .language-trigger__chevron { width: 11px; height: 11px; flex: 0 0 auto; transition: transform .18s ease; }
+    .language-trigger[aria-expanded="true"] .language-trigger__chevron { transform: rotate(180deg); }
+
+    .language-menu {
+      position: absolute;
+      z-index: 20;
+      top: calc(100% + 8px);
+      right: 0;
+      width: min(360px, calc(100vw - 44px));
+      padding: 10px;
+      border: 0;
+      border-radius: 16px;
+      background: var(--field);
+      box-shadow: none;
+    }
+
+    .language-menu[hidden] { display: none; }
+
+    .language-menu__label {
+      margin: 1px 7px 7px;
+      color: #888891;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .13em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .language-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(4, auto);
+      grid-auto-flow: column;
+      gap: 2px 5px;
+      max-height: min(340px, calc(100svh - 118px));
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #d9d9e1 transparent;
+    }
+
+    .language-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      min-height: 34px;
+      padding: 0 8px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color .14s, color .14s;
+    }
+
+    .language-option:hover,
+    .language-option:focus-visible { background: var(--field-active); }
+
+    .language-option[aria-selected="true"] {
+      background: #eef1f8;
+      color: var(--accent-hover);
+    }
+
+    .language-option__name {
+      overflow: hidden;
+      color: #33333a;
+      font-size: 12px;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .language-option[aria-selected="true"] .language-option__name { color: #2c3cb0; }
+
+    .language-option__code {
+      flex: 0 0 auto;
+      color: #86868f;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .03em;
+    }
+
+    .auth-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      padding: 8px 0 10px;
+    }
+
+    .auth-content {
+      width: min(100%, 400px);
+      min-width: 0;
+      margin: 0 auto;
+      transform: translateY(-9px);
+      text-align: center;
+    }
+
+    .auth-mark {
+      position: relative;
+      display: block;
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 14px;
+    }
+
+    .auth-mark::before,
+    .auth-mark::after {
+      position: absolute;
+      content: "";
+      border: 3px solid var(--accent);
+      border-radius: 50%;
+    }
+
+    .auth-mark::before { inset: 1px; }
+    .auth-mark::after {
+      inset: 10px;
+      border-width: 2px;
+      border-color: var(--accent-light);
+    }
+
+    .auth-mark__core {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .role-hint {
+      margin: -6px 0 2px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .role-step {
+      display: grid;
+      gap: 11px;
+      margin-top: 14px;
+    }
+
+    .role-step[hidden] { display: none; }
+    /* Moving between the role step and the form is a state change, so the
+       new step settles in instead of cutting. */
+    @keyframes step-in { from { opacity: 0; translate: 0 8px; } }
+    .role-step:not([hidden]), .auth-form-step:not([hidden]) { animation: step-in .26s cubic-bezier(.23, 1, .32, 1); }
+    .auth-form-step[hidden] { display: none; }
+
+    .role-card {
+      display: block;
+      width: 100%;
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--field);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color .16s;
+    }
+
+    .role-card:hover,
+    .role-card:focus-visible { background: var(--field-active); }
+
+    .role-card__name {
+      display: block;
+      color: #303036;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+
+    .role-card__sub {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .role-back {
+      display: block;
+      width: max-content;
+      margin: 3px auto 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #73737b;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .role-back:hover { color: var(--accent-hover); }
+
+    .role-chip {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      text-align: center;
+    }
+
+    .role-chip[hidden] { display: none; }
+
+    .role-chip button {
+      padding: 0;
+      border: 0;
+      background: none;
+      margin-left: 4px;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .auth-title {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 500;
+      letter-spacing: -.03em;
+      line-height: 1.05;
+    }
+
+    .auth-subtitle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .provider-stack {
+      display: grid;
+      gap: 11px;
+      margin-top: 16px;
+    }
+
+    .provider-button {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 45px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: var(--r-pill);
+      background: var(--field);
+      color: #303036;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      cursor: pointer;
+      transition: border-color .16s, background-color .16s, transform .16s;
+    }
+
+    .provider-button:hover,
+    .provider-icon:hover,
+    .provider-button:focus-visible,
+    .provider-icon:focus-visible { background: var(--field-active); }
+
+    .provider-button:active,
+    .provider-icon:active { transform: scale(.99); }
+
+    .provider-button svg { flex: 0 0 auto; width: 16px; height: 16px; }
+
+    .provider-icons {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 13px;
+    }
+
+    .provider-icon {
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      min-height: 45px;
+      padding: 0;
+      border: 0;
+      border-radius: var(--r-pill);
+      background: var(--field);
+      cursor: pointer;
+      transition: border-color .16s, background-color .16s, transform .16s;
+    }
+
+    .provider-icon svg { width: 18px; height: 18px; display: block; }
+
+    .sso-caption {
+      display: block;
+      width: max-content;
+      max-width: 100%;
+      margin: 12px auto 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #73737b;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sso-caption:hover { color: var(--accent-hover); }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0 21px;
+      color: #777780;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .divider { justify-content: center; }
+
+    .credential-form { text-align: left; }
+
+    .field { min-width: 0; margin-top: 12px; }
+    .field:first-child,
+    .field[hidden] + .field { margin-top: 0; }
+    .field[hidden],
+    .field__link[hidden],
+    .field__hint[hidden] { display: none; }
+
+    .field__hint {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .field__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 17px;
+      margin-bottom: 7px;
+    }
+
+    .field__label {
+      display: block;
+      color: #27272d;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .field__link {
+      flex: 0 0 auto;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+
+    .field__link:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 2px; }
+
+    .text-input {
+      display: block;
+      width: 100%;
+      height: 45px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: var(--r-field);
+      background: var(--field);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      direction: ltr;
+      text-align: left;
+      transition: background-color .16s;
+    }
+
+    .text-input::placeholder { color: #7c7c84; opacity: 1; }
+    .text-input:focus { background: var(--field-active); outline: 0; box-shadow: none; }
+
+    .password-wrap { position: relative; }
+    .password-wrap .text-input { padding-right: 44px; }
+
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 9px;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      transform: translateY(-50%);
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #777780;
+      cursor: pointer;
+    }
+
+    .password-toggle:hover { background: #f5f5f7; color: var(--ink); }
+    .password-toggle svg { width: 16px; height: 16px; }
+    .password-toggle .password-toggle__hide,
+    .password-toggle.is-visible .password-toggle__show { display: none; }
+    .password-toggle.is-visible .password-toggle__hide { display: block; }
+
+    .submit-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 15px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: var(--r-pill);
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color .16s, transform .16s;
+    }
+
+    .submit-button:hover:not(:disabled) { background: var(--accent-hover); }
+    .submit-button:active:not(:disabled) { transform: scale(.99); }
+    .submit-button:disabled { background: #f0f0f1; color: #77777d; cursor: not-allowed; }
+
+    .form-status {
+      margin: 10px 0 0;
+      color: #2c3cb0;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .form-status[hidden] { display: none; }
+
+    .account-prompt {
+      margin: 15px 0 0;
+      color: #74747c;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .account-prompt button {
+      display: inline;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font-size: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .account-prompt button:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+    .support-prompt {
+      margin: 23px 0 0;
+      color: #73737b;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .support-prompt button {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font-size: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .support-prompt button:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+    .auth-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 24px;
+      color: #707078;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .auth-footer__note {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      min-width: 0;
+      text-align: right;
+    }
+
+    .auth-footer__note svg { width: 13px; height: 13px; flex: 0 0 auto; }
+
+    .brand-panel {
+      position: relative;
+      min-width: 0;
+      min-height: calc(100vh - 66px);
+      min-height: calc(100svh - 66px);
+      overflow: hidden;
+      border-radius: 20px;
+      background: var(--panel);
+      isolation: isolate;
+    }
+
+    .brand-panel__car {
+      position: absolute;
+      z-index: 2;
+      top: 43%;
+      left: 50%;
+      display: block;
+      width: clamp(170px, 16vw, 225px);
+      height: auto;
+      transform: translate(-50%, -52%);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .brand-panel__info {
+      position: absolute;
+      z-index: 4;
+      right: 40px;
+      bottom: 36px;
+      left: 40px;
+      max-width: 460px;
+      margin: 0;
+      color: #fff;
+    }
+
+    .brand-panel__info h2 {
+      max-width: 18em;
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: -.02em;
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    .brand-panel__info p {
+      max-width: 35em;
+      margin: 12px 0 0;
+      color: rgba(255, 255, 255, .88);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 100;
+      right: 20px;
+      bottom: 20px;
+      width: min(360px, calc(100vw - 32px));
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity .18s, transform .18s;
+    }
+
+    .toast.is-visible { opacity: 1; transform: none; }
+
+    .modal {
+      width: min(420px, calc(100vw - 32px));
+      max-width: 100%;
+      padding: 24px;
+      border: 0;
+      border-radius: 20px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .modal::backdrop { background: rgba(17, 17, 24, .32); }
+    .modal__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .modal h2 { margin: 0; font-family: var(--font-display); font-size: 32px; font-weight: 500; letter-spacing: -.02em; line-height: 1.08; }
+    .modal p { margin: 9px 0 18px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+    .modal__close {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      margin: -5px -5px 0 0;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #707078;
+      cursor: pointer;
+    }
+
+    .modal__close:hover { background: #f3f3f5; color: var(--ink); }
+    .modal__close svg { width: 16px; height: 16px; }
+    .modal .text-input { margin-top: 7px; }
+    .modal__submit { margin-top: 14px; }
+    .modal__status { min-height: 17px; margin: 11px 0 0 !important; color: #2c3cb0 !important; font-size: 12px; font-weight: 600; }
+
+    [dir="rtl"] .auth-content,
+    [dir="rtl"] .brand-panel__info { margin-left: auto; text-align: right; }
+    [dir="rtl"] .auth-content .credential-form { text-align: right; }
+    [dir="rtl"] .auth-content .field__head { flex-direction: row-reverse; }
+    [dir="rtl"] .auth-content .account-prompt,
+    [dir="rtl"] .auth-content .support-prompt { direction: rtl; }
+    [dir="rtl"] .auth-content .auth-mark { margin-right: auto; margin-left: auto; }
+
+    @media (max-width: 900px) {
+      :root { --frame-gap: 0px; }
+      .frame {
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+      }
+      .layout { display: block; min-height: 100vh; min-height: 100svh; }
+      .auth-panel {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: max(16px, env(safe-area-inset-top)) 24px max(14px, env(safe-area-inset-bottom));
+      }
+      .auth-main { align-items: center; padding: 12px 0; }
+      .auth-content { width: min(100%, 400px); }
+      .brand-panel { display: none; }
+      .auth-footer { font-size: 12px; }
+    }
+
+    @media (max-width: 480px) {
+      .auth-panel { padding-right: 24px; padding-left: 24px; }
+      .auth-main { padding: 8px 0 14px; }
+      .auth-content { transform: translateY(-15px); }
+      .auth-title { font-size: 36px; }
+      .auth-mark { margin-bottom: 14px; }
+      .provider-stack { gap: 11px; margin-top: 15px; }
+      .provider-button { min-height: 45px; }
+      .provider-icons { gap: 8px; margin-top: 12px; }
+      .provider-icon { min-height: 44px; }
+      .divider { margin-top: 21px; margin-bottom: 18px; }
+      .field { margin-top: 11px; }
+      .text-input { height: 45px; }
+      .support-prompt { margin-top: 26px; }
+      .auth-footer { font-size: 12px; }
+      .auth-footer__note { gap: 4px; }
+      .language-menu { width: min(360px, calc(100vw - 32px)); }
+      .language-option { min-height: 34px; padding-right: 7px; padding-left: 7px; }
+      .language-option__name { font-size: 12px; }
+    }
+
+    @media (max-width: 350px) {
+      .auth-panel { padding-right: 16px; padding-left: 16px; }
+      .auth-footer { font-size: 8px; }
+      .auth-footer__note svg { width: 11px; height: 11px; }
+      .provider-button { font-size: 12px; }
+      .language-menu { width: min(360px, calc(100vw - 24px)); }
+      .field__label { font-size: 12px; }
+      .field__link { font-size: 10.5px; }
+    }
+
+    @media (max-height: 850px) and (min-width: 901px) {
+      .auth-main { padding-top: 2px; padding-bottom: 3px; }
+    }
+
+    @media (max-height: 700px) and (min-width: 901px) {
+      .frame { min-height: 660px; }
+      .auth-panel, .brand-panel { min-height: 642px; }
+      .auth-main { padding-top: 16px; padding-bottom: 16px; }
+      .auth-mark { width: 34px; height: 34px; margin-bottom: 7px; }
+      .auth-mark::before { inset: 1px; }
+      .auth-mark::after { inset: 8px; }
+      .auth-mark__core { top: 13px; left: 13px; width: 8px; height: 8px; }
+      .provider-stack { margin-top: 11px; }
+      .divider { margin-top: 13px; margin-bottom: 12px; }
+      .support-prompt { margin-top: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  
+    /* The icgc mark replaces the car in the middle of the blue panel: the
+       same slot, sized for a wordmark rather than a car. */
+    .brand-panel__car { width: clamp(220px, 21vw, 300px); height: auto; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <main class="layout" aria-label="icgc account access">
+      <section class="auth-panel" aria-labelledby="auth-title">
+        <header class="auth-top">
+          <a class="icgc-brand" href="index.html" aria-label="Back to icgc home" data-home-link>
+            <svg class="icgc-brand__mark" viewBox="10 4 224 92" aria-hidden="true" focusable="false"><g fill="none" stroke="#4d63dd" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 36 C25.5 46 25 56 24.5 66"/><path d="M29 15.5 C29 17.5 29 19.5 29 21.5"/><path d="M92 30 A 21 21 0 1 0 92 60"/><ellipse cx="128" cy="45" rx="17" ry="18" transform="rotate(-5 128 45)"/><path d="M145 42 C147 52 147 60 145 70 C143 81 134 87 122 85 C118 84 116 83 114 81"/><path d="M210 30 A 21 21 0 1 0 210 60"/></g></svg>
+            <span class="icgc-brand__name">icgc</span>
+          </a>
+
+          <div class="language-picker">
+            <button class="language-trigger" id="language-trigger" type="button" aria-label="Language: English" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-menu">
+              <svg class="language-trigger__globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0m.6-3h16.8M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18m1-18a17 17 0 0 1 0 18"/></g></svg>
+              <span id="current-language">English</span>
+              <svg class="language-trigger__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg>
+            </button>
+            <div class="language-menu" id="language-menu" hidden>
+              <p class="language-menu__label" data-i18n="languageLabel">Language</p>
+              <div class="language-grid" id="language-options" role="listbox" aria-label="Language">
+                <button class="language-option" type="button" role="option" data-locale="en" lang="en" aria-selected="true"><span class="language-option__name">English</span><span class="language-option__code">EN</span></button>
+                <button class="language-option" type="button" role="option" data-locale="es" lang="es" aria-selected="false"><span class="language-option__name">Español</span><span class="language-option__code">ES</span></button>
+                <button class="language-option" type="button" role="option" data-locale="de" lang="de" aria-selected="false"><span class="language-option__name">Deutsch</span><span class="language-option__code">DE</span></button>
+                <button class="language-option" type="button" role="option" data-locale="fr" lang="fr" aria-selected="false"><span class="language-option__name">Français</span><span class="language-option__code">FR</span></button>
+                <button class="language-option" type="button" role="option" data-locale="pt" lang="pt" aria-selected="false"><span class="language-option__name">Português</span><span class="language-option__code">PT</span></button>
+                <button class="language-option" type="button" role="option" data-locale="yo" lang="yo" aria-selected="false"><span class="language-option__name">Yorùbá</span><span class="language-option__code">YO</span></button>
+                <button class="language-option" type="button" role="option" data-locale="ha" lang="ha" aria-selected="false"><span class="language-option__name">Hausa</span><span class="language-option__code">HA</span></button>
+                <button class="language-option" type="button" role="option" data-locale="ar" lang="ar" aria-selected="false"><span class="language-option__name">العربية</span><span class="language-option__code">AR</span></button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="auth-main">
+          <div class="auth-content" id="auth-content" dir="ltr">
+            <h1 class="auth-title" id="auth-title" data-i18n="welcome">Welcome back</h1>
+            <p class="auth-subtitle sr-only" id="auth-subtitle" data-i18n="pageTitle">Sign in to your icgc account</p>
+
+            <div class="role-step" id="role-step" hidden>
+              <p class="role-hint" data-i18n="roleHint">Choose how you’ll use icgc.</p>
+              <button class="role-card" type="button" data-role="client">
+                <span class="role-card__name" data-i18n="roleHire">I need a creative</span><span class="role-card__sub" data-i18n="roleHireSub">Browse reviewed portfolios and send a project brief.</span>
+              </button>
+              <button class="role-card" type="button" data-role="creative">
+                <span class="role-card__name" data-i18n="roleDrive">I am a creative</span><span class="role-card__sub" data-i18n="roleDriveSub">Apply to be listed, with a link to work you can show.</span>
+              </button>
+              <button class="role-back" type="button" data-close-dialog data-i18n="roleBack">Back to icgc</button>
+            </div>
+
+            <div class="role-chip" id="role-chip" hidden><span id="role-chip-name">I need a creative</span><button type="button" id="role-change" data-i18n="change">Change</button></div>
+
+            <div class="auth-form-step" id="form-step">
+            <div class="provider-stack" aria-label="Other sign-in methods">
+              <button class="provider-button" type="button" data-provider="Google">
+                <svg viewBox="0 0 256 262" aria-hidden="true" focusable="false"><path fill="#4285f4" d="M255.878 133.451c0-10.734-.871-18.567-2.756-26.69H130.55v48.448h71.947c-1.45 12.04-9.283 30.172-26.69 42.356l-.244 1.622l38.755 30.023l2.685.268c24.659-22.774 38.875-56.282 38.875-96.027"/><path fill="#34a853" d="M130.55 261.1c35.248 0 64.839-11.605 86.453-31.622l-41.196-31.913c-11.024 7.688-25.82 13.055-45.257 13.055c-34.523 0-63.824-22.773-74.269-54.25l-1.531.13l-40.298 31.187l-.527 1.465C35.393 231.798 79.49 261.1 130.55 261.1"/><path fill="#fbbc05" d="M56.281 156.37c-2.756-8.123-4.351-16.827-4.351-25.82c0-8.994 1.595-17.697 4.206-25.82l-.073-1.73L15.26 71.312l-1.335.635C5.077 89.644 0 109.517 0 130.55s5.077 40.905 13.925 58.602z"/><path fill="#eb4335" d="M130.55 50.479c24.514 0 41.05 10.589 50.479 19.438l36.844-35.974C195.245 12.91 165.798 0 130.55 0C79.49 0 35.393 29.301 13.925 71.947l42.211 32.783c10.59-31.477 39.891-54.251 74.414-54.251"/></svg>
+                <span data-i18n="google">Sign in with Google</span>
+              </button>
+              <button class="provider-button" type="button" data-provider="Passkey">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1-4.069 0l-.301-.301l-6.558 6.558a2 2 0 0 1-1.239.578L5.172 21H4a1 1 0 0 1-.993-.883L3 20v-1.172a2 2 0 0 1 .467-1.284l.119-.13L4 17h2v-2h2v-2l2.144-2.144l-.301-.301a2.877 2.877 0 0 1 0-4.069l2.643-2.643a2.877 2.877 0 0 1 4.069 0M15 9h.01"/></svg>
+                <span data-i18n="passkey">Sign in with passkey</span>
+              </button>
+            </div>
+
+            <div class="provider-icons" aria-label="Single sign-on providers">
+              <button class="provider-icon" type="button" aria-label="Sign in with Microsoft" title="Microsoft" data-provider="Microsoft">
+                <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="#f1511b" d="M121.666 121.666H0V0h121.666z"/><path fill="#80cc28" d="M256 121.666H134.335V0H256z"/><path fill="#00adef" d="M121.663 256.002H0V134.336h121.663z"/><path fill="#fbbc09" d="M256 256.002H134.335V134.336H256z"/></svg>
+              </button>
+              <button class="provider-icon" type="button" aria-label="Sign in with GitHub" title="GitHub" data-provider="GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              </button>
+              <button class="provider-icon" type="button" aria-label="Sign in with Apple" title="Apple" data-provider="Apple">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04c-2.04.027-3.91 1.183-4.961 3.014c-2.117 3.675-.546 9.103 1.519 12.09c1.013 1.454 2.208 3.09 3.792 3.039c1.52-.065 2.09-.987 3.935-.987c1.831 0 2.35.987 3.96.948c1.637-.026 2.676-1.48 3.676-2.948c1.156-1.688 1.636-3.325 1.662-3.415c-.039-.013-3.182-1.221-3.22-4.857c-.026-3.04 2.48-4.494 2.597-4.559c-1.429-2.09-3.623-2.324-4.39-2.376c-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83c-1.207.052-2.662.805-3.532 1.818c-.78.896-1.454 2.338-1.273 3.714c1.338.104 2.715-.688 3.559-1.701"/></svg>
+              </button>
+            </div>
+            <button class="sso-caption" type="button" data-provider="SSO" data-i18n="sso">Continue with SSO</button>
+
+            <div class="divider" aria-hidden="true"><span data-i18n="or">or</span></div>
+
+            <form class="credential-form" id="sign-in-form" novalidate>
+              <div class="field" data-signup-only hidden>
+                <div class="field__head"><label class="field__label" for="full-name" data-i18n="name">Full name</label></div>
+                <input class="text-input" id="full-name" name="name" type="text" autocomplete="name" placeholder="Your name" data-i18n-placeholder="namePlaceholder">
+              </div>
+              <div class="field">
+                <div class="field__head"><label class="field__label" for="email" data-i18n="email">Email</label></div>
+                <input class="text-input" id="email" name="email" type="email" autocomplete="username" inputmode="email" placeholder="you@email.com" required aria-describedby="form-status" data-i18n-placeholder="emailPlaceholder">
+              </div>
+              <div class="field">
+                <div class="field__head">
+                  <label class="field__label" for="password" data-i18n="password">Password</label>
+                  <button class="field__link" id="forgot-password" type="button" data-i18n="forgot">Forgot your password?</button>
+                </div>
+                <div class="password-wrap">
+                  <input class="text-input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required aria-describedby="form-status" data-i18n-placeholder="passwordPlaceholder">
+                  <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password" title="Show password">
+                    <svg class="password-toggle__show" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0"/><path d="M21 12q-3.6 6-9 6t-9-6q3.6-6 9-6t9 6"/></g></svg><svg class="password-toggle__hide" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10.585 10.587a2 2 0 0 0 2.829 2.828"/><path d="M16.681 16.673A8.7 8.7 0 0 1 12 18q-5.4 0-9-6q1.908-3.18 4.32-4.674m2.86-1.146A9 9 0 0 1 12 6q5.4 0 9 6q-1 1.665-2.138 2.87M3 3l18 18"/></g></svg>
+                  </button>
+                </div>
+                <p class="field__hint" id="password-hint" data-signup-only hidden data-i18n="passwordHint">At least 8 characters</p>
+              </div>
+              <button class="submit-button" id="submit-button" type="submit" disabled data-i18n="submit">Sign in</button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+            </form>
+
+            <p class="account-prompt"><span data-i18n="noAccount">New to icgc?</span> <button type="button" data-mode-switch data-i18n="create">Create an account</button></p>
+            <p class="support-prompt"><span data-i18n="helpPrompt">Need help with your icgc account?</span> <button type="button" data-demo-message="support" data-i18n="help">Get help</button></p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="auth-footer">
+          <span>© 2026 icgc</span>
+          <span class="auth-footer__note">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.46 20.846A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3a12 12 0 0 1-.09 7.06M15 19l2 2l4-4"/></svg>
+            <span data-i18n="footerNote">icgc account access</span>
+          </span>
+        </footer>
+      </section>
+
+      <aside class="brand-panel" aria-label="About icgc">
+        <svg class="brand-panel__car" viewBox="10 4 224 92" aria-hidden="true" focusable="false"><g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M26 36 C25.5 46 25 56 24.5 66"/><path d="M29 15.5 C29 17.5 29 19.5 29 21.5"/><path d="M92 30 A 21 21 0 1 0 92 60"/><ellipse cx="128" cy="45" rx="17" ry="18" transform="rotate(-5 128 45)"/><path d="M145 42 C147 52 147 60 145 70 C143 81 134 87 122 85 C118 84 116 83 114 81"/><path d="M210 30 A 21 21 0 1 0 210 60"/></g></svg>
+
+        <section class="brand-panel__info" aria-labelledby="panel-title">
+          <h2 id="panel-title" data-i18n="panelTitle">Post the job. Read the portfolio.</h2>
+          <p data-i18n="panelBody">Sign in to browse approved profiles and send an introduction request — or register to apply to be listed.</p>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <dialog class="modal" id="reset-dialog" aria-labelledby="reset-title">
+    <div class="modal__head">
+      <h2 id="reset-title" data-i18n="resetTitle">Reset your password</h2>
+      <button class="modal__close" id="close-reset" type="button" aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <p data-i18n="resetBody">Enter the email on your icgc account. We’ll show a preview confirmation; password recovery is not connected here.</p>
+    <form id="reset-form" novalidate>
+      <label class="field__label" for="reset-email" data-i18n="email">Email</label>
+      <input class="text-input" id="reset-email" name="reset-email" type="email" autocomplete="email" inputmode="email" required placeholder="you@email.com" data-i18n-placeholder="emailPlaceholder">
+      <button class="submit-button modal__submit" type="submit" data-i18n="resetSubmit">Continue</button>
+      <p class="modal__status" id="reset-status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const copy = {
+        en: {
+          languageLabel: "Language", welcome: "Welcome back", pageTitle: "Sign in to your icgc account",
+          roleTitle: "Welcome to icgc", roleHint: "Choose how you’ll use icgc.",
+          roleHire: "I need a creative", roleHireSub: "Browse reviewed portfolios and send a project brief.",
+          roleDrive: "I am a creative", roleDriveSub: "Apply to be listed, with a link to work you can show.",
+          roleBack: "Back to icgc", change: "Change",
+          google: "Sign in with Google", passkey: "Sign in with passkey", sso: "Continue with SSO", or: "or",
+          email: "Email", emailPlaceholder: "you@email.com", password: "Password", passwordPlaceholder: "Your password",
+          forgot: "Forgot your password?", submit: "Sign in", noAccount: "New to icgc?", create: "Create an account",
+          helpPrompt: "Need help with your icgc account?", help: "Get help", footerNote: "icgc account access",
+          panelEyebrow: "Reviewed creatives · Nigeria", panelTitle: "Post the job. Read the portfolio.",
+          panelBody: "Sign in to browse approved profiles and send an introduction request — or register to apply to be listed.",
+          tagOne: "Reviewed portfolios", tagTwo: "One free request", tagThree: "No ratings",
+          resetTitle: "Reset your password", resetBody: "Enter the email on your icgc account. We’ll show a preview confirmation; password recovery is not connected here.", resetSubmit: "Continue",
+          showPassword: "Show password", hidePassword: "Hide password", closeDialog: "Close dialog",
+          previewSignIn: "This is a design preview. icgc account sign-in is not connected.",
+          previewProvider: "{provider} sign-in is not connected in this preview.",
+          previewSignup: "Account creation is not connected in this preview.", previewSupport: "icgc account support is not connected in this preview.",
+          previewReset: "Preview only — password recovery is not connected.",
+          createTitle: "Create your account", signUpPageTitle: "Create your icgc account", googleUp: "Sign up with Google", passkeyUp: "Sign up with passkey", name: "Full name", namePlaceholder: "Your name", newPasswordPlaceholder: "Create a password", passwordHint: "At least 8 characters", createSubmit: "Create account", haveAccount: "Already have an account?", signInLink: "Sign in", panelBodyUp: "Create an account to send a project brief to reviewed creatives, and keep every reply in one place."
+        },
+        es: {
+          languageLabel: "Idioma", welcome: "Te damos la bienvenida", pageTitle: "Inicia sesión en tu cuenta de icgc",
+          roleTitle: "Bienvenido a icgc", roleHint: "Elige cómo usarás icgc.",
+          roleHire: "Busco un creativo", roleHireSub: "Explora portafolios revisados y envía un brief de proyecto.",
+          roleDrive: "Soy creativo", roleDriveSub: "Solicita aparecer en la lista con un enlace a tu trabajo.",
+          roleBack: "Volver a icgc", change: "Cambiar",
+          google: "Continuar con Google", passkey: "Iniciar sesión con clave de acceso", sso: "Otras formas de iniciar sesión", or: "o",
+          email: "Correo electrónico", emailPlaceholder: "tu@correo.com", password: "Contraseña", passwordPlaceholder: "Tu contraseña",
+          forgot: "¿Olvidaste tu contraseña?", submit: "Iniciar sesión", noAccount: "¿Nuevo en icgc?", create: "Crear una cuenta",
+          helpPrompt: "¿Necesitas ayuda con tu cuenta icgc?", help: "Obtener ayuda", footerNote: "Acceso a la cuenta icgc",
+          panelEyebrow: "Creativos revisados · Nigeria", panelTitle: "Publica el encargo. Lee el portafolio.",
+          panelBody: "Inicia sesión para explorar perfiles aprobados y enviar una solicitud de presentación, o regístrate para solicitar aparecer en la lista.",
+          tagOne: "Portafolios revisados", tagTwo: "Una solicitud gratis", tagThree: "Sin valoraciones",
+          resetTitle: "Restablecer contraseña", resetBody: "Introduce el correo de tu cuenta icgc. Verás una confirmación de prueba; la recuperación no está conectada.", resetSubmit: "Continuar",
+          showPassword: "Mostrar contraseña", hidePassword: "Ocultar contraseña", closeDialog: "Cerrar ventana",
+          previewSignIn: "Esta es una vista de diseño. El inicio de sesión de icgc no está conectado.",
+          previewProvider: "El acceso con {provider} no está conectado en esta vista previa.", previewSignup: "La creación de cuentas no está conectada en esta vista previa.",
+          previewSupport: "El soporte de la cuenta icgc no está conectado en esta vista previa.", previewReset: "Solo vista previa: la recuperación de contraseña no está conectada.",
+          createTitle: "Crea tu cuenta", signUpPageTitle: "Crea tu cuenta de icgc", googleUp: "Registrarse con Google", passkeyUp: "Registrarse con clave de acceso", name: "Nombre completo", namePlaceholder: "Tu nombre", newPasswordPlaceholder: "Crea una contraseña", passwordHint: "Al menos 8 caracteres", createSubmit: "Crear cuenta", haveAccount: "¿Ya tienes una cuenta?", signInLink: "Iniciar sesión", panelBodyUp: "Crea una cuenta para enviar un brief de proyecto a creativos revisados y tener cada respuesta en un solo lugar."
+        },
+        fr: {
+          languageLabel: "Langue", welcome: "Bon retour", pageTitle: "Connectez-vous à votre compte icgc",
+          roleTitle: "Bienvenue chez icgc", roleHint: "Choisissez comment vous utiliserez icgc.",
+          roleHire: "J'ai besoin d'un créatif", roleHireSub: "Parcourez des portfolios vérifiés et envoyez un brief de projet.",
+          roleDrive: "Je suis créatif", roleDriveSub: "Demandez à être référencé, avec un lien vers votre travail.",
+          roleBack: "Retour à icgc", change: "Changer",
+          google: "Continuer avec Google", passkey: "Se connecter avec une clé d'accès", sso: "Autres options de connexion", or: "ou",
+          email: "E-mail", emailPlaceholder: "vous@exemple.com", password: "Mot de passe", passwordPlaceholder: "Votre mot de passe",
+          forgot: "Mot de passe oublié ?", submit: "Se connecter", noAccount: "Nouveau chez icgc ?", create: "Créer un compte",
+          helpPrompt: "Besoin d'aide avec votre compte icgc ?", help: "Obtenir de l'aide", footerNote: "Accès au compte icgc",
+          panelEyebrow: "Créatifs vérifiés · Nigeria", panelTitle: "Publiez le projet. Lisez le portfolio.",
+          panelBody: "Connectez-vous pour parcourir les profils approuvés et envoyer une demande de mise en relation — ou inscrivez-vous pour demander à être référencé.",
+          tagOne: "Portfolios vérifiés", tagTwo: "Une demande offerte", tagThree: "Aucune note",
+          resetTitle: "Réinitialiser le mot de passe", resetBody: "Saisissez l'adresse e-mail de votre compte icgc. Une confirmation de démonstration s'affichera ; la récupération n'est pas connectée.", resetSubmit: "Continuer",
+          showPassword: "Afficher le mot de passe", hidePassword: "Masquer le mot de passe", closeDialog: "Fermer la fenêtre",
+          previewSignIn: "Ceci est un aperçu. La connexion au compte icgc n'est pas connectée.",
+          previewProvider: "La connexion {provider} n'est pas connectée dans cet aperçu.", previewSignup: "La création de compte n'est pas connectée dans cet aperçu.",
+          previewSupport: "L'assistance du compte icgc n'est pas connectée dans cet aperçu.", previewReset: "Aperçu uniquement : la récupération du mot de passe n'est pas connectée.",
+          createTitle: "Créez votre compte", signUpPageTitle: "Créez votre compte icgc", googleUp: "S'inscrire avec Google", passkeyUp: "S'inscrire avec une clé d'accès", name: "Nom complet", namePlaceholder: "Votre nom", newPasswordPlaceholder: "Créez un mot de passe", passwordHint: "Au moins 8 caractères", createSubmit: "Créer un compte", haveAccount: "Vous avez déjà un compte ?", signInLink: "Se connecter", panelBodyUp: "Créez un compte pour envoyer un brief de projet à des créatifs vérifiés et garder chaque réponse au même endroit."
+        },
+        de: {
+          languageLabel: "Sprache", welcome: "Willkommen zurück", pageTitle: "Bei deinem icgc-Konto anmelden",
+          roleTitle: "Willkommen bei icgc", roleHint: "Wähle aus, wie du icgc nutzen möchtest.",
+          roleHire: "Ich brauche eine kreative Person", roleHireSub: "Durchsuche geprüfte Portfolios und sende ein Projektbriefing.",
+          roleDrive: "Ich bin kreativ tätig", roleDriveSub: "Beantrage einen Eintrag, mit einem Link zu deiner Arbeit.",
+          roleBack: "Zurück zu icgc", change: "Ändern",
+          google: "Mit Google anmelden", passkey: "Mit Passkey anmelden", sso: "Weitere Anmeldeoptionen", or: "oder",
+          email: "E-Mail", emailPlaceholder: "du@beispiel.com", password: "Passwort", passwordPlaceholder: "Dein Passwort",
+          forgot: "Passwort vergessen?", submit: "Anmelden", noAccount: "Neu bei icgc?", create: "Konto erstellen",
+          helpPrompt: "Brauchst du Hilfe mit deinem icgc-Konto?", help: "Hilfe erhalten", footerNote: "icgc-Kontozugang",
+          panelEyebrow: "Geprüfte Kreative · Nigeria", panelTitle: "Auftrag posten. Portfolio lesen.",
+          panelBody: "Melde dich an, um freigegebene Profile zu durchsuchen und eine Kontaktanfrage zu senden – oder registriere dich, um einen Eintrag zu beantragen.",
+          tagOne: "Geprüfte Portfolios", tagTwo: "Eine Anfrage gratis", tagThree: "Keine Bewertungen",
+          resetTitle: "Passwort zurücksetzen", resetBody: "Gib die E-Mail-Adresse deines icgc-Kontos ein. Die Bestätigung ist nur eine Vorschau; die Wiederherstellung ist nicht angebunden.", resetSubmit: "Weiter",
+          showPassword: "Passwort anzeigen", hidePassword: "Passwort ausblenden", closeDialog: "Dialog schließen",
+          previewSignIn: "Dies ist eine Designvorschau. Die icgc-Anmeldung ist nicht verbunden.",
+          previewProvider: "Die Anmeldung mit {provider} ist in dieser Vorschau nicht verbunden.", previewSignup: "Die Kontoerstellung ist in dieser Vorschau nicht verbunden.",
+          previewSupport: "Der icgc-Kontosupport ist in dieser Vorschau nicht verbunden.", previewReset: "Nur Vorschau — die Passwortwiederherstellung ist nicht verbunden.",
+          createTitle: "Erstelle dein Konto", signUpPageTitle: "Erstelle dein icgc-Konto", googleUp: "Mit Google registrieren", passkeyUp: "Mit Passkey registrieren", name: "Vollständiger Name", namePlaceholder: "Dein Name", newPasswordPlaceholder: "Passwort festlegen", passwordHint: "Mindestens 8 Zeichen", createSubmit: "Konto erstellen", haveAccount: "Du hast bereits ein Konto?", signInLink: "Anmelden", panelBodyUp: "Erstelle ein Konto, um geprüften Kreativen ein Projektbriefing zu senden und jede Antwort an einem Ort zu behalten."
+        },
+        pt: {
+          languageLabel: "Idioma", welcome: "Bem-vindo de volta", pageTitle: "Entre na sua conta icgc",
+          roleTitle: "Bem-vindo à icgc", roleHint: "Escolha como você usará a icgc.",
+          roleHire: "Preciso de um criativo", roleHireSub: "Explore portfólios revisados e envie um briefing de projeto.",
+          roleDrive: "Sou criativo", roleDriveSub: "Peça para ser listado, com um link para o seu trabalho.",
+          roleBack: "Voltar à icgc", change: "Alterar",
+          google: "Continuar com Google", passkey: "Entrar com chave de acesso", sso: "Outras formas de entrar", or: "ou",
+          email: "E-mail", emailPlaceholder: "voce@email.com", password: "Senha", passwordPlaceholder: "Sua senha",
+          forgot: "Esqueceu sua senha?", submit: "Entrar", noAccount: "Novo na icgc?", create: "Criar uma conta",
+          helpPrompt: "Precisa de ajuda com sua conta icgc?", help: "Fale com o suporte", footerNote: "Acesso à conta icgc",
+          panelEyebrow: "Criativos revisados · Nigéria", panelTitle: "Publique o trabalho. Leia o portfólio.",
+          panelBody: "Entre para explorar perfis aprovados e enviar um pedido de apresentação — ou cadastre-se para pedir a sua listagem.",
+          tagOne: "Portfólios revisados", tagTwo: "Um pedido grátis", tagThree: "Sem avaliações",
+          resetTitle: "Redefinir sua senha", resetBody: "Digite o e-mail da sua conta icgc. Você verá uma confirmação de demonstração; a recuperação não está conectada.", resetSubmit: "Continuar",
+          showPassword: "Mostrar senha", hidePassword: "Ocultar senha", closeDialog: "Fechar janela",
+          previewSignIn: "Esta é uma prévia de design. O acesso à conta icgc não está conectado.",
+          previewProvider: "O acesso com {provider} não está conectado nesta prévia.", previewSignup: "A criação de contas não está conectada nesta prévia.",
+          previewSupport: "O suporte da conta icgc não está conectado nesta prévia.", previewReset: "Somente prévia — a recuperação de senha não está conectada.",
+          createTitle: "Crie sua conta", signUpPageTitle: "Crie sua conta icgc", googleUp: "Cadastrar com Google", passkeyUp: "Cadastrar com chave de acesso", name: "Nome completo", namePlaceholder: "Seu nome", newPasswordPlaceholder: "Crie uma senha", passwordHint: "Pelo menos 8 caracteres", createSubmit: "Criar conta", haveAccount: "Já tem uma conta?", signInLink: "Entrar", panelBodyUp: "Crie uma conta para enviar um briefing de projeto a criativos revisados e manter cada resposta em um só lugar."
+        },
+        yo: {
+          languageLabel: "Èdè", welcome: "Ẹ kú àbọ̀", pageTitle: "Wọlé sí àkọọ́lẹ̀ icgc rẹ",
+          roleTitle: "Ẹ kú àbọ̀ sí icgc", roleHint: "Yan bí o ṣe fẹ́ lo icgc.",
+          roleHire: "Mo nílò olùṣẹ̀dá", roleHireSub: "Wo àwọn ìtàn iṣẹ́ tí a ti ṣàyẹ̀wò, kí o sì fi ìwé iṣẹ́ ránṣẹ́.",
+          roleDrive: "Olùṣẹ̀dá ni mí", roleDriveSub: "Bẹ̀rẹ̀ fún kíkọ orúkọ rẹ, pẹ̀lú ọ̀nà asopọ̀ sí iṣẹ́ rẹ.",
+          roleBack: "Padà sí icgc", change: "Yí padà",
+          google: "Tẹ̀síwájú pẹ̀lú Google", passkey: "Wọlé pẹ̀lú passkey", sso: "Àwọn ọ̀nà mìíràn láti wọlé", or: "tàbí",
+          email: "Íméèlì", emailPlaceholder: "iwọ@email.com", password: "Ọ̀rọ̀ aṣínà", passwordPlaceholder: "Ọ̀rọ̀ aṣínà rẹ",
+          forgot: "O gbàgbé ọ̀rọ̀ aṣínà rẹ?", submit: "Wọlé", noAccount: "Ṣé o ṣẹ̀ẹ̀ darapọ̀ mọ́ icgc?", create: "Ṣẹ̀dá àkọọ́lẹ̀",
+          helpPrompt: "Ṣé o nílò ìrànlọ́wọ́ pẹ̀lú àkọọ́lẹ̀ icgc rẹ?", help: "Gba ìrànlọ́wọ́", footerNote: "Wíwọlé sí àkọọ́lẹ̀ icgc",
+          panelEyebrow: "Àwọn olùṣẹ̀dá tí a ṣàyẹ̀wò · Nàìjíríà", panelTitle: "Fi iṣẹ́ sílẹ̀. Ka ìtàn iṣẹ́.",
+          panelBody: "Wọlé láti wo àwọn profáìlì tí a fọwọ́ sí, kí o sì fi ìbéèrè ìfihàn ránṣẹ́ — tàbí forúkọsílẹ̀ láti bẹ̀rẹ̀ fún kíkọ orúkọ rẹ.",
+          tagOne: "Àwọn ìtàn iṣẹ́ tí a ṣàyẹ̀wò", tagTwo: "Ìbéèrè kan lọ́fẹ̀ẹ́", tagThree: "Kò sí ìdíwọ̀n",
+          resetTitle: "Tun ọ̀rọ̀ aṣínà ṣe", resetBody: "Tẹ íméèlì àkọọ́lẹ̀ icgc rẹ sí. Ìmúdájú àpẹẹrẹ yóò hàn; a kò so ìmúpadàbọ̀sípò pọ̀ mọ́ iṣẹ́ gidi.", resetSubmit: "Tẹ̀síwájú",
+          showPassword: "Fi ọ̀rọ̀ aṣínà hàn", hidePassword: "Fi ọ̀rọ̀ aṣínà pamọ́", closeDialog: "Pa fèrèsé yìí",
+          previewSignIn: "Àwòrán àpẹẹrẹ ni èyí. A kò so wíwọlé sí àkọọ́lẹ̀ icgc pọ̀ mọ́ iṣẹ́ gidi.",
+          previewProvider: "A kò so wíwọlé {provider} pọ̀ mọ́ iṣẹ́ gidi nínú àpẹẹrẹ yìí.", previewSignup: "A kò so ṣíṣẹ̀dá àkọọ́lẹ̀ pọ̀ mọ́ iṣẹ́ gidi nínú àpẹẹrẹ yìí.",
+          previewSupport: "A kò so ìrànlọ́wọ́ àkọọ́lẹ̀ icgc pọ̀ mọ́ iṣẹ́ gidi nínú àpẹẹrẹ yìí.", previewReset: "Àpẹẹrẹ nìkan — a kò so ìmúpadàbọ̀sípò ọ̀rọ̀ aṣínà pọ̀ mọ́ iṣẹ́ gidi.",
+          createTitle: "Ṣẹ̀dá àkọọ́lẹ̀ rẹ", signUpPageTitle: "Ṣẹ̀dá àkọọ́lẹ̀ icgc rẹ", googleUp: "Forúkọsílẹ̀ pẹ̀lú Google", passkeyUp: "Forúkọsílẹ̀ pẹ̀lú passkey", name: "Orúkọ kíkún", namePlaceholder: "Orúkọ rẹ", newPasswordPlaceholder: "Ṣẹ̀dá ọ̀rọ̀ aṣínà", passwordHint: "Ó kéré tán àmì mẹ́jọ (8)", createSubmit: "Ṣẹ̀dá àkọọ́lẹ̀", haveAccount: "Ṣé o ti ní àkọọ́lẹ̀ tẹ́lẹ̀?", signInLink: "Wọlé", panelBodyUp: "Ṣẹ̀dá àkọọ́lẹ̀ láti fi ìwé iṣẹ́ ránṣẹ́ sí àwọn olùṣẹ̀dá tí a ṣàyẹ̀wò, kí o sì tọ́jú gbogbo ìdáhùn sí ibì kan."
+        },
+        ha: {
+          languageLabel: "Harshe", welcome: "Barka da dawowa", pageTitle: "Shiga cikin asusunka na icgc",
+          roleTitle: "Barka da zuwa icgc", roleHint: "Zaɓi yadda za ka yi amfani da icgc.",
+          roleHire: "Ina buƙatar mai ƙirƙira", roleHireSub: "Duba fayilolin ayyukan da aka tantance ka aika taƙaitaccen aiki.",
+          roleDrive: "Ni mai ƙirƙira ne", roleDriveSub: "Nemi a jera sunanka, da hanyar haɗi zuwa aikinka.",
+          roleBack: "Komawa icgc", change: "Canza",
+          google: "Ci gaba da Google", passkey: "Shiga da passkey", sso: "Sauran hanyoyin shiga", or: "ko",
+          email: "Imel", emailPlaceholder: "kai@email.com", password: "Kalmar sirri", passwordPlaceholder: "Kalmar sirrinka",
+          forgot: "Ka manta kalmar sirrinka?", submit: "Shiga", noAccount: "Sabo ga icgc?", create: "Ƙirƙiri asusu",
+          helpPrompt: "Kana buƙatar taimako da asusunka na icgc?", help: "Samu taimako", footerNote: "Shiga asusun icgc",
+          panelEyebrow: "Masu ƙirƙira da aka tantance · Najeriya", panelTitle: "Sanya aikin. Karanta fayil ɗin ayyuka.",
+          panelBody: "Shiga don duba bayanan da aka amince da su ka aika buƙatar gabatarwa — ko yi rajista don neman a jera sunanka.",
+          tagOne: "Fayilolin ayyuka da aka tantance", tagTwo: "Buƙata ɗaya a kyauta", tagThree: "Babu kimantawa",
+          resetTitle: "Sake saita kalmar sirri", resetBody: "Shigar da imel ɗin asusunka na icgc. Za a nuna saƙon gwaji; ba a haɗa dawo da kalmar sirri da sabis ba.", resetSubmit: "Ci gaba",
+          showPassword: "Nuna kalmar sirri", hidePassword: "Ɓoye kalmar sirri", closeDialog: "Rufe taga",
+          previewSignIn: "Wannan samfoti ne kawai. Ba a haɗa shiga asusun icgc da sabis ba.",
+          previewProvider: "Ba a haɗa shiga ta {provider} da wannan samfoti ba.", previewSignup: "Ba a haɗa ƙirƙirar asusu da wannan samfoti ba.",
+          previewSupport: "Ba a haɗa tallafin asusun icgc da wannan samfoti ba.", previewReset: "Samfoti kawai — ba a haɗa dawo da kalmar sirri ba.",
+          createTitle: "Ƙirƙiri asusunka", signUpPageTitle: "Ƙirƙiri asusunka na icgc", googleUp: "Yi rajista da Google", passkeyUp: "Yi rajista da passkey", name: "Cikakken suna", namePlaceholder: "Sunanka", newPasswordPlaceholder: "Ƙirƙiri kalmar sirri", passwordHint: "Aƙalla haruffa 8", createSubmit: "Ƙirƙiri asusu", haveAccount: "Kana da asusu tuni?", signInLink: "Shiga", panelBodyUp: "Ƙirƙiri asusu don aika taƙaitaccen aiki zuwa ga masu ƙirƙira da aka tantance, ka adana kowace amsa a wuri ɗaya."
+        },
+        ar: {
+          languageLabel: "اللغة", welcome: "مرحبًا بعودتك", pageTitle: "سجّل الدخول إلى حسابك في icgc",
+          roleTitle: "مرحبًا بك في icgc", roleHint: "اختر كيف ستستخدم icgc.",
+          roleHire: "أحتاج إلى مبدع", roleHireSub: "تصفّح ملفات أعمال مُراجَعة وأرسل ملخّص مشروع.",
+          roleDrive: "أنا مبدع", roleDriveSub: "اطلب إدراج اسمك، مع رابط لعملك.",
+          roleBack: "العودة إلى icgc", change: "تغيير",
+          google: "المتابعة باستخدام Google", passkey: "تسجيل الدخول بمفتاح مرور", sso: "خيارات أخرى لتسجيل الدخول", or: "أو",
+          email: "البريد الإلكتروني", emailPlaceholder: "name@email.com", password: "كلمة المرور", passwordPlaceholder: "كلمة المرور",
+          forgot: "هل نسيت كلمة المرور؟", submit: "تسجيل الدخول", noAccount: "جديد في icgc؟", create: "إنشاء حساب",
+          helpPrompt: "هل تحتاج إلى مساعدة في حسابك في icgc؟", help: "احصل على الدعم", footerNote: "الوصول إلى حساب icgc",
+          panelEyebrow: "مبدعون مُراجَعون · نيجيريا", panelTitle: "انشر المهمة. اقرأ ملف الأعمال.",
+          panelBody: "سجّل الدخول لتصفّح الملفات المعتمدة وإرسال طلب تعريف — أو أنشئ حسابًا لطلب إدراج اسمك.",
+          tagOne: "ملفات أعمال مُراجَعة", tagTwo: "طلب واحد مجانًا", tagThree: "بلا تقييمات",
+          resetTitle: "إعادة تعيين كلمة المرور", resetBody: "أدخل البريد الإلكتروني لحسابك في icgc. ستظهر رسالة تأكيد تجريبية؛ استعادة كلمة المرور غير متصلة هنا.", resetSubmit: "متابعة",
+          showPassword: "إظهار كلمة المرور", hidePassword: "إخفاء كلمة المرور", closeDialog: "إغلاق النافذة",
+          previewSignIn: "هذه معاينة للتصميم. تسجيل الدخول إلى حساب icgc غير متصل.",
+          previewProvider: "تسجيل الدخول عبر {provider} غير متصل في هذه المعاينة.", previewSignup: "إنشاء الحساب غير متصل في هذه المعاينة.",
+          previewSupport: "دعم حساب icgc غير متصل في هذه المعاينة.", previewReset: "للمعاينة فقط — استعادة كلمة المرور غير متصلة.",
+          createTitle: "أنشئ حسابك", signUpPageTitle: "أنشئ حسابك في icgc", googleUp: "التسجيل باستخدام Google", passkeyUp: "التسجيل بمفتاح مرور", name: "الاسم الكامل", namePlaceholder: "اسمك", newPasswordPlaceholder: "أنشئ كلمة مرور", passwordHint: "8 أحرف على الأقل", createSubmit: "إنشاء حساب", haveAccount: "لديك حساب بالفعل؟", signInLink: "تسجيل الدخول", panelBodyUp: "أنشئ حسابًا لإرسال ملخّص مشروع إلى مبدعين مُراجَعين والاحتفاظ بكل رد في مكان واحد."
+        }
+      };
+
+      const languageNames = { en: "English", es: "Español", fr: "Français", de: "Deutsch", pt: "Português", yo: "Yorùbá", ha: "Hausa", ar: "العربية" };
+      const localeCodes = Object.keys(copy);
+      const languageTrigger = document.getElementById("language-trigger");
+      const languageMenu = document.getElementById("language-menu");
+      const languageOptions = [...document.querySelectorAll(".language-option")];
+      const currentLanguage = document.getElementById("current-language");
+      const authContent = document.getElementById("auth-content");
+      const panelInfo = document.querySelector(".brand-panel__info");
+      const toast = document.getElementById("toast");
+      const email = document.getElementById("email");
+      const password = document.getElementById("password");
+      const submit = document.getElementById("submit-button");
+      const signInForm = document.getElementById("sign-in-form");
+      const formStatus = document.getElementById("form-status");
+      const passwordToggle = document.getElementById("password-toggle");
+      const resetDialog = document.getElementById("reset-dialog");
+      const resetForm = document.getElementById("reset-form");
+      const resetEmail = document.getElementById("reset-email");
+      const resetStatus = document.getElementById("reset-status");
+      let activeLocale = "en";
+      let mode = "sign-in";
+      // Registering starts with a role choice; signing in goes straight to the form.
+      let step = "form";
+      let role = null;
+      const roleStep = document.getElementById("role-step");
+      const formStep = document.getElementById("form-step");
+      const roleChip = document.getElementById("role-chip");
+      const roleChipName = document.getElementById("role-chip-name");
+      const isEmbedded = window.parent !== window;
+      const fullName = document.getElementById("full-name");
+      const forgotPassword = document.getElementById("forgot-password");
+      const signUpKeys = {
+        welcome: "createTitle", pageTitle: "signUpPageTitle", google: "googleUp", passkey: "passkeyUp",
+        passwordPlaceholder: "newPasswordPlaceholder", submit: "createSubmit", noAccount: "haveAccount",
+        create: "signInLink", panelBody: "panelBodyUp"
+      };
+
+      function keyFor(key) {
+        return mode === "sign-up" && signUpKeys[key] ? signUpKeys[key] : key;
+      }
+
+      function notifyParent(type, detail = {}) {
+        if (isEmbedded) window.parent.postMessage({ source: "icgc-auth", type, ...detail }, "*");
+      }
+      let toastTimer = 0;
+
+      function getSavedLocale() {
+        try {
+          const saved = localStorage.getItem("icgc-sign-in-language");
+          return localeCodes.includes(saved) ? saved : "en";
+        } catch (_) { return "en"; }
+      }
+
+      function translate(locale) {
+        const strings = copy[locale] || copy.en;
+        activeLocale = locale;
+        document.documentElement.lang = locale;
+        authContent.dir = locale === "ar" ? "rtl" : "ltr";
+        panelInfo.dir = locale === "ar" ? "rtl" : "ltr";
+        currentLanguage.textContent = languageNames[locale];
+        languageTrigger.setAttribute("aria-label", `${strings.languageLabel}: ${languageNames[locale]}`);
+        document.getElementById("language-options").setAttribute("aria-label", strings.languageLabel);
+
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const key = keyFor(element.dataset.i18n);
+          if (strings[key] !== undefined) element.textContent = strings[key];
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+          const key = keyFor(element.dataset.i18nPlaceholder);
+          if (strings[key] !== undefined) element.placeholder = strings[key];
+        });
+        document.getElementById("auth-title").textContent = strings[step === "role" ? "roleTitle" : keyFor("welcome")];
+        document.getElementById("auth-subtitle").textContent = strings[step === "role" ? "roleHint" : keyFor("pageTitle")];
+        if (role) roleChipName.textContent = strings[role === "client" ? "roleHire" : "roleDrive"];
+
+        passwordToggle.setAttribute("aria-label", password.type === "password" ? strings.showPassword : strings.hidePassword);
+        passwordToggle.title = passwordToggle.getAttribute("aria-label");
+        document.getElementById("close-reset").setAttribute("aria-label", strings.closeDialog);
+
+        languageOptions.forEach((option) => {
+          const selected = option.dataset.locale === locale;
+          option.setAttribute("aria-selected", String(selected));
+          if (selected) option.setAttribute("tabindex", "0");
+          else option.setAttribute("tabindex", "-1");
+        });
+        document.querySelectorAll("[data-provider]").forEach((button) => {
+          button.dataset.message = strings.previewProvider.replace("{provider}", button.dataset.provider);
+        });
+        document.querySelectorAll("[data-demo-message]").forEach((button) => {
+          button.dataset.message = button.dataset.demoMessage === "signup" ? strings.previewSignup : strings.previewSupport;
+        });
+        if (!formStatus.hidden) formStatus.textContent = mode === "sign-up" ? strings.previewSignup : strings.previewSignIn;
+        document.title = `${strings[keyFor("submit")]} · icgc`;
+        try { localStorage.setItem("icgc-sign-in-language", locale); } catch (_) { /* file previews may disable storage */ }
+      }
+
+      function setMenu(open, focusSelected = false) {
+        languageMenu.hidden = !open;
+        languageTrigger.setAttribute("aria-expanded", String(open));
+        if (open && focusSelected) {
+          const selected = languageOptions.find((option) => option.dataset.locale === activeLocale);
+          selected?.focus();
+        }
+      }
+
+      languageTrigger.addEventListener("click", () => {
+        const open = languageMenu.hidden;
+        setMenu(open, open);
+      });
+      languageOptions.forEach((option) => option.addEventListener("click", () => {
+        translate(option.dataset.locale);
+        setMenu(false);
+        languageTrigger.focus();
+      }));
+
+      document.addEventListener("pointerdown", (event) => {
+        if (!event.target.closest(".language-picker")) setMenu(false);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !languageMenu.hidden) {
+          setMenu(false);
+          languageTrigger.focus();
+        } else if (event.key === "Escape" && isEmbedded && !resetDialog.open) {
+          notifyParent("close");
+        }
+        if (languageMenu.hidden || !["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+        const options = languageOptions;
+        const current = Math.max(0, options.indexOf(document.activeElement));
+        let next = current;
+        if (event.key === "ArrowDown") next = (current + 1) % options.length;
+        if (event.key === "ArrowUp") next = (current - 1 + options.length) % options.length;
+        if (event.key === "Home") next = 0;
+        if (event.key === "End") next = options.length - 1;
+        event.preventDefault();
+        options[next].focus();
+      });
+
+      function updateSubmitState() {
+        const validEmail = email.value.trim() !== "" && email.validity.valid;
+        const validPassword = mode === "sign-up" ? password.value.length >= 8 : password.value.trim() !== "";
+        const validName = mode === "sign-in" || fullName.value.trim() !== "";
+        submit.disabled = !(validEmail && validPassword && validName);
+      }
+
+      function setMode(nextMode) {
+        mode = nextMode === "sign-up" ? "sign-up" : "sign-in";
+        const signingUp = mode === "sign-up";
+        document.querySelectorAll("[data-signup-only]").forEach((element) => { element.hidden = !signingUp; });
+        forgotPassword.hidden = signingUp;
+        password.autocomplete = signingUp ? "new-password" : "current-password";
+        formStatus.hidden = true;
+        applyStep(signingUp && !role ? "role" : "form");
+        translate(activeLocale);
+        updateSubmitState();
+      }
+
+      function applyStep(next) {
+        step = next;
+        roleStep.hidden = step !== "role";
+        formStep.hidden = step !== "form";
+        roleChip.hidden = step !== "form" || !role || mode !== "sign-up";
+      }
+
+      function firstField() {
+        if (step === "role") return document.querySelector(".role-card");
+        return mode === "sign-up" ? fullName : email;
+      }
+
+      function pickRole(nextRole) {
+        role = nextRole;
+        applyStep("form");
+        translate(activeLocale);
+        notifyParent("role", { role });
+        firstField().focus();
+      }
+
+      function switchMode(nextMode) {
+        setMode(nextMode);
+        notifyParent("mode", { mode });
+        if (!isEmbedded) {
+          try { history.replaceState(null, "", `#${mode}`); } catch (_) { /* opaque file previews block URL updates */ }
+        }
+        firstField().focus();
+      }
+
+      document.querySelector("[data-mode-switch]").addEventListener("click", () => {
+        switchMode(mode === "sign-up" ? "sign-in" : "sign-up");
+      });
+
+      window.addEventListener("message", (event) => {
+        const data = event.data;
+        if (event.source !== window.parent || !data || data.source !== "icgc-landing" || data.type !== "mode") return;
+        // The two role cards ("I need a creative", "I am a creative") name
+        // the role, so the
+        // role question is skipped; plain Register still asks it.
+        if (data.role === "client" || data.role === "creative") role = data.role;
+        setMode(data.mode);
+      });
+
+      fullName.addEventListener("input", updateSubmitState);
+      email.addEventListener("input", updateSubmitState);
+      password.addEventListener("input", updateSubmitState);
+      signInForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!email.checkValidity()) { email.reportValidity(); return; }
+        if (mode === "sign-up" && !fullName.value.trim()) { fullName.focus(); return; }
+        if (!password.value) { password.focus(); return; }
+        formStatus.textContent = mode === "sign-up" ? copy[activeLocale].previewSignup : copy[activeLocale].previewSignIn;
+        formStatus.hidden = false;
+      });
+
+      passwordToggle.addEventListener("click", () => {
+        const reveal = password.type === "password";
+        password.type = reveal ? "text" : "password";
+        passwordToggle.classList.toggle("is-visible", reveal);
+        const label = reveal ? copy[activeLocale].hidePassword : copy[activeLocale].showPassword;
+        passwordToggle.setAttribute("aria-label", label);
+        passwordToggle.title = label;
+        password.focus();
+      });
+
+      function announce(message) {
+        window.clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 3600);
+      }
+
+      document.querySelectorAll("[data-provider]").forEach((button) => button.addEventListener("click", () => {
+        announce(button.dataset.message || copy[activeLocale].previewProvider.replace("{provider}", button.dataset.provider));
+      }));
+      document.querySelectorAll("[data-demo-message]").forEach((button) => button.addEventListener("click", () => announce(button.dataset.message)));
+      document.querySelector("[data-home-link]").addEventListener("click", (event) => {
+        if (!isEmbedded) return;
+        event.preventDefault();
+        notifyParent("close");
+      });
+
+      document.getElementById("forgot-password").addEventListener("click", () => {
+        resetEmail.value = email.value;
+        resetStatus.textContent = "";
+        if (typeof resetDialog.showModal === "function") resetDialog.showModal();
+        else resetDialog.setAttribute("open", "");
+        window.setTimeout(() => resetEmail.focus(), 20);
+      });
+
+      document.getElementById("close-reset").addEventListener("click", () => resetDialog.close());
+      resetDialog.addEventListener("click", (event) => {
+        const rect = resetDialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) resetDialog.close();
+      });
+      resetForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!resetEmail.checkValidity()) { resetEmail.reportValidity(); return; }
+        resetStatus.textContent = copy[activeLocale].previewReset;
+      });
+
+
+      document.querySelectorAll(".role-card").forEach((card) => card.addEventListener("click", () => pickRole(card.dataset.role)));
+      document.getElementById("role-change").addEventListener("click", () => {
+        applyStep("role");
+        translate(activeLocale);
+        firstField().focus();
+      });
+      document.querySelector("[data-close-dialog]").addEventListener("click", () => {
+        if (isEmbedded) notifyParent("close");
+        else window.location.href = document.querySelector("[data-home-link]").href;
+      });
+
+      activeLocale = getSavedLocale();
+      setMode(location.hash === "#sign-up" ? "sign-up" : "sign-in");
+    })();
+  </script>
+</body>
+</html>

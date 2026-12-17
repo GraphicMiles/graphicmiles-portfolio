@@ -1,0 +1,2092 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>icgc: Find a creative you can actually see</title>
+  <meta name="description" content="A reviewed directory of Nigerian digital creatives. Browse approved profiles, see their work, then send a project brief.">
+  <link rel="preload" href="assets/fonts/ppneuemontreal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ppneuemontreal-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <script>
+    // Motion states apply from the first paint, so nothing is shown and then
+    // hidden again when the main script arrives. If the main script never
+    // finishes, the page falls back to plain, fully visible content.
+    document.documentElement.classList.add("js");
+    document.addEventListener("DOMContentLoaded", function () {
+      if (!window.icgcReady) document.documentElement.classList.remove("js");
+    });
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container site-header__bar">
+      <ul class="site-header__links">
+        <li><a class="nav-link" href="#fees">Fees</a></li>
+        <li><a class="nav-link" href="#how-it-works">How it works</a></li>
+        <li><a class="nav-link" href="#creatives">For creatives</a></li>
+        <li><a class="nav-link" href="#review">Review</a></li>
+        <li><a class="nav-link" href="#faq">FAQ</a></li>
+      </ul>
+
+      <a class="brand" href="#top" aria-label="icgc home">
+        <svg class="brand__mark" viewBox="10 4 224 92" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 36 C25.5 46 25 56 24.5 66"/><path d="M29 15.5 C29 17.5 29 19.5 29 21.5"/><path d="M92 30 A 21 21 0 1 0 92 60"/><ellipse cx="128" cy="45" rx="17" ry="18" transform="rotate(-5 128 45)"/><path d="M145 42 C147 52 147 60 145 70 C143 81 134 87 122 85 C118 84 116 83 114 81"/><path d="M210 30 A 21 21 0 1 0 210 60"/></g></svg>
+        <span class="brand__name visually-hidden">icgc</span>
+      </a>
+
+      <div class="site-header__actions">
+        <a class="nav-link site-header__sign-in" href="#sign-in">Log in</a>
+        <a class="button button--primary site-header__register" href="#sign-up">Register</a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu-panel" data-menu-toggle>
+          <span data-menu-label>Menu</span>
+          <svg class="menu-button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m-7-7h14"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="menu-panel" id="menu-panel" aria-label="Main menu">
+    <div class="container">
+      <ul class="menu-panel__list">
+        <li><a class="menu-panel__link" href="#fees">Fees</a></li>
+        <li><a class="menu-panel__link" href="#how-it-works">How it works</a></li>
+        <li><a class="menu-panel__link" href="#creatives">For creatives</a></li>
+        <li><a class="menu-panel__link" href="#review">Review</a></li>
+        <li><a class="menu-panel__link" href="#faq">FAQ</a></li>
+        <li><a class="menu-panel__link" href="#sign-in">Log in</a></li>
+        <li><a class="menu-panel__link" href="#sign-up">Register</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <picture class="hero__media">
+        <source media="(max-width: 767px), (orientation: portrait) and (max-width: 1100px)" srcset="assets/img/hero-mobile.webp">
+        <img fetchpriority="high" src="assets/img/hero-desktop.webp" alt="A Nigerian neighbourhood street at dusk, neighbours talking outside a lit corner shop.">
+      </picture>
+
+      <div class="hero__content">
+        <h1 class="hero__title burn" id="hero-title" data-on="load">
+          <span class="hero__title-line">Post the job.</span>
+          <span class="hero__title-line">Read the <em>portfolio.</em></span>
+        </h1>
+        <p class="hero__lede" data-burn-follow style="--burn-follow-delay: 0.12s">A reviewed directory of Nigerian digital creatives. Browse approved profiles, see their work, then send a project brief.</p>
+        <div class="hero__actions" data-burn-follow style="--burn-follow-delay: 0.2s">
+          <a class="button button--primary hero__action" href="#sign-up">Find a creative</a>
+          <a class="button button--secondary hero__action" href="#creatives">Apply to be listed</a>
+        </div>
+      </div>
+    </section>
+    <script>
+      // The hero load-in starts as soon as the hero is on screen, not when
+      // the rest of the page has arrived.
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          document.getElementById("hero-title").setAttribute("data-in", "");
+        });
+      });
+    </script>
+    <section class="technology" id="find" aria-labelledby="technology-title">
+      <div class="container">
+        <header class="technology__copy section-head">
+          <h2 class="section-title" id="technology-title">One request, any category we review.</h2>
+          <p class="section-lead">Say what the work is, which craft it needs and what you can spend. Your brief goes to a creative we have reviewed, not to a bidding board.</p>
+        </header>
+
+        <div class="booking-scene">
+          <div class="booking-scene__frame">
+            <img class="booking-scene__photo" src="assets/img/tech-aerial.webp" width="1312" height="816" alt="Aerial view of a tree-lined intersection in an Abuja neighbourhood, with one blue car turning." decoding="async">
+          </div>
+          <div class="trip-widget" role="group" aria-labelledby="trip-widget-title">
+            <div class="trip-widget__tabs" role="group" aria-label="Brief size">
+              <button class="trip-widget__tab is-selected" type="button" aria-pressed="true" data-trip-mode="short">Short</button>
+              <button class="trip-widget__tab" type="button" aria-pressed="false" data-trip-mode="long">Long</button>
+              <button class="trip-widget__tab" type="button" aria-pressed="false" data-trip-mode="full">Full</button>
+            </div>
+            <h3 class="trip-widget__title" id="trip-widget-title">Find a creative</h3>
+            <label class="trip-widget__field">
+              <span class="trip-widget__label">What do you need made</span>
+              <span class="trip-widget__value" data-trip-value>Choose a craft</span>
+              <select class="trip-widget__select" name="craft" required data-trip-select data-trip-destination>
+                <option value="" selected disabled>Choose a craft</option>
+                <option value="brand">Brand and identity</option>
+                <option value="web">Web and product</option>
+                <option value="social">Social and content</option>
+                <option value="print">Print and illustration</option>
+              </select>
+              <svg class="trip-widget__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg>
+            </label>
+            <label class="trip-widget__field">
+              <span class="trip-widget__label">What you can spend</span>
+              <span class="trip-widget__value" data-trip-value>₦50,000 to ₦150,000</span>
+              <select class="trip-widget__select" name="budget" data-trip-select data-trip-tier>
+                <option value="brand">Under ₦50,000</option>
+                <option value="web" selected>₦50,000 to ₦150,000</option>
+                <option value="social">₦150,000 to ₦400,000</option>
+                <option value="print">Above ₦400,000</option>
+              </select>
+              <svg class="trip-widget__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg>
+            </label>
+            <p class="trip-widget__note" data-trip-price>Choose a craft to see what a brief names</p>
+            <a class="button button--primary trip-widget__action" href="#sign-up" data-trip-action>Register to browse creatives</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="tiers" id="fees" aria-labelledby="tiers-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" id="tiers-title">Four crafts reviewed at launch.</h2>
+          <p class="section-lead">A category is listed only when there is a reviewer and a written rubric for it. The rest wait until both exist.</p>
+        </header>
+        <ul class="tiers__list">
+          <li class="tier">
+            <h3 class="tier__name">Brand and identity</h3>
+            <p class="tier__for">Logo, colours and type for a new or refreshed brand.</p>
+            <p class="tier__price"><span class="tier__unit">What the review looks for</span></p>
+            <ul class="tier__points">
+              <li>Range of marks</li>
+              <li>Application to real surfaces</li>
+              <li>Clear thinking</li>
+            </ul>
+          </li>
+          <li class="tier">
+            <h3 class="tier__name">Web and product design</h3>
+            <p class="tier__for">Landing pages, storefronts and app screens.</p>
+            <p class="tier__price"><span class="tier__unit">What the review looks for</span></p>
+            <ul class="tier__points">
+              <li>Mobile layouts</li>
+              <li>Type hierarchy</li>
+              <li>Work taken to build</li>
+            </ul>
+          </li>
+          <li class="tier">
+            <h3 class="tier__name">Social and content design</h3>
+            <p class="tier__for">Campaign tiles, ad sets and a steady content look.</p>
+            <p class="tier__price"><span class="tier__unit">What the review looks for</span></p>
+            <ul class="tier__points">
+              <li>Consistency</li>
+              <li>Legibility at arm’s length</li>
+              <li>Originality</li>
+            </ul>
+          </li>
+          <li class="tier">
+            <h3 class="tier__name">Print, packaging and illustration</h3>
+            <p class="tier__for">Fliers, packaging, menus and drawn work.</p>
+            <p class="tier__price"><span class="tier__unit">What the review looks for</span></p>
+            <ul class="tier__points">
+              <li>Print readiness</li>
+              <li>Craft</li>
+              <li>Fit to the brief</li>
+            </ul>
+          </li>
+        </ul>
+        <div class="tiers__foot">
+          <p class="tiers__note">No ratings and no review scores are shown. You read the work and decide.</p>
+          <a class="button button--primary tiers__action" href="#sign-up">Register to browse creatives</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="drive" id="pilot" aria-labelledby="drive-title">
+      <div class="drive__content">
+        <h2 class="drive__title" id="drive-title">
+          <span class="drive__title-line">One free request.</span>
+          <span class="drive__title-line">₦500 after that.</span>
+        </h2>
+        <p class="drive__text section-lead">Every confirmed client account gets one introduction request free. After that, reaching a new creative costs a ₦500 test fee. Chats and replies stay free.</p>
+        <div class="install-card" role="group" aria-label="The icgc pilot">
+          <div class="install-card__front">
+            <div class="install-card__header">
+              <div class="install-card__icon" aria-hidden="true">
+                <svg class="install-card__mark" viewBox="10 4 224 92" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 36 C25.5 46 25 56 24.5 66"/><path d="M29 15.5 C29 17.5 29 19.5 29 21.5"/><path d="M92 30 A 21 21 0 1 0 92 60"/><ellipse cx="128" cy="45" rx="17" ry="18" transform="rotate(-5 128 45)"/><path d="M145 42 C147 52 147 60 145 70 C143 81 134 87 122 85 C118 84 116 83 114 81"/><path d="M210 30 A 21 21 0 1 0 210 60"/></g></svg>
+              </div>
+              <div class="install-card__identity">
+                <h3>The pilot</h3>
+                <p>Nigeria first. Closed alpha.</p>
+                <div class="install-card__actions">
+                  <a class="button button--primary install-card__get" href="#sign-up">Register</a>
+                </div>
+              </div>
+            </div>
+
+            <dl class="install-card__facts">
+              <div class="install-card__fact">
+                <dt>First request</dt>
+                <dd>Free</dd>
+                <span>One per confirmed account</span>
+              </div>
+              <div class="install-card__fact">
+                <dt>After that</dt>
+                <dd>₦500</dd>
+                <span>Per new creative</span>
+              </div>
+              <div class="install-card__fact">
+                <dt>Refund</dt>
+                <dd><span class="install-card__num">5</span> <span class="install-card__unit">business days</span></dd>
+                <span>If no reply, or declined</span>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="drive__media">
+        <img src="assets/img/studio.webp" alt="A designer at a desk in a Lagos studio, reviewing a layout on screen." decoding="async">
+      </div>
+    </section>
+
+    <section class="how-it-works" id="how-it-works" aria-labelledby="how-it-works-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" id="how-it-works-title">How an introduction works.</h2>
+          <p class="section-lead">Three steps from a posted brief to a chat that the creative agreed to.</p>
+        </header>
+        <ol class="how-steps">
+          <li class="how-step">
+            <span class="how-step__number" aria-hidden="true">1</span>
+            <h3 class="how-step__title">Post the brief</h3>
+            <p class="how-step__text">Say what the work is, its scope, your budget range and when you need it. One pending request at a time.</p>
+          </li>
+          <li class="how-step">
+            <span class="how-step__number" aria-hidden="true">2</span>
+            <h3 class="how-step__title">The creative decides</h3>
+            <p class="how-step__text">They see what they need to judge the fit and accept or decline. No chat opens until they accept.</p>
+          </li>
+          <li class="how-step">
+            <span class="how-step__number" aria-hidden="true">3</span>
+            <h3 class="how-step__title">Work it out in chat</h3>
+            <p class="how-step__text">Text only, between the two of you. The fee bought the introduction, not the hire.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="app-get" id="review" aria-labelledby="app-get-title">
+      <div class="container app-get__inner">
+        <div class="app-get__copy">
+          <header class="section-head">
+            <h2 class="section-title" id="app-get-title">One reviewer, one written rubric, one reason.</h2>
+            <p class="section-lead">What you made is scored against the rubric for the craft you applied under. If you are declined you get the reason in writing, and you can ask for a second look.</p>
+          </header>
+          <div class="store-buttons store-buttons--light" role="group" aria-label="Apply, and how a portfolio is reviewed">
+                <a class="store-button" href="#sign-up">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+                  <span><small>Start an</small>application</span>
+                </a>
+                <a class="store-button" href="#faq-review">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m22.018 13.298l-3.919 2.218l-9.164-5.049l9.164-5.049zm-3.919 4.464l-7.242-3.99l-1.922 1.088l9.164 5.049l9.164-5.049l-1.922-1.088z"/></svg>
+                  <span><small>How a portfolio</small>is reviewed</span>
+                </a>
+              </div>
+        </div>
+      </div>
+      <div class="app-get__visual">
+        <img class="app-get__photo" src="assets/img/app-closeup.webp" width="928" height="1152" alt="Close-up of the side of a phone against a dark background." decoding="async">
+      </div>
+    </section>
+
+    <section class="rider-story" aria-labelledby="rider-story-title">
+      <div class="container rider-story__layout">
+        <header class="section-head section-head--side">
+          <h2 class="section-title" id="rider-story-title">Who icgc is for.</h2>
+          <p class="section-lead">Small businesses and brands that need work made, and Nigerian creatives who can show work already done.</p>
+        </header>
+        <div class="rider-pile" data-rider-pile data-reveal>
+          <ol class="rider-pile__cards">
+            <li class="rider-pile__card">
+              <figure class="notice">
+                <img class="notice__avatar" src="assets/img/person-executive.webp" alt="A smiling founder in a dark jacket." width="144" height="144" decoding="async">
+                <div class="notice__body">
+                  <figcaption class="notice__meta"><span class="notice__name">Founders</span><span class="notice__chip">Brand and identity</span></figcaption>
+                  <p class="notice__text">A logo and a set of marks, reviewed for range, for how they sit on real surfaces, and for the thinking behind them.</p>
+                </div>
+                <span class="notice__veil" aria-hidden="true"></span>
+              </figure>
+            </li>
+            <li class="rider-pile__card">
+              <figure class="notice">
+                <img class="notice__avatar" src="assets/img/person-company.webp" alt="A smiling business owner at a desk." width="144" height="144" decoding="async">
+                <div class="notice__body">
+                  <figcaption class="notice__meta"><span class="notice__name">Small businesses</span><span class="notice__chip">Web and product</span></figcaption>
+                  <p class="notice__text">Landing pages and storefronts read on a phone first, for layout, type hierarchy and work taken to build.</p>
+                </div>
+                <span class="notice__veil" aria-hidden="true"></span>
+              </figure>
+            </li>
+            <li class="rider-pile__card">
+              <figure class="notice">
+                <img class="notice__avatar" src="assets/img/person-family.webp" alt="A smiling brand manager outdoors." width="144" height="144" decoding="async">
+                <div class="notice__body">
+                  <figcaption class="notice__meta"><span class="notice__name">Brand managers</span><span class="notice__chip">Social and content</span></figcaption>
+                  <p class="notice__text">Campaign tiles and ad sets checked for consistency, for how they read at arm’s length, and for originality.</p>
+                </div>
+                <span class="notice__veil" aria-hidden="true"></span>
+              </figure>
+            </li>
+            <li class="rider-pile__card">
+              <figure class="notice">
+                <img class="notice__avatar" src="assets/img/person-traveller.webp" alt="A smiling commuter at an airport." width="144" height="144" decoding="async">
+                <div class="notice__body">
+                  <figcaption class="notice__meta"><span class="notice__name">Agencies</span><span class="notice__chip">Print and packaging</span></figcaption>
+                  <p class="notice__text">Fliers, packaging, menus and illustration looked at for print readiness, craft and fit to the brief.</p>
+                </div>
+                <span class="notice__veil" aria-hidden="true"></span>
+              </figure>
+            </li>
+            <li class="rider-pile__card">
+              <figure class="notice">
+                <img class="notice__avatar" src="assets/img/person-creative.webp" alt="A smiling creative in a workshop." width="144" height="144" decoding="async">
+                <div class="notice__body">
+                  <figcaption class="notice__meta"><span class="notice__name">Creatives</span><span class="notice__chip">Apply to be listed</span></figcaption>
+                  <p class="notice__text">Send a link to work you can already show. A person opens it, asks what you made, and answers with a reason.</p>
+                </div>
+                <span class="notice__veil" aria-hidden="true"></span>
+              </figure>
+            </li>
+            <li class="rider-pile__card">
+              <figure class="notice">
+                <img class="notice__avatar" src="assets/img/person-family.webp" alt="A smiling client at home." width="144" height="144" decoding="async">
+                <div class="notice__body">
+                  <figcaption class="notice__meta"><span class="notice__name">Diaspora brands</span><span class="notice__chip">After the pilot</span></figcaption>
+                  <p class="notice__text">Nigeria first, for creatives based here and for Nigerian businesses. Buyers elsewhere come after the pilot.</p>
+                </div>
+                <span class="notice__veil" aria-hidden="true"></span>
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="trip-plan" id="queue" aria-labelledby="trip-plan-title">
+      <div class="container trip-plan__inner">
+        <div class="trip-plan__copy section-head section-head--side">
+          <h2 class="section-title" id="trip-plan-title">What happens after you apply.</h2>
+          <p class="section-lead">An application moves through these states. Only the last one puts a profile in the directory, and you can ask for a second look.</p>
+        </div>
+
+        <div class="trip-plan__visual">
+          <img class="trip-plan__photo" src="assets/img/trip-window.webp" width="928" height="1152" alt="A creative at a desk, looking at a phone beside a laptop." decoding="async">
+          <div class="trip-schedule" role="group" aria-label="Example application in the review queue">
+            <div class="trip-schedule__header">
+              <h3>The review queue</h3>
+              <span>Three states</span>
+            </div>
+            <ol class="trip-schedule__list">
+              <li class="trip-schedule__row">
+                <time class="trip-schedule__time">01</time>
+                <div class="trip-schedule__details">
+                  <h4>Draft</h4>
+                  <p>You are still writing the form</p>
+                </div>
+                <span class="trip-schedule__status">Private</span>
+              </li>
+              <li class="trip-schedule__row">
+                <time class="trip-schedule__time">02</time>
+                <div class="trip-schedule__details">
+                  <h4>Under review</h4>
+                  <p>A person checks the link against the rubric</p>
+                </div>
+                <span class="trip-schedule__status">In queue</span>
+              </li>
+              <li class="trip-schedule__row">
+                <time class="trip-schedule__time">03</time>
+                <div class="trip-schedule__details">
+                  <h4>Approved or declined</h4>
+                  <p>The decision comes with a reason</p>
+                </div>
+                <span class="trip-schedule__status">Decided</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="coverage" id="coverage" aria-labelledby="coverage-title">
+      <div class="container">
+        <div class="coverage__stage">
+          <h2 class="coverage__title section-title" id="coverage-title">Nigeria first. Closed alpha.</h2>
+          <div class="coverage__maps" data-coverage-maps>
+          <div class="coverage__map coverage__map--ng" data-reveal>
+            <img src="assets/img/map-ng.svg" alt="" width="94" height="77">
+            <ul class="coverage__markers" aria-label="Cities in Nigeria">
+              <li class="marker marker--serving" style="--x:6.7%; --y:75.7%; --i:0;" data-city="lagos">
+                <button class="marker__dot" type="button" data-city="lagos" aria-label="Lagos"></button>
+                <span class="marker__pill" aria-hidden="true"><span class="marker__pill-dot"></span><span class="marker__pill-label">Lagos</span></span>
+              </li>
+              <li class="marker marker--serving" style="--x:39.7%; --y:49.9%; --i:1;" data-city="abuja">
+                <button class="marker__dot" type="button" data-city="abuja" aria-label="Abuja"></button>
+                <span class="marker__pill" aria-hidden="true"><span class="marker__pill-dot"></span><span class="marker__pill-label">Abuja</span></span>
+              </li>
+              <li class="marker marker--next" style="--x:11.4%; --y:67.1%; --i:2;" data-city="ibadan">
+                <button class="marker__dot" type="button" data-city="ibadan" aria-label="Ibadan"></button>
+                <span class="marker__pill" aria-hidden="true"><span class="marker__pill-dot"></span><span class="marker__pill-label">Ibadan</span></span>
+              </li>
+              <li class="marker marker--next" style="--x:25.0%; --y:77.7%; --i:3;" data-city="benin-city">
+                <button class="marker__dot" type="button" data-city="benin-city" aria-label="Benin City"></button>
+                <span class="marker__pill" aria-hidden="true"><span class="marker__pill-dot"></span><span class="marker__pill-label">Benin City</span></span>
+              </li>
+              <li class="marker marker--next" style="--x:39.8%; --y:35.4%; --i:4;" data-city="kaduna">
+                <button class="marker__dot" type="button" data-city="kaduna" aria-label="Kaduna"></button>
+                <span class="marker__pill" aria-hidden="true"><span class="marker__pill-dot"></span><span class="marker__pill-label">Kaduna</span></span>
+              </li>
+              <li class="marker marker--next" style="--x:49.5%; --y:20.2%; --i:5;" data-city="kano">
+                <button class="marker__dot" type="button" data-city="kano" aria-label="Kano"></button>
+                <span class="marker__pill" aria-hidden="true"><span class="marker__pill-dot"></span><span class="marker__pill-label">Kano</span></span>
+              </li>
+              <li class="marker marker--next" style="--x:40.9%; --y:76.4%; --i:6;" data-city="enugu">
+                <button class="marker__dot" type="button" data-city="enugu" aria-label="Enugu"></button>
+                <span class="marker__pill" aria-hidden="true"><span class="marker__pill-dot"></span><span class="marker__pill-label">Enugu</span></span>
+              </li>
+              <li class="marker marker--next" style="--x:36.8%; --y:93.1%; --i:7;" data-city="port-harcourt">
+                <button class="marker__dot" type="button" data-city="port-harcourt" aria-label="Port Harcourt"></button>
+                <span class="marker__pill" aria-hidden="true"><span class="marker__pill-dot"></span><span class="marker__pill-label">Port Harcourt</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="coverage__map coverage__map--africa">
+            <img src="assets/img/map-africa.svg" alt="" width="48" height="53">
+          </div>
+          </div>
+          <div class="coverage__visual">
+            <div class="coverage__circle">
+            <img class="coverage__city-image" src="assets/img/city-lagos.webp" alt="The Lekki–Ikoyi Link Bridge over the lagoon, with the Lagos skyline behind it." data-city-image="lagos" decoding="async">
+            <img class="coverage__city-image" src="assets/img/city-abuja.webp" alt="Aso Rock rising behind a tree-lined avenue in Abuja." data-city-image="abuja" decoding="async">
+            </div>
+            <img class="coverage__car" width="395" height="1503" src="assets/img/coverage-creative.webp" alt="A creative standing in front of the Lagos skyline, holding a laptop." decoding="async">
+          </div>
+        </div>
+
+        <div class="coverage__groups">
+          <details class="coverage__group coverage__group--serving" data-coverage-group>
+            <summary class="coverage__group-title"><span>Launching first</span><svg class="coverage__toggle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m-7-7h14"/></svg></summary>
+            <div class="coverage__group-body">
+              <ul class="coverage__list">
+                  <li><button class="coverage__city" type="button" data-city="lagos">Lagos</button></li>
+                  <li><button class="coverage__city" type="button" data-city="abuja">Abuja</button></li>
+              </ul>
+            </div>
+          </details>
+          <details class="coverage__group coverage__group--next" data-coverage-group>
+            <summary class="coverage__group-title"><span>After the pilot</span><svg class="coverage__toggle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m-7-7h14"/></svg></summary>
+            <div class="coverage__group-body">
+              <ul class="coverage__list">
+                  <li><button class="coverage__city" type="button" data-city="benin-city">Benin City</button></li>
+                  <li><button class="coverage__city" type="button" data-city="enugu">Enugu</button></li>
+                  <li><button class="coverage__city" type="button" data-city="ibadan">Ibadan</button></li>
+                  <li><button class="coverage__city" type="button" data-city="kaduna">Kaduna</button></li>
+                  <li><button class="coverage__city" type="button" data-city="kano">Kano</button></li>
+                  <li><button class="coverage__city" type="button" data-city="port-harcourt">Port Harcourt</button></li>
+              </ul>
+              <a class="button button--primary coverage__action" href="#sign-up">Register</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="safety" id="safety" aria-labelledby="safety-title" data-reveal>
+      <svg class="safety__roads" viewBox="0 0 720 678" aria-hidden="true" focusable="false" data-safety-roads>
+        <g fill="none" stroke="#283a70" stroke-width="8" stroke-linecap="round">
+          <path d="M-20 637 L740 310"/>
+          <path d="M-20 664 L380 492"/>
+          <path d="M150 500 C196 554 206 628 166 682"/>
+          <path d="M470 452 C520 432 560 436 610 456 L740 506"/>
+        </g>
+        <path class="safety__route safety__route--ahead" d="M-12 600 L250 488 C300 464 330 470 360 480 C384 488 404 486 430 476 L740 342" fill="none" stroke="#aab8ff" stroke-width="11" stroke-linecap="round"/>
+        <path class="safety__route safety__route--done" d="M-12 600 L250 488 C300 464 330 470 360 480 C384 488 404 486 430 476 L740 342" fill="none" stroke="#6f86ff" stroke-width="11" stroke-linecap="round" stroke-dasharray="300 808.2" data-safety-route/>
+        <g class="safety__car" transform="translate(263.8 481.9) rotate(-21.6)" data-safety-car>
+          <g transform="scale(1.62)">
+            <rect x="-54" y="-7" width="9.5" height="14" rx="4.2" fill="#6f86ff"/>
+            <rect x="-44.5" y="-7" width="5" height="14" fill="#aab8ff"/>
+            <rect x="-39.5" y="-7" width="26.5" height="14" fill="#f8f6f0"/>
+            <rect x="-39.5" y="-7" width="26.5" height="4.6" fill="#ffffff"/>
+            <rect x="-39.5" y="2.4" width="26.5" height="4.6" fill="#e6e1d6"/>
+            <path d="M-13 -7 L0 0 L-13 7 Z" fill="#ecd3b0"/>
+            <path d="M-13 -3.6 L-5.2 -1.4 L-5.2 1.4 L-13 3.6 Z" fill="#dcbb92"/>
+            <path d="M-4.4 -2.4 L0 0 L-4.4 2.4 Z" fill="#161d33"/>
+          </g>
+        </g>
+      </svg>
+      <div class="container safety__inner">
+        <div class="safety__copy section-head section-head--side">
+          <h2 class="safety__title section-title" id="safety-title">What the reviewer does.</h2>
+          <p class="safety__body section-lead">Opens the link you sent, asks what you actually made, and scores it against the rubric for that craft. No AI screening, and no unpaid test brief.</p>
+          <a class="button button--primary safety__action" href="#faq-review">How the review works</a>
+        </div>
+        <div class="safety__media">
+          <img class="safety__photo" src="assets/img/safety-family.webp?v=2" alt="A reviewer reading printed portfolio pages at a table, with laptops open." decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section class="driver-tech" id="creatives" aria-labelledby="driver-tech-heading">
+      <div class="driver-tech__strip">
+        <img src="assets/img/creatives-wall.webp" alt="" decoding="async">
+      </div>
+      <div class="container driver-tech__inner">
+        <img class="driver-tech__car" width="460" height="616" src="assets/img/creatives-sheet.webp" alt="" decoding="async">
+        <p class="driver-tech__wordmark" aria-hidden="true">Apply<br> &amp; be listed</p>
+        <div class="driver-tech__copy section-head section-head--side">
+          <h2 class="driver-tech__subtitle section-title" id="driver-tech-heading">Get listed. It starts with one link.</h2>
+          <p class="driver-tech__body section-lead">Send a link to work you can already show, and say which part you made. If the craft has no reviewer yet, you wait rather than get listed unreviewed.</p>
+          <a class="button button--primary driver-tech__action" href="#register-creative">Apply to be listed</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__inner">
+        <div class="faq__intro section-head section-head--side">
+          <h2 class="faq__title section-title" id="faq-title">Common questions.</h2>
+          <p class="faq__body section-lead">New to hiring a creative here, or thinking of applying to be listed? Start with these.</p>
+          <a class="button button--primary faq__action" href="#sign-up">Register</a>
+        </div>
+
+        <div class="faq__list">
+          <details class="faq__item" name="faq" open>
+            <summary class="faq__question">
+              <span class="faq__question-text">Can I browse creatives without an account?</span>
+              <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m-7-7h14"/></svg></span>
+            </summary>
+            <div class="faq__answer">
+              <p>No. Only signed-in, email-confirmed accounts can open the directory. There is no public listing and no search-engine indexing of profiles during the pilot.</p>
+            </div>
+          </details>
+          <details id="faq-fee" class="faq__item" name="faq">
+            <summary class="faq__question">
+              <span class="faq__question-text">What does the ₦500 fee actually pay for?</span>
+              <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m-7-7h14"/></svg></span>
+            </summary>
+            <div class="faq__answer">
+              <p>An introduction request to a new creative. It is not a hire, a reply, or a promise that they take the job. If the request is not delivered, or the creative declines or does not reply within five business days, the fee is refunded. If they accept, it is kept. <a class="faq__link" href="#pilot">Read the fee rule</a></p>
+            </div>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary class="faq__question">
+              <span class="faq__question-text">Is there a rating, or a place to pay for the work?</span>
+              <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m-7-7h14"/></svg></span>
+            </summary>
+            <div class="faq__answer">
+              <p>No to both. There is no stored wallet, no escrow, no commission and no worker payout. You and the creative agree the work and how to pay for it between you. The contact fee is the only payment in the product.</p>
+            </div>
+          </details>
+          <details id="faq-review" class="faq__item" name="faq">
+            <summary class="faq__question">
+              <span class="faq__question-text">How are creatives reviewed?</span>
+              <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m-7-7h14"/></svg></span>
+            </summary>
+            <div class="faq__answer">
+              <p>A reviewer opens the link, asks what the applicant contributed, and scores the work against that craft’s rubric, including a short walkthrough of the portfolio. The result and a reason are recorded; no identity documents are kept. <a class="faq__link" href="#review">Read about the review</a></p>
+            </div>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary class="faq__question">
+              <span class="faq__question-text">What if a creative never replies, or I am declined?</span>
+              <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m-7-7h14"/></svg></span>
+            </summary>
+            <div class="faq__answer">
+              <p>If a paid request is not delivered, or the creative declines or goes quiet for five business days, the fee is refunded and your one pending request slot clears. A creative who is declined can ask for a review or reapply with more evidence.</p>
+            </div>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary class="faq__question">
+              <span class="faq__question-text">Where is this available?</span>
+              <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m-7-7h14"/></svg></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Nigeria first, for creatives based here and for Nigerian small businesses and brands. Buyers elsewhere, including the diaspora, come after the pilot.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="auth-view" role="dialog" aria-modal="true" aria-label="icgc account" hidden data-auth-view></div>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="#top" aria-label="icgc home">
+          <svg class="site-footer__logo-mark" viewBox="10 4 224 92" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 36 C25.5 46 25 56 24.5 66"/><path d="M29 15.5 C29 17.5 29 19.5 29 21.5"/><path d="M92 30 A 21 21 0 1 0 92 60"/><ellipse cx="128" cy="45" rx="17" ry="18" transform="rotate(-5 128 45)"/><path d="M145 42 C147 52 147 60 145 70 C143 81 134 87 122 85 C118 84 116 83 114 81"/><path d="M210 30 A 21 21 0 1 0 210 60"/></g></svg>
+          <span class="site-footer__logo-name">icgc</span>
+        </a>
+        <p class="site-footer__tagline">A reviewed directory of Nigerian digital creatives. Look at the work first.</p>
+        <a class="button button--secondary site-footer__waitlist" href="#sign-up">Register</a>
+      </div>
+
+      <nav class="site-footer__columns" aria-label="Footer">
+        <div class="site-footer__column">
+          <h2 class="site-footer__heading">The pilot</h2>
+          <ul class="site-footer__links">
+            <li><a href="#fees">Fees and refunds</a></li>
+            <li><a href="#pilot">First request free</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#review">How review works</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__column">
+          <h2 class="site-footer__heading">Explore</h2>
+          <ul class="site-footer__links">
+            <li><a href="#find">Find a creative</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#creatives">For creatives</a></li>
+            <li><a href="#fees">Four crafts</a></li>
+            <li><a href="#faq">FAQs</a></li>
+            <li><a href="#about" data-notice-open="about">About icgc</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__column">
+          <h2 class="site-footer__heading">Contact</h2>
+          <ul class="site-footer__links site-footer__links--contact">
+            <li><a href="mailto:hello@icantgetclients.com">hello@icantgetclients.com</a></li>
+            <li><a href="mailto:support@icantgetclients.com">support@icantgetclients.com</a></li>
+            <li><a href="#sign-up">Register</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="container site-footer__base">
+      <p class="site-footer__copy">&copy; 2026 icgc. Built in Lagos.</p>
+      <ul class="site-footer__legal">
+        <li><a href="#privacy" data-notice-open="privacy">Privacy notice</a></li>
+        <li><a href="#terms" data-notice-open="terms">Terms of use</a></li>
+        <li><a href="#cookies" data-notice-open="cookies">Cookie notice</a></li>
+        <li><a href="#accessibility" data-notice-open="accessibility">Accessibility</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__giant" aria-hidden="true"><svg viewBox="0 0 3783 516" aria-hidden="true" focusable="false"><path fill="currentColor" d="M73 161H182V569H73ZM71 0H185V103H71ZM799 364Q799 301 824 252Q850 202 896 175Q942 147 1004 147Q1086 147 1138 193Q1190 238 1198 312H1087Q1083 278 1065 255Q1046 232 1006 232Q958 232 935 268Q911 304 911 364Q911 425 934 461Q958 497 1006 497Q1079 497 1087 415H1198Q1195 463 1171 501Q1146 539 1103 560Q1061 582 1006 582Q943 582 897 554Q850 526 824 477Q799 428 799 364ZM1767 583H1879Q1893 634 1961 634Q2009 634 2030 609Q2052 584 2052 528V493H2050Q2033 516 2004 532Q1975 549 1933 549Q1881 549 1842 524Q1802 500 1780 455Q1758 409 1758 348Q1758 288 1780 243Q1802 197 1842 173Q1881 148 1933 148Q1974 148 2003 164Q2032 181 2050 204H2052V161H2161V526Q2161 626 2109 670Q2057 715 1961 715Q1875 715 1826 677Q1777 640 1767 583ZM1961 465Q2004 465 2026 435Q2049 405 2049 348Q2049 292 2026 262Q2004 232 1961 232Q1916 232 1893 263Q1871 294 1871 348Q1871 403 1893 434Q1916 465 1961 465ZM2720 364Q2720 301 2745 252Q2771 202 2817 175Q2864 147 2925 147Q3007 147 3059 193Q3111 238 3119 312H3008Q3004 278 2986 255Q2967 232 2927 232Q2880 232 2856 268Q2832 304 2832 364Q2832 425 2856 461Q2879 497 2927 497Q3000 497 3008 415H3119Q3116 463 3092 501Q3067 539 3025 560Q2982 582 2927 582Q2864 582 2818 554Q2771 526 2745 477Q2720 428 2720 364Z"/></svg></div>
+  </footer>
+
+  <dialog class="notice-dialog" data-notice-dialog aria-labelledby="notice-privacy-title">
+    <div class="notice-dialog__panel">
+      <button class="notice-dialog__close" type="button" aria-label="Close" data-notice-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+
+      <article class="notice-doc" data-notice="privacy" aria-labelledby="notice-privacy-title" hidden>
+        <h2 class="notice-doc__title" id="notice-privacy-title">Privacy notice</h2>
+        <div class="notice-doc__body">
+          <p class="notice-doc__date">Last updated: December 2026</p>
+          <h3>Who we are</h3>
+          <p>icgc is a pilot directory operated in Nigeria. Contact: <a class="notice-doc__link" href="mailto:hello@icantgetclients.com">hello@icantgetclients.com</a>.</p>
+          <h3>What this page collects</h3>
+          <p>This page collects nothing. There is no analytics, no advertising pixel and no tracking cookie on the site you are reading. Fonts and images are served from the same site, not a third party.</p>
+          <h3>What the product collects</h3>
+          <p>When registration opens, an account needs a confirmed email address, a role (client or creative) and the details of the form you complete: for creatives, a profile, a craft, a location or remote availability and a link to work; for clients, a name, country, type, and a project brief with budget range and timing. We do not ask for government identity documents, bank details or uploaded portfolio files, and we do not store them.</p>
+          <h3>Why we use it</h3>
+          <p>To run the review queue, show approved profiles in the directory to signed-in users, deliver introduction requests, and keep the chat between its two participants. We do not sell your details.</p>
+          <h3>Chat and reports</h3>
+          <p>A chat room is visible only to the two people in it. Staff do not read chats routinely. If you report a conversation, you choose which messages to submit with the report. The product is not end-to-end encrypted, so we do not claim the team could never access stored messages.</p>
+          <h3>Abuse signals</h3>
+          <p>We use email confirmation, server-side rate limits and a bot check on sign-up and high-volume actions. IP information is used only as a short-lived abuse signal, is disclosed here and is not used as a permanent ban key. We do not use device fingerprinting.</p>
+          <h3>How long we keep it</h3>
+          <p>For as long as the pilot account exists, or until you ask us to delete it. Review outcomes and reasons are kept to support an appeal or a reapplication.</p>
+          <h3>Your rights</h3>
+          <p>Under the Nigeria Data Protection Act 2023 you can ask to access, correct or delete your personal data, and to withdraw consent. Write to <a class="notice-doc__link" href="mailto:hello@icantgetclients.com">hello@icantgetclients.com</a>.</p>
+          <h3>Complaints</h3>
+          <p>If you are unhappy with how we handle your data, contact us first. You can also contact the Nigeria Data Protection Commission.</p>
+          <h3>Changes</h3>
+          <p>We may update this notice. The date above shows when it last changed.</p>
+        </div>
+      </article>
+
+      <article class="notice-doc" data-notice="terms" aria-labelledby="notice-terms-title" hidden>
+        <h2 class="notice-doc__title" id="notice-terms-title">Terms of use</h2>
+        <div class="notice-doc__body">
+          <p class="notice-doc__date">Last updated: December 2026</p>
+          <p>This page describes the pilot before registration opens. Until then it is information only: nothing on it creates a contract, a booking or a payment obligation.</p>
+          <h3>What the product is</h3>
+          <p>icgc is a directory of Nigerian digital creatives who have submitted a portfolio link and been reviewed against a written rubric for their craft. A confirmed client account may browse approved profiles and send introduction requests.</p>
+          <h3>What it is not</h3>
+          <p>We do not guarantee that a listed creative is skilled beyond what the review covered, that they are available, honest or will take a project, and we do not guarantee that a client will hire or pay. There is no escrow, no project payment, no commission and no worker payout. A hire is an agreement between the client and the creative.</p>
+          <h3>The contact fee</h3>
+          <p>One confirmed client account gets one free introduction request. Each later request to a new creative costs ₦500 during the pilot. This is a test price, not a final one. The fee is refunded if the request is not delivered, or if the creative declines or does not respond within five business days. It is retained if the creative accepts. Chats and replies are free.</p>
+          <h3>Chat</h3>
+          <p>Chat is text only, visible to its two participants, and includes block and report controls. There are no attachments, voice notes or video calls. Either side may be blocked or reported.</p>
+          <h3>What we ask of you</h3>
+          <p>Use your own account. Do not misuse another person’s profile or link. Do not treat an approved listing as a guarantee of any outcome.</p>
+        </div>
+      </article>
+
+      <article class="notice-doc" data-notice="cookies" aria-labelledby="notice-cookies-title" hidden>
+        <h2 class="notice-doc__title" id="notice-cookies-title">Cookie notice</h2>
+        <div class="notice-doc__body">
+          <p>This page sets no cookies. It has no analytics, no advertising and no third-party embeds. When sign-in opens, the product will use only the cookies needed to keep you signed in, and we will update this notice before that happens. You can control cookies in your browser settings.</p>
+        </div>
+      </article>
+
+      <article class="notice-doc" data-notice="accessibility" aria-labelledby="notice-accessibility-title" hidden>
+        <h2 class="notice-doc__title" id="notice-accessibility-title">Accessibility</h2>
+        <div class="notice-doc__body">
+          <p>We want this page to work for people who use screen readers, keyboards or larger text. Headings follow their order, controls are reachable by keyboard with a visible focus ring, images carry descriptions, form fields are labelled, and motion respects your reduced-motion setting.</p>
+          <p>If something is hard to use, email <a class="notice-doc__link" href="mailto:hello@icantgetclients.com">hello@icantgetclients.com</a>.</p>
+        </div>
+      </article>
+
+      <article class="notice-doc" data-notice="about" aria-labelledby="notice-about-title" hidden>
+        <h2 class="notice-doc__title" id="notice-about-title">About icgc</h2>
+        <div class="notice-doc__body">
+          <p>icgc is a pilot directory for Nigeria-based digital creatives and the small businesses that need them. It exists because finding a designer online is easy and trusting what you find is not: most directories list everyone and vouch for no one.</p>
+          <h3>What we do differently</h3>
+          <p>Every listing comes from a portfolio link a person has reviewed. There is no automatic approval, no AI decision, no rating and no score. We show the work and the craft it was reviewed under, and we leave the judgement to you.</p>
+          <h3>What we are not</h3>
+          <p>We are not a marketplace. We do not hold your money, take a commission, or sit in the middle of the work. We make the introduction, and you take it from there.</p>
+          <h3>Where we are</h3>
+          <p>Lagos, Nigeria. The pilot is for creatives based in Nigeria and Nigerian small businesses and brands. The diaspora comes later.</p>
+        </div>
+      </article>
+    </div>
+  </dialog>
+
+
+  <script>document.documentElement.classList.add("js");
+
+</script>
+  <script>
+(function initMenu() {
+  const toggle = document.querySelector("[data-menu-toggle]");
+  const label = document.querySelector("[data-menu-label]");
+  const panel = document.getElementById("menu-panel");
+  if (!toggle || !panel) return;
+
+  function setMenuOpen(isOpen) {
+    document.body.classList.toggle("is-menu-open", isOpen);
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    label.textContent = isOpen ? "Close" : "Menu";
+  }
+
+  toggle.addEventListener("click", () => {
+    setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  panel.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setMenuOpen(false);
+  });
+
+  document.addEventListener("click", (event) => {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    if (isOpen && !panel.contains(event.target) && !toggle.contains(event.target)) {
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      setMenuOpen(false);
+      toggle.focus();
+    }
+  });
+
+  const mobileMenu = window.matchMedia("(max-width: 767px), (orientation: portrait) and (max-width: 1100px)");
+  mobileMenu.addEventListener("change", (event) => {
+    if (!event.matches) setMenuOpen(false);
+  });
+})();
+
+
+</script>
+  <script>
+(function initReveal() {
+  const sections = document.querySelectorAll("[data-reveal]");
+  if (!("IntersectionObserver" in window)) {
+    sections.forEach((section) => section.classList.add("is-inview"));
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-inview");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.3 });
+  sections.forEach((section) => observer.observe(section));
+})();
+
+</script>
+  <script>
+(function initBurn() {
+  // Each heading resolves as one element: a navy edge sweeps across it
+  // while the blur clears and the line settles. Animating the heading as a
+  // whole keeps the effect to a single layer, so scrolling stays smooth.
+  const headings = document.querySelectorAll(".hero__title, .drive__title, .section-title, .section-subtitle");
+  if (!headings.length) return;
+  // Lede and actions follow while the sweep is still running, so the block
+  // reads as one arrival rather than a queue.
+  const FOLLOW_DELAYS = [0.12, 0.2, 0.26, 0.3];
+
+  headings.forEach((heading) => {
+    heading.classList.add("burn");
+    heading.dataset.on = heading.classList.contains("hero__title") ? "load" : "view";
+    let sibling = heading.nextElementSibling;
+    let order = 0;
+    while (sibling) {
+      sibling.setAttribute("data-burn-follow", "");
+      sibling.style.setProperty("--burn-follow-delay", `${FOLLOW_DELAYS[Math.min(order, FOLLOW_DELAYS.length - 1)]}s`);
+      order += 1;
+      sibling = sibling.nextElementSibling;
+    }
+    heading.addEventListener("transitionend", (event) => {
+      if (event.target === heading && heading.hasAttribute("data-in") && event.propertyName.startsWith("background-position")) heading.setAttribute("data-done", "");
+    });
+    // The hero starts its load-in from an inline script before this one
+    // runs, so its sweep may already be over; finish it on time instead.
+    if (heading.hasAttribute("data-in")) setTimeout(() => heading.setAttribute("data-done", ""), 1000);
+  });
+
+  const show = (heading) => heading.setAttribute("data-in", "");
+  const onLoad = document.querySelectorAll('.burn[data-on="load"]');
+  requestAnimationFrame(() => requestAnimationFrame(() => onLoad.forEach(show)));
+
+  const onView = document.querySelectorAll('.burn[data-on="view"]');
+  if (!("IntersectionObserver" in window)) {
+    onView.forEach(show);
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      show(entry.target);
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px -6% 0px" });
+  onView.forEach((heading) => observer.observe(heading));
+})();
+
+</script>
+  <script>
+(function initEntrances() {
+  // Each group enters once as it scrolls into view; siblings follow one
+  // another by 50ms (at most 200ms) so a row of cards reads left to right
+  // without the last one arriving after the reader.
+  const groups = [
+    [".section-head", ":scope > *"],
+    [".drive__content", ":scope > *"],
+    [".drive__media", null],
+    [".trip-widget", null],
+    [".tiers__list", ".tier"],
+    [".tiers__foot", ":scope > *"],
+    [".how-steps", ".how-step"],
+    [".trip-schedule", ".trip-schedule__header, .trip-schedule__row"],
+    [".coverage__stage", null],
+    [".coverage__groups", ":scope > *"],
+    [".faq__list", ".faq__item"],
+    [".site-footer__inner", ":scope > *"]
+  ];
+  // The safety photo fades; its wrapper is a scroll layer (initDepth).
+  const fadeOnly = [".safety__photo"];
+  const targets = [];
+
+  groups.forEach(([containerSelector, itemSelector]) => {
+    document.querySelectorAll(containerSelector).forEach((container) => {
+      if (container.closest(".hero")) return;
+      const items = itemSelector ? container.querySelectorAll(itemSelector) : [container];
+      Array.from(items).filter((item) => !item.matches(".burn, [data-burn-follow]")).forEach((item, index) => {
+        item.classList.add("reveal");
+        item.style.setProperty("--reveal-delay", `${Math.min(index, 4) * 50}ms`);
+        targets.push(item);
+      });
+    });
+  });
+
+  fadeOnly.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((item) => {
+      item.classList.add("reveal", "reveal--fade");
+      targets.push(item);
+    });
+  });
+
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach((item) => item.classList.add("is-shown"));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-shown");
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px -6% 0px" });
+  targets.forEach((item) => observer.observe(item));
+})();
+
+</script>
+  <script>
+(function initCoverage() {
+  const section = document.querySelector(".coverage");
+  if (!section) return;
+  const markers = section.querySelectorAll(".marker");
+  const cities = section.querySelectorAll(".coverage__city");
+  const images = section.querySelectorAll("[data-city-image]");
+  const groups = section.querySelectorAll("[data-coverage-group]");
+  const restingCity = cities.length ? cities[0].dataset.city : null;
+  const pictured = new Set([...images].map((image) => image.dataset.cityImage));
+  let pinned = null;
+
+  // A city with no photo yet keeps the last pictured one in the circle.
+  function setActive(cityId) {
+    markers.forEach((marker) => marker.classList.toggle("is-active", marker.dataset.city === cityId));
+    cities.forEach((city) => city.classList.toggle("is-active", city.dataset.city === cityId));
+    if (!pictured.has(cityId)) return;
+    images.forEach((image) => image.classList.toggle("is-visible", image.dataset.cityImage === cityId));
+  }
+
+  function bind(element) {
+    const cityId = element.dataset.city;
+    element.addEventListener("mouseenter", () => setActive(cityId));
+    element.addEventListener("mouseleave", () => setActive(pinned || restingCity));
+    element.addEventListener("focus", () => setActive(cityId));
+    element.addEventListener("blur", () => setActive(pinned || restingCity));
+    element.addEventListener("click", () => {
+      pinned = pinned === cityId ? null : cityId;
+      setActive(pinned || cityId);
+    });
+  }
+
+  section.querySelectorAll(".marker__dot, .coverage__city").forEach(bind);
+  setActive(restingCity);
+
+  const desktop = window.matchMedia("(min-width: 600px)");
+  function syncGroups() {
+    groups.forEach((group, index) => { group.open = desktop.matches || index === 0; });
+  }
+  groups.forEach((group) => {
+    group.querySelector("summary").addEventListener("click", (event) => {
+      if (desktop.matches) event.preventDefault();
+    });
+  });
+  desktop.addEventListener("change", syncGroups);
+  syncGroups();
+})();
+
+</script>
+  <script>
+(function initTripPlanner() {
+  const widget = document.querySelector(".trip-widget");
+  if (!widget) return;
+  const tabs = widget.querySelectorAll("[data-trip-mode]");
+  const area = widget.querySelector("[data-trip-destination]");
+  const tier = widget.querySelector("[data-trip-tier]");
+  const price = widget.querySelector("[data-trip-price]");
+  const action = widget.querySelector("[data-trip-action]");
+  // The label of the chosen craft, used by the note under the widget.
+  const craftLabel = () => (area.value ? area.options[area.selectedIndex].textContent : "");
+  let period = "short";
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const updatePrice = () => {
+    const craft = craftLabel();
+    const text = !craft
+      ? "Choose a craft to see what a brief names"
+      : period === "short"
+        ? `A short brief: ${craft}`
+        : `A ${period === "long" ? "longer" : "full"} brief: ${craft}`;
+    if (price.textContent === text) return;
+    const changed = price.textContent.trim() !== "";
+    price.textContent = text;
+    // A new rate settles in, so the change is noticed rather than missed.
+    if (changed && !reduceMotion.matches && price.animate) {
+      price.animate(
+        [{ opacity: 0, translate: "0 4px" }, { opacity: 1, translate: "0 0" }],
+        { duration: 240, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+      );
+    }
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      period = tab.dataset.tripMode;
+      tabs.forEach((other) => {
+        const selected = other === tab;
+        other.classList.toggle("is-selected", selected);
+        other.setAttribute("aria-pressed", String(selected));
+      });
+      updatePrice();
+    });
+  });
+
+  widget.querySelectorAll("[data-trip-select]").forEach((select) => {
+    const value = select.parentElement.querySelector("[data-trip-value]");
+    select.addEventListener("change", () => {
+      value.textContent = select.options[select.selectedIndex].textContent;
+      updatePrice();
+    });
+  });
+  updatePrice();
+
+  // A craft is needed before a brief goes anywhere, so it is chosen first.
+  action.addEventListener("click", (event) => {
+    if (area.value) return;
+    event.preventDefault();
+    area.focus();
+    if (typeof area.showPicker === "function") {
+      try { area.showPicker(); } catch (error) { /* picker needs a user gesture in some browsers */ }
+    }
+  });
+})();
+
+// Runs `callback` on the next animation frame, or after 50ms if no frame
+// arrives. Some embedded previews on iPhone pause animation frames inside
+// the page, and anything drawn only on them froze in its starting place.
+</script>
+  <script>
+function nextFrame(callback) {
+  let done = false;
+  let raf = 0;
+  let timer = 0;
+  const run = () => {
+    if (done) return;
+    done = true;
+    cancelAnimationFrame(raf);
+    clearTimeout(timer);
+    callback(performance.now());
+  };
+  raf = requestAnimationFrame(run);
+  timer = setTimeout(run, 50);
+}
+
+</script>
+  <script>
+const accordions = (function initAccordions() {
+  // FAQ answers and the coverage lists open and close by animating their
+  // height in script, the same in every browser. (The CSS-only way,
+  // interpolate-size and ::details-content, works in Chrome alone, so on
+  // iPhones they snapped open and shut.) One FAQ answer is open at a time;
+  // while an answer above closes, the page keeps the tapped question still
+  // under the finger instead of letting it slide away.
+  const items = Array.from(document.querySelectorAll(".faq__item, [data-coverage-group]"));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
+  const running = new Map(); // item -> its height motion and answer fade
+  const target = new Map(); // item -> where it is heading (open or not)
+
+  // Exclusive groups are handled here so closing can animate; the browser's
+  // own name-based grouping would snap the other answer shut.
+  items.forEach((item) => {
+    const group = item.getAttribute("name");
+    if (group) {
+      item.dataset.group = group;
+      item.removeAttribute("name");
+    }
+  });
+
+  function isOpening(item) {
+    return target.has(item) ? target.get(item) : item.open;
+  }
+
+  function closedHeight(item) {
+    const style = getComputedStyle(item);
+    return item.querySelector("summary").getBoundingClientRect().height
+      + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth)
+      + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+  }
+
+  // Heights (and the scroll correction that keeps the tapped question
+  // still) are set together in one frame loop, so nothing lags a frame.
+  let frame = 0;
+  let anchor = null; // { el, top } while the tapped question is held still
+
+  // Matches the site's --ease-out (a quick start that settles gently).
+  const easeOut = (t) => 1 - Math.pow(1 - t, 5);
+
+  function tick(now) {
+    frame = 0;
+    running.forEach((motion, item) => {
+      const t = Math.min(1, (now - motion.start) / motion.duration);
+      if (t >= 1) {
+        running.delete(item);
+        target.delete(item);
+        item.style.height = "";
+        item.style.overflow = "";
+        item.style.flex = "";
+        item.classList.remove("is-closing");
+        if (!motion.open) item.open = false;
+        if (motion.fade) motion.fade.cancel();
+        return;
+      }
+      item.style.height = `${(motion.from + (motion.to - motion.from) * easeOut(t)).toFixed(2)}px`;
+    });
+    if (anchor) {
+      const delta = anchor.el.getBoundingClientRect().top - anchor.top;
+      if (Math.abs(delta) > 0.5) window.scrollTo(window.scrollX, window.scrollY + delta);
+    }
+    if (running.size) {
+      frame = 1;
+      nextFrame(tick);
+    }
+    else {
+      anchor = null;
+      document.documentElement.style.overflowAnchor = "";
+    }
+  }
+
+  function animate(item, open) {
+    if (isOpening(item) === open && (running.has(item) || item.open === open)) return;
+    target.set(item, open);
+    const body = item.querySelector(":scope > :not(summary)");
+    const from = item.getBoundingClientRect().height; // mid-animation height too
+    const previous = running.get(item);
+    if (previous && previous.fade) previous.fade.cancel();
+    item.style.height = "";
+    item.open = true; // render the answer so its full height can be measured
+    const to = open ? item.getBoundingClientRect().height : closedHeight(item);
+    const duration = reduceMotion.matches ? 200 : 360;
+    item.style.overflow = "hidden";
+    // The coverage lists sit in a flex column on phones, where a flex basis
+    // would override the animated height.
+    item.style.flex = "none";
+    item.style.height = `${from}px`;
+    // The icon and tint show the new state at once, not when the motion ends.
+    item.classList.toggle("is-closing", !open);
+    let fade = null;
+    if (body && body.animate && !reduceMotion.matches) {
+      fade = body.animate(
+        open
+          ? [{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }]
+          : [{ opacity: 1 }, { opacity: 0 }],
+        { duration: open ? duration : duration * 0.6, easing: open ? EASE : "ease", fill: "forwards" }
+      );
+    }
+    running.set(item, { from, to, open, fade, duration, start: performance.now() });
+    if (!frame) {
+      frame = 1;
+      nextFrame(tick);
+    }
+  }
+
+  function setOpen(item, open, held) {
+    if (held) {
+      anchor = { el: held, top: held.getBoundingClientRect().top };
+      // The browser's own scroll anchoring would fight the correction.
+      document.documentElement.style.overflowAnchor = "none";
+    }
+    const group = item.dataset.group;
+    if (open && group) {
+      items.forEach((other) => {
+        if (other !== item && other.dataset.group === group && isOpening(other)) animate(other, false);
+      });
+    }
+    animate(item, open);
+  }
+
+  items.forEach((item) => {
+    const summary = item.querySelector("summary");
+    summary.addEventListener("click", (event) => {
+      // The coverage lists stay open on larger screens (initCoverage).
+      if (event.defaultPrevented) return;
+      event.preventDefault();
+      setOpen(item, !isOpening(item), summary);
+    });
+  });
+
+  return {
+    open(item) {
+      setOpen(item, true, null);
+    }
+  };
+})();
+
+</script>
+  <script>
+(function initFaqLinks() {
+  // Links to a specific question open that answer as well as scrolling to it.
+  document.querySelectorAll('a[href^="#faq-"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const item = document.querySelector(link.getAttribute("href"));
+      if (!item || item.tagName !== "DETAILS") return;
+      event.preventDefault();
+      accordions.open(item);
+      // Opening it closes the other answers, so scroll once their 0.35s collapse
+      // has settled; otherwise the question ends up above the viewport.
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setTimeout(() => {
+        item.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+      }, reduce ? 0 : 380);
+    });
+  });
+})();
+
+// ---- What the reader can see ---------------------------------------------
+// Both car animations follow the part of the page that is on screen.
+// Usually that is simply the window's scroll position. Some hosts (the
+// in-app preview on iPhone, for one) stretch the page's frame to its full
+// height and scroll a panel around it instead: the page then never
+// scrolls, gets no scroll events, and its "screen" is the whole page. For
+// that case a column of invisible markers (with a guard above and below)
+// reports through IntersectionObserver which part of the page is visible.
+</script>
+  <script>
+const readerView = (function createReaderView() {
+  const MARK = 24; // marker height in px; edges are read every 6px of scroll
+  const HOST_GAP = 200; // px; well beyond any phone toolbar change
+  const listeners = new Set();
+  const regions = [];
+  const latest = new Map();
+  let markEls = [];
+  let markRange = null;
+  let seen = { top: null, bottom: null };
+  let lastBottom = null;
+  let measuredHeight = 0;
+  let hostMode = false;
+
+  const marks = document.createElement("div");
+  marks.className = "scroll-marks";
+  marks.setAttribute("aria-hidden", "true");
+  (document.querySelector("main") || document.body).appendChild(marks);
+  const guardAbove = document.createElement("b");
+  const guardBelow = document.createElement("b");
+
+  // The window's own height. Phone toolbars change window.innerHeight as
+  // they slide; the root element's height does not, so this stays steady.
+  function ownHeight() {
+    return document.documentElement.clientHeight || window.innerHeight;
+  }
+
+  // For laying out markers: the window, but never more than the device
+  // screen (a stretched frame reports the whole page).
+  function guessHeight() {
+    const own = ownHeight();
+    const device = window.screen && window.screen.height ? window.screen.height : own;
+    return Math.min(own, device);
+  }
+
+  function notify() {
+    listeners.forEach((listener) => listener());
+  }
+
+  const observer = "IntersectionObserver" in window
+    ? new IntersectionObserver((entries) => {
+      entries.forEach((entry) => latest.set(entry.target, entry));
+      read();
+      notify();
+    }, { threshold: [0, 0.25, 0.5, 0.75, 1] })
+    : null;
+
+  function showing(element) {
+    const entry = element && latest.get(element);
+    return Boolean(entry && entry.isIntersecting && entry.intersectionRect.height > 0);
+  }
+
+  function read() {
+    let top = null;
+    let bottom = null;
+    let topClear = false;
+    let bottomClear = false;
+    const shift = window.scrollY;
+    for (let i = 0; i < markEls.length; i += 1) {
+      const entry = latest.get(markEls[i]);
+      if (!entry || !entry.isIntersecting || entry.intersectionRect.height <= 0) continue;
+      const rect = entry.intersectionRect;
+      if (top === null) {
+        top = rect.top + shift;
+        // An edge counts only if it falls inside the marked range.
+        topClear = i > 0 || rect.top > entry.boundingClientRect.top + 0.5;
+      }
+      bottom = rect.bottom + shift;
+      bottomClear = i < markEls.length - 1 || rect.bottom < entry.boundingClientRect.bottom - 0.5;
+    }
+    seen = { top: topClear ? top : null, bottom: bottomClear ? bottom : null };
+    if (bottom !== null) lastBottom = bottomClear ? bottom : Infinity;
+    if (seen.top !== null && seen.bottom !== null) measuredHeight = seen.bottom - seen.top;
+    // A host is scrolling the frame when what is really on screen is far
+    // from where the window's scroll position says it is, by either of the
+    // window's heights (they differ by a phone's toolbars).
+    if (seen.bottom !== null) {
+      const gap = Math.min(
+        Math.abs(seen.bottom - (shift + ownHeight())),
+        Math.abs(seen.bottom - (shift + window.innerHeight))
+      );
+      hostMode = gap > HOST_GAP;
+    }
+  }
+
+  function layout() {
+    if (!observer || !regions.length) return;
+    const view = guessHeight();
+    const pageEnd = document.body.offsetHeight - 1;
+    let from = Infinity;
+    let to = -Infinity;
+    regions.forEach((region) => {
+      const range = region(view);
+      if (!range) return;
+      from = Math.min(from, range[0] - view - 2 * MARK);
+      to = Math.max(to, range[1] + view + 2 * MARK);
+    });
+    if (!Number.isFinite(from)) return;
+    from = Math.max(0, Math.floor(from));
+    to = Math.min(pageEnd, Math.ceil(to));
+    // The guards follow the page's length on every layout change, so they
+    // never make the page longer than its content.
+    guardAbove.style.top = "0px";
+    guardAbove.style.height = `${from}px`;
+    guardBelow.style.top = `${to}px`;
+    guardBelow.style.height = `${Math.max(0, pageEnd - to)}px`;
+    if (markRange && markRange.from === from && markRange.to === to) return;
+    markRange = { from, to };
+    observer.disconnect();
+    latest.clear();
+    marks.textContent = "";
+    markEls = [];
+    for (let top = from; top < to; top += MARK) {
+      const mark = document.createElement("i");
+      mark.style.top = `${top}px`;
+      mark.style.height = `${Math.min(MARK, to - top)}px`;
+      marks.appendChild(mark);
+      markEls.push(mark);
+      observer.observe(mark);
+    }
+    marks.append(guardAbove, guardBelow);
+    observer.observe(guardAbove);
+    observer.observe(guardBelow);
+  }
+
+  let measuredWidth = document.documentElement.clientWidth;
+  window.addEventListener("scroll", notify, { passive: true });
+  window.addEventListener("resize", () => {
+    const width = document.documentElement.clientWidth;
+    if (width !== measuredWidth) {
+      measuredWidth = width;
+      measuredHeight = 0;
+      hostMode = false;
+    }
+  });
+
+  return {
+    // Consumers name the stretch of page they follow: a function of the
+    // visible height returning [top, bottom] in page coordinates.
+    addRegion(region) {
+      regions.push(region);
+    },
+    relayout: layout,
+    onChange(listener) {
+      listeners.add(listener);
+    },
+    // The visible height the animations are laid out against.
+    height() {
+      return hostMode ? measuredHeight || guessHeight() : ownHeight();
+    },
+    // The bottom edge of what the reader sees, in page coordinates;
+    // -Infinity / Infinity when the reader is above / below the markers.
+    bottom() {
+      if (!hostMode) return window.scrollY + ownHeight();
+      if (seen.bottom !== null) return seen.bottom;
+      if (lastBottom === Infinity && showing(markEls[markEls.length - 1])) return Infinity;
+      if (showing(guardBelow)) return Infinity;
+      if (showing(guardAbove)) return -Infinity;
+      if (lastBottom === null || !markRange) return -Infinity;
+      return lastBottom > (markRange.from + markRange.to) / 2 ? Infinity : -Infinity;
+    }
+  };
+})();
+
+// Scrolling sets where a car should be; the car glides there, so a wheel
+// notch or a flick reads as driving rather than hopping. With reduced
+// motion it follows the scroll directly, without the extra glide (the
+// movement is the reader's own scrolling).
+</script>
+  <script>
+function createGlide(goal, draw) {
+  const GLIDE_MS = 110; // time constant: about 90% of the way in a quarter second
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let frame = 0;
+  let shown = null;
+  let last = 0;
+
+  function tick(now) {
+    frame = 0;
+    const target = goal();
+    // Nothing measured yet, or a measurement that is not a number: drawing
+    // with it would throw and leave the car where the HTML put it.
+    if (target === null || !Number.isFinite(target)) return;
+    if (shown === null || reduceMotion.matches) {
+      shown = target;
+      draw(target);
+      return;
+    }
+    const dt = Math.min(64, now - (last || now));
+    last = now;
+    const next = shown + (target - shown) * (1 - Math.exp(-dt / GLIDE_MS));
+    if (Math.abs(target - next) < 0.0005) {
+      shown = target;
+      draw(target);
+      return;
+    }
+    shown = next;
+    draw(next);
+    frame = 1;
+    nextFrame(tick);
+  }
+
+  readerView.onChange(() => update());
+  reduceMotion.addEventListener("change", () => update());
+
+  function update() {
+    if (!frame) {
+      last = performance.now();
+      frame = 1;
+      nextFrame(tick);
+    }
+  }
+
+  return {
+    update,
+    // Draw where scrolling puts it right now, without waiting for a frame.
+    placeNow() {
+      const target = goal();
+      if (target === null || !Number.isFinite(target)) return;
+      if (shown === null) {
+        shown = target;
+        draw(target);
+      }
+    },
+    // Place without gliding next time (the layout changed underneath).
+    reset() {
+      shown = null;
+    }
+  };
+}
+
+</script>
+  <script>
+function clamp01(value) {
+  return Math.min(Math.max(value, 0), 1);
+}
+
+</script>
+  <script>
+(function initSafetyRoute() {
+  // A car drives the highlighted route across the safety section's road map,
+  // tied to scrolling: it starts once the whole road is on screen and arrives
+  // while the road is still in view; scrolling back reverses it. The car
+  // belongs to the road art, so it can never leave the road.
+  const svg = document.querySelector("[data-safety-roads]");
+  if (!svg) return;
+  const route = svg.querySelector("[data-safety-route]");
+  const car = svg.querySelector("[data-safety-car]");
+  const section = svg.closest(".safety");
+  const photo = section.querySelector(".safety__photo");
+  const total = route.getTotalLength();
+  const STEP = 4;
+  const CAR_CLEARANCE = 44; // px kept between the car and the section edges
+
+  // The road art is wider than the screen and cropped differently per
+  // breakpoint, so the car only travels the longest stretch of route that is
+  // inside the section and clear of the round photo. `road` holds it as path
+  // lengths plus its vertical extent in page coordinates.
+  let road = null;
+
+  // The photo's wrapper drifts a little against the page (a scroll layer).
+  // Measure the photo where it rests, so the chosen stretch is clear of it
+  // at every scroll position.
+  function photoDrift() {
+    const media = photo && photo.closest(".safety__media");
+    const value = media ? getComputedStyle(media).translate : "none";
+    if (!value || value === "none") return 0;
+    return parseFloat(value.split(" ")[1] || "0") || 0;
+  }
+
+  function measureRoad() {
+    const matrix = route.getScreenCTM();
+    if (!matrix) return;
+    const box = section.getBoundingClientRect();
+    const left = box.left + CAR_CLEARANCE;
+    const right = box.right - CAR_CLEARANCE;
+    const bottom = box.bottom - CAR_CLEARANCE;
+    const circle = photo ? photo.getBoundingClientRect() : null;
+    const cx = circle ? circle.left + circle.width / 2 : 0;
+    const cy = circle ? circle.top + circle.height / 2 - photoDrift() : 0;
+    const reach = circle ? circle.width / 2 + CAR_CLEARANCE : 0;
+    let best = null;
+    let run = null;
+    for (let length = 0; length <= total; length += STEP) {
+      const point = route.getPointAtLength(length);
+      const x = matrix.a * point.x + matrix.c * point.y + matrix.e;
+      const y = matrix.b * point.x + matrix.d * point.y + matrix.f;
+      const underPhoto = circle && Math.hypot(x - cx, y - cy) < reach;
+      if (x >= left && x <= right && y <= bottom && !underPhoto) {
+        if (!run) run = { start: length, end: length, top: y, bottom: y };
+        run.end = length;
+        run.top = Math.min(run.top, y);
+        run.bottom = Math.max(run.bottom, y);
+        if (!best || run.end - run.start > best.end - best.start) best = run;
+      } else {
+        run = null;
+      }
+    }
+    road = best && {
+      start: best.start,
+      end: best.end,
+      top: best.top + window.scrollY,
+      bottom: best.bottom + window.scrollY
+    };
+  }
+
+  // Progress runs from 0 when the lowest point of the road is 5% of the
+  // visible height above the bottom edge (the whole road is in view) to 1
+  // over the next stretch of scrolling, sized so the road is still on
+  // screen when the car arrives.
+  function progress() {
+    if (!road) return null;
+    const view = readerView.height();
+    const bottom = readerView.bottom();
+    if (bottom === Infinity) return 1;
+    if (bottom === -Infinity) return 0;
+    const span = road.bottom - road.top;
+    const startAt = road.bottom + view * 0.05;
+    const travel = Math.max(view * 0.75 - span, view * 0.25);
+    return clamp01((bottom - startAt) / travel);
+  }
+
+  function place(share) {
+    const length = road.start + (road.end - road.start) * share;
+    if (!Number.isFinite(length)) return;
+    const point = route.getPointAtLength(length);
+    const ahead = route.getPointAtLength(Math.min(length + 1, total));
+    const behind = route.getPointAtLength(Math.max(length - 1, 0));
+    const from = length + 1 > total ? behind : point;
+    const to = length + 1 > total ? point : ahead;
+    const angle = Math.atan2(to.y - from.y, to.x - from.x) * 180 / Math.PI;
+    car.setAttribute("transform", `translate(${point.x.toFixed(2)} ${point.y.toFixed(2)}) rotate(${angle.toFixed(2)})`);
+    route.style.strokeDasharray = `${length.toFixed(2)} ${total}`;
+  }
+
+  const glide = createGlide(progress, place);
+  readerView.addRegion((view) => road && [road.top, road.bottom + 1.2 * view]);
+
+  // A new width crops the road differently, so the car is placed again
+  // without gliding; any other layout change keeps the glide going.
+  let measuredWidth = 0;
+  function remeasure() {
+    measureRoad();
+    readerView.relayout();
+    const width = document.documentElement.clientWidth;
+    if (width !== measuredWidth) {
+      measuredWidth = width;
+      glide.reset();
+    }
+    glide.placeNow();
+    glide.update();
+  }
+
+  window.addEventListener("resize", remeasure);
+  window.addEventListener("load", remeasure);
+  if ("ResizeObserver" in window) {
+    const resized = new ResizeObserver(remeasure);
+    resized.observe(section);
+    resized.observe(document.body);
+  }
+  remeasure();
+})();
+
+</script>
+  <script>
+(function initDriveCar() {
+  // The top-down car in Drive & earn glides 72px into place as its section
+  // arrives: from the moment the section's top enters at the bottom of the
+  // screen until it is 70% of a screen up, easing out as it lands.
+  const host = document.querySelector(".driver-tech");
+  const car = host && host.querySelector(".driver-tech__car");
+  if (!car) return;
+  const DISTANCE = 72;
+  let hostTop = 0;
+
+  function arrived() {
+    const view = readerView.height();
+    const bottom = readerView.bottom();
+    if (bottom === Infinity) return 1;
+    if (bottom === -Infinity) return 0;
+    return clamp01((bottom - hostTop) / (view * 0.7));
+  }
+
+  function draw(share) {
+    if (!Number.isFinite(share)) return;
+    const eased = 1 - Math.pow(1 - share, 3);
+    car.style.translate = `0 ${(DISTANCE * (1 - eased)).toFixed(2)}px`;
+  }
+
+  const glide = createGlide(arrived, draw);
+  readerView.addRegion((view) => [hostTop, hostTop + 0.7 * view]);
+
+  let measuredWidth = 0;
+  function remeasure() {
+    hostTop = host.getBoundingClientRect().top + window.scrollY;
+    readerView.relayout();
+    const width = document.documentElement.clientWidth;
+    if (width !== measuredWidth) {
+      measuredWidth = width;
+      glide.reset();
+    }
+    glide.placeNow();
+    glide.update();
+  }
+
+  window.addEventListener("resize", remeasure);
+  window.addEventListener("load", remeasure);
+  if ("ResizeObserver" in window) new ResizeObserver(remeasure).observe(document.body);
+  remeasure();
+})();
+
+</script>
+  <script>
+(function initRiderPile() {
+  // The audience cards form one pile in a section of natural height.
+  // As the pile travels up through the viewport (its centre moving from 85%
+  // to 20% of the viewport height), scroll chooses which card is in front;
+  // the change itself is a short CSS transition, so a card never rests
+  // half-faded. Each card gets data-depth: -1 has left, 0 is in front, 1 and
+  // 2 show as edges beneath, 3 is hidden. Scroll handling reads scrollY
+  // against cached offsets and writes attributes only when the front card
+  // changes.
+  // A card's slot is about one wheel notch, so scroll sets a goal and the
+  // pile walks to it one card per STEP_MS. A quick scroll plays the cards in
+  // order instead of skipping some and piling transitions on top of each
+  // other; a slow scroll looks exactly like direct tracking.
+  const pile = document.querySelector("[data-rider-pile]");
+  if (!pile) return;
+  const section = pile.closest(".rider-story");
+  const cards = Array.from(pile.querySelectorAll(".rider-pile__card"));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const last = cards.length - 1;
+  const BAND_START = 0.85; // pile centre at 85% of the viewport: first card
+  const BAND_END = 0.2; // pile centre at 20%: last card
+  const HYSTERESIS = 0.15; // of a slot, so scroll jitter at a boundary never flips cards back and forth
+  const STEP_MS = 300; // the card move (0.5s ease-out) is mostly done by then
+  const CATCH_UP_MS = 150; // while more than one card behind, so the pile keeps up with a quick scroll
+  let metrics = null;
+  let front = -1;
+  let goal = -1;
+  let stepTimer = 0;
+  let lastStep = 0;
+  let frame = 0;
+  let width = window.innerWidth;
+
+  function measure() {
+    const box = pile.getBoundingClientRect();
+    // The layout viewport height ignores the mobile toolbar, so slots stay put.
+    const viewport = document.documentElement.clientHeight;
+    metrics = {
+      centre: box.top + window.scrollY + box.height / 2,
+      start: viewport * BAND_START,
+      slot: (viewport * (BAND_START - BAND_END)) / cards.length
+    };
+  }
+
+  function show(index) {
+    front = index;
+    cards.forEach((card, i) => {
+      card.dataset.depth = String(Math.max(-1, Math.min(3, i - index)));
+    });
+  }
+
+  function step() {
+    stepTimer = 0;
+    if (front === goal) return;
+    show(front + Math.sign(goal - front));
+    lastStep = performance.now();
+    if (front !== goal) stepTimer = window.setTimeout(step, Math.abs(goal - front) > 1 ? CATCH_UP_MS : STEP_MS);
+  }
+
+  function update() {
+    frame = 0;
+    if (!metrics) return;
+    const centre = metrics.centre - window.scrollY;
+    const slot = (metrics.start - centre) / metrics.slot;
+    const target = Math.max(0, Math.min(last, Math.floor(slot)));
+    if (target === goal) return;
+    if (goal >= 0 && slot > goal - HYSTERESIS && slot < goal + 1 + HYSTERESIS) return;
+    goal = target;
+    // Off screen (a jump link, a reload mid-page) the pile is set directly.
+    const viewport = document.documentElement.clientHeight;
+    if (centre < -viewport * 0.5 || centre > viewport * 1.5) {
+      window.clearTimeout(stepTimer);
+      stepTimer = 0;
+      show(goal);
+      return;
+    }
+    const pace = Math.abs(goal - front) > 1 ? CATCH_UP_MS : STEP_MS;
+    if (!stepTimer) stepTimer = window.setTimeout(step, Math.max(0, lastStep + pace - performance.now()));
+  }
+
+  function requestUpdate() {
+    if (!frame && metrics) {
+      frame = 1;
+      nextFrame(update);
+    }
+  }
+
+  function clear() {
+    section.classList.remove("is-piled");
+    cards.forEach((card) => {
+      delete card.dataset.depth;
+      card.style.removeProperty("z-index");
+    });
+    metrics = null;
+    front = -1;
+    goal = -1;
+    window.clearTimeout(stepTimer);
+    stepTimer = 0;
+  }
+
+  function sync() {
+    if (reduceMotion.matches) {
+      clear();
+      return;
+    }
+    cards.forEach((card, i) => { card.style.zIndex = String(cards.length - i); });
+    section.classList.add("is-piled");
+    measure();
+    if (front < 0) {
+      show(0);
+      goal = 0;
+    }
+    update();
+  }
+
+  if ("ResizeObserver" in window) {
+    // Height changes above the pile (web fonts settling, images) re-measure.
+    new ResizeObserver(() => {
+      if (!metrics) return;
+      measure();
+      requestUpdate();
+    }).observe(document.body);
+  }
+
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", () => {
+    // Mobile toolbars change only the height; the slots ignore that.
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    sync();
+  });
+  reduceMotion.addEventListener("change", sync);
+  sync();
+})();
+
+</script>
+  <script>
+(function initDepth() {
+  // Scroll-linked layers: each moves a little faster or slower than the page
+  // while its host is on screen, and nothing moves on its own. Offsets use the
+  // translate property so they compose with existing transforms and never
+  // affect layout. `t` runs from -1 (host entering at the bottom) to 1 (host
+  // leaving at the top); "settle" layers ease into place as the host arrives.
+  // The hero is deliberately not a layer: it scrolls with the page.
+  // Where the browser has scroll timelines, styles.css drives these layers on
+  // the compositor, in the same frame as the scroll. Script-driven layers
+  // land one frame behind the page and wobble, so this is only a fallback.
+  if (window.CSS && CSS.supports("animation-timeline: view()")) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const config = [
+    { target: ".trip-plan__visual .trip-schedule", host: ".trip-plan__visual", y: -28 },
+    { target: ".app-get__photo", host: ".app-get", y: -24, base: -24 },
+    { target: ".safety__media", host: ".safety", y: 20 },
+    { target: ".site-footer__giant svg", host: ".site-footer__giant", mode: "settle", span: "host", share: 0.3 }
+  ];
+
+  const layers = [];
+  config.forEach((entry) => {
+    const host = document.querySelector(entry.host);
+    if (!host) return;
+    host.querySelectorAll(entry.target).forEach((el) => layers.push({ ...entry, el, hostEl: host }));
+  });
+  if (!layers.length) return;
+
+  const active = new Set();
+  let frame = 0;
+
+  function offset(layer, box, viewport) {
+    if (layer.mode === "settle") {
+      // "host" span: the layer settles over its own height, so a host that
+      // only just fits on screen at the end of the page still lands in place.
+      const span = layer.span === "host" ? box.height : viewport * 0.7;
+      const arrived = Math.min(1, Math.max(0, (viewport - box.top) / span));
+      const eased = 1 - Math.pow(1 - arrived, 3);
+      // "share" layers move a fraction of their own height, so the distance
+      // stays in proportion on every screen size.
+      const distance = layer.share ? layer.el.getBoundingClientRect().height * layer.share : layer.y;
+      return { x: 0, y: (1 - eased) * distance };
+    }
+    const t = Math.min(1, Math.max(-1, ((viewport - box.top) / (viewport + box.height)) * 2 - 1));
+    return { x: (layer.x || 0) * t, y: (layer.base || 0) + (layer.y || 0) * t };
+  }
+
+  function update() {
+    frame = 0;
+    const viewport = window.innerHeight;
+    const boxes = new Map();
+    active.forEach((host) => boxes.set(host, host.getBoundingClientRect()));
+    layers.forEach((layer) => {
+      const box = boxes.get(layer.hostEl);
+      if (!box) return;
+      const { x, y } = offset(layer, box, viewport);
+      layer.el.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+    });
+  }
+
+  function requestUpdate() {
+    if (!frame) {
+      frame = 1;
+      nextFrame(update);
+    }
+  }
+
+  function start() {
+    if (reduceMotion.matches) {
+      layers.forEach((layer) => { layer.el.style.translate = ""; });
+      return;
+    }
+    requestUpdate();
+  }
+
+  const hosts = new Set(layers.map((layer) => layer.hostEl));
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) active.add(entry.target);
+        else active.delete(entry.target);
+      });
+      start();
+    }, { rootMargin: "10% 0px" });
+    hosts.forEach((host) => observer.observe(host));
+  } else {
+    hosts.forEach((host) => active.add(host));
+  }
+
+  window.addEventListener("scroll", () => { if (!reduceMotion.matches) requestUpdate(); }, { passive: true });
+  window.addEventListener("resize", start);
+  reduceMotion.addEventListener("change", start);
+  start();
+})();
+
+</script>
+  <script>
+(function initAccountScreen() {
+  const view = document.querySelector("[data-auth-view]");
+  if (!view) return;
+
+  const routes = {
+    "#sign-in": { mode: "sign-in" },
+    "#sign-up": { mode: "sign-up" },
+    "#find-a-creative": { mode: "sign-up", role: "client" },
+    "#register-creative": { mode: "sign-up", role: "creative" }
+  };
+  const modeByHash = Object.fromEntries(Object.entries(routes).map(([hash, route]) => [hash, route.mode]));
+  let frame = null;
+  let returnFocus = null;
+  let openedFromPage = false;
+
+  function currentMode() {
+    return modeByHash[window.location.hash];
+  }
+
+  function sendMode(mode) {
+    const route = routes[window.location.hash];
+    const role = route && route.role ? route.role : null;
+    frame.contentWindow.postMessage({ source: "icgc-landing", type: "mode", mode, role }, "*");
+  }
+
+  // The screen fades in and out in script, so it does the same in every
+  // browser (Safari cannot fade an element in or out of display: none).
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let fading = null;
+
+  function fade(from, to) {
+    if (fading) fading.cancel();
+    fading = null;
+    if (!view.animate || reduceMotion.matches) return null;
+    fading = view.animate([{ opacity: from }, { opacity: to }], { duration: 220, easing: "ease" });
+    return fading;
+  }
+
+  function open(mode) {
+    const closing = Boolean(fading) && !view.hidden && !document.body.classList.contains("is-auth-open");
+    if (view.hidden || closing) {
+      if (view.hidden) returnFocus = document.activeElement;
+      view.hidden = false;
+      fade(closing ? Number(getComputedStyle(view).opacity) : 0, 1);
+    }
+    if (!frame) {
+      frame = document.createElement("iframe");
+      frame.className = "auth-view__frame";
+      frame.title = "icgc account";
+      frame.addEventListener("load", () => sendMode(currentMode() || mode));
+      frame.src = "auth.html";
+      view.append(frame);
+    } else {
+      sendMode(mode);
+    }
+    document.body.classList.add("is-auth-open");
+    frame.focus();
+  }
+
+  function close() {
+    // Hidden already, or already fading out.
+    if (view.hidden || !document.body.classList.contains("is-auth-open")) return;
+    document.body.classList.remove("is-auth-open");
+    const out = fade(1, 0);
+    if (out) {
+      out.onfinish = () => {
+        fading = null;
+        view.hidden = true;
+      };
+    } else {
+      view.hidden = true;
+    }
+    if (returnFocus) returnFocus.focus({ preventScroll: true });
+  }
+
+  function clearHash() {
+    try {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    } catch (_) {
+      /* opaque file previews block URL updates; the view is already closed */
+    }
+  }
+
+  function leave() {
+    if (openedFromPage) {
+      history.back();
+      // If the preview blocks history navigation, close directly.
+      window.setTimeout(() => {
+        if (!view.hidden) { close(); clearHash(); }
+      }, 300);
+    } else {
+      close();
+      clearHash();
+    }
+    openedFromPage = false;
+  }
+
+  function sync() {
+    const mode = currentMode();
+    if (mode) open(mode);
+    else if (!view.hidden) close();
+  }
+
+  window.addEventListener("hashchange", () => {
+    if (view.hidden && currentMode()) openedFromPage = true;
+    sync();
+  });
+
+  window.addEventListener("message", (event) => {
+    const data = event.data;
+    if (!frame || event.source !== frame.contentWindow || !data || data.source !== "icgc-auth") return;
+    if (data.type === "close") leave();
+    if (data.type === "mode" && modeByHash[`#${data.mode}`]) {
+      try { history.replaceState(null, "", `#${data.mode}`); } catch (_) { /* see clearHash */ }
+    }
+  });
+
+  sync();
+})();
+
+</script>
+  <script>
+(function initNotices() {
+  // Privacy, terms, cookies, accessibility and about open in one dialog, so
+  // every footer link leads to real content without leaving the page.
+  const dialog = document.querySelector("[data-notice-dialog]");
+  if (!dialog || typeof dialog.showModal !== "function") return;
+  const docs = dialog.querySelectorAll("[data-notice]");
+  const panel = dialog.querySelector(".notice-dialog__panel");
+  let returnFocus = null;
+  let closing = null;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
+  const SHOWN = { opacity: 1, transform: "none" };
+  const LOWERED = { opacity: 0, transform: "translateY(12px)" };
+  const DIMMED = { backgroundColor: "rgb(17 17 20 / 0.55)" };
+  const CLEAR = { backgroundColor: "rgb(17 17 20 / 0)" };
+
+  // Opening rises 12px and fades in; closing reverses it before the dialog
+  // leaves. Script runs it so it looks the same in Safari, which cannot
+  // animate a dialog in or out of the page by CSS alone.
+  function motion(frames, backdrop, duration) {
+    if (!dialog.animate || reduceMotion.matches) return null;
+    try {
+      dialog.animate(backdrop, { duration, easing: "ease", pseudoElement: "::backdrop" });
+    } catch (_) {
+      /* no backdrop animation in this browser; the dim simply appears */
+    }
+    return dialog.animate(frames, { duration, easing: EASE });
+  }
+
+  function close() {
+    if (!dialog.open || closing) return;
+    const out = motion([SHOWN, LOWERED], [DIMMED, CLEAR], 240);
+    if (!out) {
+      dialog.close();
+      return;
+    }
+    closing = out;
+    dialog.style.opacity = "0"; // stay hidden between the last frame and close()
+    out.onfinish = () => {
+      closing = null;
+      dialog.close();
+      dialog.style.opacity = "";
+    };
+  }
+
+  function open(name) {
+    const doc = dialog.querySelector(`[data-notice="${name}"]`);
+    if (!doc) return false;
+    if (closing) {
+      closing.onfinish = null;
+      closing.cancel();
+      closing = null;
+      dialog.style.opacity = "";
+    }
+    docs.forEach((item) => { item.hidden = item !== doc; });
+    dialog.setAttribute("aria-labelledby", `notice-${name}-title`);
+    returnFocus = document.activeElement;
+    if (!dialog.open) {
+      dialog.showModal();
+      motion([LOWERED, SHOWN], [CLEAR, DIMMED], 280);
+    }
+    panel.scrollTop = 0;
+    return true;
+  }
+
+  document.querySelectorAll("[data-notice-open]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (open(link.dataset.noticeOpen)) event.preventDefault();
+    });
+  });
+  dialog.querySelector("[data-notice-close]").addEventListener("click", close);
+  // A click on the backdrop (outside the panel) closes it too.
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) close();
+  });
+  // Escape fades out the same way.
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    close();
+  });
+  dialog.addEventListener("close", () => {
+    if (returnFocus) returnFocus.focus({ preventScroll: true });
+  });
+
+  const fromHash = window.location.hash.slice(1);
+  if (fromHash) open(fromHash);
+})();
+
+// Everything above ran: keep the motion states (see the inline script in <head>).
+window.icgcReady = true;
+</script>
+
+</body>
+</html>
