@@ -26,8 +26,8 @@
       "permanent": false
     },
     {
-      "source": "/works/icgc/:path*",
-      "destination": "/icgc/:path*",
+      "source": "/works/icgc/(.*)",
+      "destination": "/icgc/$1",
       "permanent": false
     }
   ],
